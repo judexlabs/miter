@@ -123,28 +123,38 @@ function collectFilterRefsOnElement(el: Element): string[] {
   const refs = new Set<string>();
   const filterAttr = el.attribs['filter'];
   if (filterAttr) {
-    for (const id of extractUrlFragmentIds(filterAttr)) {
-      refs.add(id);
-    }
+    for (const id of extractUrlFragmentIds(filterAttr)) refs.add(id);
   }
   const inlineStyle = el.attribs['style'];
   if (inlineStyle && inlineStyle.trim().length > 0) {
     const { ast: declList } = parseCssFragment(inlineStyle, 'declarationList');
-    cssTree.walk(declList, {
-      visit: 'Declaration',
-      enter(decl) {
-        if (decl.property.toLowerCase() === 'filter') {
-          for (const id of extractUrlFragmentIds(cssTree.generate(decl.value))) {
-            refs.add(id);
+    if (declList) {
+      cssTree.walk(declList, {
+        visit: 'Declaration',
+        enter(decl) {
+          if (decl.property.toLowerCase() === 'filter') {
+            for (const id of extractUrlFragmentIds(cssTree.generate(decl.value))) refs.add(id);
           }
-        }
-      },
-    });
+        },
+      });
+    }
   }
   return Array.from(refs);
 }
 
+function findEnclosingFilterId(el: Element): string | undefined {
+  let current: Element | null = el;
+  while (current) {
+    if (current.name === 'filter') {
+      return current.attribs['id']?.trim() || undefined;
+    }
+    current = current.parent && isTag(current.parent) ? current.parent : null;
+  }
+  return undefined;
+}
+
 function collectAnimatedElementsAndFilterMap(ctx: StaticRuleContext): {
+  allElements: Element[];
   animatedElements: Set<Element>;
   cssFilterRefsByElement: Map<Element, Set<string>>;
   filterDefsById: Map<string, Element>;
@@ -182,7 +192,7 @@ function collectAnimatedElementsAndFilterMap(ctx: StaticRuleContext): {
     const inlineStyle = el.attribs['style'];
     if (inlineStyle && inlineStyle.trim().length > 0) {
       const { ast: declList } = parseCssFragment(inlineStyle, 'declarationList');
-      if (declList.type === 'DeclarationList' && hasAnimationDeclaration(declList.children)) {
+      if (declList?.type === 'DeclarationList' && hasAnimationDeclaration(declList.children)) {
         animatedElements.add(el);
       }
     }
@@ -236,7 +246,7 @@ function collectAnimatedElementsAndFilterMap(ctx: StaticRuleContext): {
     });
   }
 
-  return { animatedElements, cssFilterRefsByElement, filterDefsById };
+  return { allElements, animatedElements, cssFilterRefsByElement, filterDefsById };
 }
 
 function checkNodeBudget(ctx: StaticRuleContext): Diagnostic[] {
@@ -268,55 +278,84 @@ function checkNodeBudget(ctx: StaticRuleContext): Diagnostic[] {
   ];
 }
 
-function checkExpensiveFilter(ctx: StaticRuleContext): Diagnostic[] {
-  const diagnostics: Diagnostic[] = [];
-  const { animatedElements, cssFilterRefsByElement, filterDefsById } =
-    collectAnimatedElementsAndFilterMap(ctx);
-
-  const animatedFilterIds = new Set<string>();
-  const filterToAnimatedTargets = new Map<string, Element[]>();
-
-  for (const el of animatedElements) {
+function collectAnimatedFilterTargets(
+  allElements: readonly Element[],
+  animatedElements: ReadonlySet<Element>,
+  cssFilterRefsByElement: ReadonlyMap<Element, Set<string>>,
+  filterDefsById: ReadonlyMap<string, Element>,
+): { animatedFilterIds: Set<string>; filterToAnimatedTargets: Map<string, Set<Element>> } {
+  const elementFilterRefs = new Map<Element, Set<string>>();
+  for (const el of allElements) {
     const refs = new Set<string>(collectFilterRefsOnElement(el));
     const cssRefs = cssFilterRefsByElement.get(el);
     if (cssRefs) {
-      for (const id of cssRefs) {
-        refs.add(id);
-      }
+      for (const id of cssRefs) refs.add(id);
     }
-    for (const id of refs) {
-      if (filterDefsById.has(id)) {
-        animatedFilterIds.add(id);
-        const list = filterToAnimatedTargets.get(id);
-        if (list) {
-          list.push(el);
-        } else {
-          filterToAnimatedTargets.set(id, [el]);
-        }
+    if (refs.size > 0) elementFilterRefs.set(el, refs);
+  }
+
+  const animatedFilterIds = new Set<string>();
+  const filterToAnimatedTargets = new Map<string, Set<Element>>();
+  const record = (filterId: string, target: Element): void => {
+    if (!filterDefsById.has(filterId)) return;
+    animatedFilterIds.add(filterId);
+    let targets = filterToAnimatedTargets.get(filterId);
+    if (!targets) {
+      targets = new Set<Element>();
+      filterToAnimatedTargets.set(filterId, targets);
+    }
+    targets.add(target);
+  };
+
+  for (const el of animatedElements) {
+    const enclosing = findEnclosingFilterId(el);
+    if (enclosing) record(enclosing, el);
+    for (
+      let cur: Element | null = el;
+      cur;
+      cur = cur.parent && isTag(cur.parent) ? cur.parent : null
+    ) {
+      const refs = elementFilterRefs.get(cur);
+      if (refs) {
+        for (const id of refs) record(id, cur);
       }
     }
   }
 
-  const filtersWithExpensivePrimitive = new Set<string>();
-  walkElements(ctx.parsed.root, (el) => {
-    if (!EXPENSIVE_FILTER_PRIMITIVES.has(el.name)) {
-      return;
-    }
-    let parentFilterId: string | undefined;
-    let current = el.parent;
-    while (current && isTag(current)) {
-      if (current.name === 'filter') {
-        parentFilterId = current.attribs['id']?.trim();
+  for (const [el, refs] of elementFilterRefs) {
+    for (
+      let cur: Element | null = el;
+      cur;
+      cur = cur.parent && isTag(cur.parent) ? cur.parent : null
+    ) {
+      if (animatedElements.has(cur)) {
+        for (const id of refs) record(id, el);
         break;
       }
-      current = current.parent;
     }
-    if (parentFilterId) {
-      filtersWithExpensivePrimitive.add(parentFilterId);
-    }
+  }
+
+  return { animatedFilterIds, filterToAnimatedTargets };
+}
+
+function checkExpensiveFilter(ctx: StaticRuleContext): Diagnostic[] {
+  const diagnostics: Diagnostic[] = [];
+  const { allElements, animatedElements, cssFilterRefsByElement, filterDefsById } =
+    collectAnimatedElementsAndFilterMap(ctx);
+  const { animatedFilterIds, filterToAnimatedTargets } = collectAnimatedFilterTargets(
+    allElements,
+    animatedElements,
+    cssFilterRefsByElement,
+    filterDefsById,
+  );
+
+  const filtersWithExpensivePrimitive = new Set<string>();
+  for (const el of allElements) {
+    if (!EXPENSIVE_FILTER_PRIMITIVES.has(el.name)) continue;
+    const parentFilterId = findEnclosingFilterId(el);
+    if (parentFilterId) filtersWithExpensivePrimitive.add(parentFilterId);
     const onAnimatedTarget = parentFilterId !== undefined && animatedFilterIds.has(parentFilterId);
     const severity = ctx.profile === 'icon' || onAnimatedTarget ? 'error' : 'warn';
-
     diagnostics.push(
       createDiagnostic({
         ruleId: EXPENSIVE_FILTER_ID,
@@ -331,7 +370,7 @@ function checkExpensiveFilter(ctx: StaticRuleContext): Diagnostic[] {
         },
       }),
     );
-  });
+  }
 
   for (const [filterId, targets] of filterToAnimatedTargets) {
     if (filtersWithExpensivePrimitive.has(filterId)) {

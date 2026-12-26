@@ -67,6 +67,43 @@ function isExternalHttpUrl(raw: string): boolean {
   return /^https?:\/\//i.test(raw.trim());
 }
 
+const RAW_URL_TOKEN_RE = /url\(\s*(?:'([^']*)'|"([^"]*)"|((?:[^()]|\([^()]*\))*))\s*\)/gi;
+
+function scanRawUrlTokens(
+  rawValue: string,
+  ctx: StaticRuleContext,
+  toLocation: (offset: number) => DiagnosticLocation,
+  source: 'style-tag' | 'inline-style' | 'attribute',
+): Diagnostic[] {
+  const diagnostics: Diagnostic[] = [];
+  for (const match of rawValue.matchAll(RAW_URL_TOKEN_RE)) {
+    const urlValue = (match[1] ?? match[2] ?? match[3] ?? '').trim();
+    const offset = match.index;
+    if (isJavaScriptUri(urlValue)) {
+      diagnostics.push(
+        createDiagnostic({
+          ruleId: NO_UNSAFE_EMBED_ID,
+          ctx,
+          location: toLocation(offset),
+          summary: 'Forbidden javascript: URI in CSS url().',
+          evidence: { kind: 'javascript-uri', source, value: urlValue },
+        }),
+      );
+    } else if (isExternalHttpUrl(urlValue)) {
+      diagnostics.push(
+        createDiagnostic({
+          ruleId: NO_UNSAFE_EMBED_ID,
+          ctx,
+          location: toLocation(offset),
+          summary: `Forbidden external resource URL "${urlValue}" in CSS url().`,
+          evidence: { kind: 'external-url', source, value: urlValue },
+        }),
+      );
+    }
+  }
+  return diagnostics;
+}
+
 function scanCssAstForUnsafeUrls(
   ast: CssNode,
   ctx: StaticRuleContext,
@@ -77,6 +114,31 @@ function scanCssAstForUnsafeUrls(
 
   cssTree.walk(ast, {
     enter(node: CssNode) {
+      if (node.type === 'Declaration' && node.value.type === 'Raw') {
+        const baseOffset = node.value.loc?.start.offset ?? node.loc?.start.offset ?? 0;
+        const { ast: rawValueAst } = parseCssFragment(node.value.value, 'value');
+        if (rawValueAst) {
+          diagnostics.push(
+            ...scanCssAstForUnsafeUrls(
+              rawValueAst,
+              ctx,
+              (innerOffset) => toLocation(baseOffset + innerOffset),
+              source,
+            ),
+          );
+        } else {
+          diagnostics.push(
+            ...scanRawUrlTokens(
+              node.value.value,
+              ctx,
+              (innerOffset) => toLocation(baseOffset + innerOffset),
+              source,
+            ),
+          );
+        }
+        return cssTree.walk.skip;
+      }
+
       if (node.type === 'Atrule' && node.name.toLowerCase() === 'import') {
         const offset = node.loc?.start.offset ?? 0;
         diagnostics.push(
@@ -217,13 +279,23 @@ function checkNoUnsafeEmbed(ctx: StaticRuleContext): Diagnostic[] {
 
       if (lowerAttr === 'style' && value.trim().length > 0) {
         const { ast: declList } = parseCssFragment(value, 'declarationList');
-        diagnostics.push(...scanCssAstForUnsafeUrls(declList, ctx, () => location, 'inline-style'));
+        if (declList) {
+          diagnostics.push(
+            ...scanCssAstForUnsafeUrls(declList, ctx, () => location, 'inline-style'),
+          );
+        } else {
+          diagnostics.push(...scanRawUrlTokens(value, ctx, () => location, 'inline-style'));
+        }
         continue;
       }
 
       if (URL_FUNC_ATTRS.has(lowerAttr) && /url\s*\(/i.test(value)) {
         const { ast: valAst } = parseCssFragment(value, 'value');
-        diagnostics.push(...scanCssAstForUnsafeUrls(valAst, ctx, () => location, 'attribute'));
+        if (valAst) {
+          diagnostics.push(...scanCssAstForUnsafeUrls(valAst, ctx, () => location, 'attribute'));
+        } else {
+          diagnostics.push(...scanRawUrlTokens(value, ctx, () => location, 'attribute'));
+        }
       }
     }
   });
@@ -231,19 +303,61 @@ function checkNoUnsafeEmbed(ctx: StaticRuleContext): Diagnostic[] {
   return diagnostics;
 }
 
-function findCssVarFunction(ast: CssNode): string | null {
-  let matched: string | null = null;
+function scanCssAstForVars(
+  ast: CssNode,
+  ctx: StaticRuleContext,
+  toLocation: (offset: number) => DiagnosticLocation,
+  source: 'style-tag' | 'inline-style' | 'attribute',
+  attribute?: string,
+): Diagnostic[] {
+  const diagnostics: Diagnostic[] = [];
+
   cssTree.walk(ast, {
-    visit: 'Function',
-    enter(node) {
-      if (node.name.toLowerCase() === 'var') {
-        matched = cssTree.generate(node);
-        return cssTree.walk.break;
+    enter(node: CssNode) {
+      if (node.type === 'Declaration' && node.value.type === 'Raw') {
+        const baseOffset = node.value.loc?.start.offset ?? node.loc?.start.offset ?? 0;
+        const { ast: rawValueAst } = parseCssFragment(node.value.value, 'value');
+        if (rawValueAst) {
+          diagnostics.push(
+            ...scanCssAstForVars(
+              rawValueAst,
+              ctx,
+              (innerOffset) => toLocation(baseOffset + innerOffset),
+              source,
+              attribute,
+            ),
+          );
+        }
+        return cssTree.walk.skip;
+      }
+
+      if (node.type === 'Function' && node.name.toLowerCase() === 'var') {
+        const expr = cssTree.generate(node);
+        const offset = node.loc?.start.offset ?? 0;
+        diagnostics.push(
+          createDiagnostic({
+            ruleId: STANDALONE_CAMO_SAFE_ID,
+            ctx,
+            location: toLocation(offset),
+            summary:
+              attribute !== undefined
+                ? `CSS custom property "${expr}" in attribute "${attribute}" is forbidden in standalone Camo-safe SVGs.`
+                : source === 'inline-style'
+                  ? `CSS custom property "${expr}" in inline style is forbidden in standalone Camo-safe SVGs.`
+                  : `CSS custom property "${expr}" is forbidden in standalone Camo-safe SVGs.`,
+            evidence:
+              attribute !== undefined
+                ? { kind: 'css-var', source, attribute, value: expr }
+                : { kind: 'css-var', source, value: expr },
+          }),
+        );
+        return cssTree.walk.skip;
       }
       return undefined;
     },
   });
-  return matched;
+
+  return diagnostics;
 }
 
 function checkStandaloneCamoSafe(ctx: StaticRuleContext): Diagnostic[] {
@@ -253,30 +367,17 @@ function checkStandaloneCamoSafe(ctx: StaticRuleContext): Diagnostic[] {
     if (!styleBlock.ast) {
       continue;
     }
-    cssTree.walk(styleBlock.ast, {
-      visit: 'Function',
-      enter(node) {
-        if (node.name.toLowerCase() !== 'var') {
-          return undefined;
-        }
-        const offset = node.loc?.start.offset ?? 0;
-        const pos = ctx.parsed.indexToLineCol(styleBlock.cssOffsetToSourceIndex(offset));
-        diagnostics.push(
-          createDiagnostic({
-            ruleId: STANDALONE_CAMO_SAFE_ID,
-            ctx,
-            location: { line: pos.line, column: pos.column, selector: 'style' },
-            summary: `CSS custom property "${cssTree.generate(node)}" is forbidden in standalone Camo-safe SVGs.`,
-            evidence: {
-              kind: 'css-var',
-              source: 'style-tag',
-              value: cssTree.generate(node),
-            },
-          }),
-        );
-        return cssTree.walk.skip;
-      },
-    });
+    diagnostics.push(
+      ...scanCssAstForVars(
+        styleBlock.ast,
+        ctx,
+        (offset) => {
+          const pos = ctx.parsed.indexToLineCol(styleBlock.cssOffsetToSourceIndex(offset));
+          return { line: pos.line, column: pos.column, selector: 'style' };
+        },
+        'style-tag',
+      ),
+    );
   }
 
   walkElements(ctx.parsed.root, (el) => {
@@ -298,34 +399,16 @@ function checkStandaloneCamoSafe(ctx: StaticRuleContext): Diagnostic[] {
       const lowerAttr = attr.toLowerCase();
       if (lowerAttr === 'style' && value.trim().length > 0) {
         const { ast: declList } = parseCssFragment(value, 'declarationList');
-        const found = findCssVarFunction(declList);
-        if (found) {
-          diagnostics.push(
-            createDiagnostic({
-              ruleId: STANDALONE_CAMO_SAFE_ID,
-              ctx,
-              location,
-              summary: `CSS custom property "${found}" in inline style is forbidden in standalone Camo-safe SVGs.`,
-              evidence: { kind: 'css-var', source: 'inline-style', value: found },
-            }),
-          );
+        if (declList) {
+          diagnostics.push(...scanCssAstForVars(declList, ctx, () => location, 'inline-style'));
         }
         continue;
       }
 
       if (CSS_VALUE_ATTRS.has(lowerAttr) && /var\s*\(/i.test(value)) {
         const { ast: valAst } = parseCssFragment(value, 'value');
-        const found = findCssVarFunction(valAst);
-        if (found) {
-          diagnostics.push(
-            createDiagnostic({
-              ruleId: STANDALONE_CAMO_SAFE_ID,
-              ctx,
-              location,
-              summary: `CSS custom property "${found}" in attribute "${attr}" is forbidden in standalone Camo-safe SVGs.`,
-              evidence: { kind: 'css-var', source: 'attribute', attribute: attr, value: found },
-            }),
-          );
+        if (valAst) {
+          diagnostics.push(...scanCssAstForVars(valAst, ctx, () => location, 'attribute', attr));
         }
       }
     }

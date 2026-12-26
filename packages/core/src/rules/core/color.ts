@@ -250,6 +250,9 @@ function inspectColorDeclaration(
   }
   const valueNode =
     decl.value.type === 'Raw' ? parseCssFragment(decl.value.value, 'value').ast : decl.value;
+  if (!valueNode) {
+    return null;
+  }
   const token = findHardcodedColorToken(valueNode);
   if (token === null) {
     return null;
@@ -307,6 +310,9 @@ function checkNoHardcodedColor(ctx: StaticRuleContext): Diagnostic[] {
         continue;
       }
       const { ast: valueNode } = parseCssFragment(trimmed, 'value');
+      if (!valueNode) {
+        continue;
+      }
       const token = findHardcodedColorToken(valueNode);
       if (token !== null) {
         diagnostics.push(
@@ -329,6 +335,9 @@ function checkNoHardcodedColor(ctx: StaticRuleContext): Diagnostic[] {
     const inlineStyle = el.attribs['style'];
     if (inlineStyle && inlineStyle.trim().length > 0) {
       const { ast: declList } = parseCssFragment(inlineStyle, 'declarationList');
+      if (!declList) {
+        return;
+      }
       cssTree.walk(declList, {
         visit: 'Declaration',
         enter(decl) {

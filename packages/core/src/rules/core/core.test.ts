@@ -309,6 +309,69 @@ describe('structure, color, perf-a11y, and security profile semantics', () => {
         (d) => d.ruleId === 'miter/core/expensive-filter',
       )?.severity,
     ).toBe('error');
+
+    const smilPrimitive =
+      '<svg viewBox="0 0 100 100" data-miter-profile="illustration" role="img"><title>T</title><defs><filter id="blur-anim"><feGaussianBlur stdDeviation="2"><animate attributeName="stdDeviation" from="1" to="4" dur="1s"/></feGaussianBlur></filter></defs><rect width="50" height="50" fill="var(--fg)" filter="url(#blur-anim)"/></svg>';
+    expect(
+      checkStatic([{ file: 'prim.svg', source: smilPrimitive }]).verdicts[0]?.diagnostics.find(
+        (d) => d.ruleId === 'miter/core/expensive-filter',
+      )?.severity,
+    ).toBe('error');
+
+    const filterInAnimatedGroup =
+      '<svg viewBox="0 0 100 100" data-miter-profile="illustration" role="img"><title>T</title><style>.pulse { animation: p 1s infinite; }</style><defs><filter id="tint-fx"><feColorMatrix type="saturate" values="0"/></filter></defs><g class="pulse"><rect width="50" height="50" fill="var(--fg)" filter="url(#tint-fx)"/></g></svg>';
+    expect(
+      checkStatic([
+        { file: 'child.svg', source: filterInAnimatedGroup },
+      ]).verdicts[0]?.diagnostics.find((d) => d.ruleId === 'miter/core/expensive-filter')?.severity,
+    ).toBe('error');
+
+    const filterWrappingAnimatedChild =
+      '<svg viewBox="0 0 100 100" data-miter-profile="illustration" role="img"><title>T</title><style>.pulse { animation: p 1s infinite; }</style><defs><filter id="tint-fx"><feColorMatrix type="saturate" values="0"/></filter></defs><g filter="url(#tint-fx)"><rect class="pulse" width="50" height="50" fill="var(--fg)"/></g></svg>';
+    expect(
+      checkStatic([
+        { file: 'parent.svg', source: filterWrappingAnimatedChild },
+      ]).verdicts[0]?.diagnostics.find((d) => d.ruleId === 'miter/core/expensive-filter')?.severity,
+    ).toBe('error');
+  });
+
+  it('inspects CSS custom property Raw values in no-unsafe-embed and standalone-camo-safe', () => {
+    const unsafeCustomProp = [
+      '<svg viewBox="0 0 100 100" role="img">',
+      '  <title>Unsafe Custom Props</title>',
+      '  <style>',
+      '    :root { --bg: url(https://evil.example/x.png); --js: url(javascript:alert(1)); }',
+      '  </style>',
+      '  <rect width="50" height="50" style="--inline-bg: url(https://evil.example/y.png); --inline-js: url(javascript:alert(2));"/>',
+      '</svg>',
+    ].join('\n');
+
+    const unsafeHits =
+      checkStatic([
+        { file: 'raw-unsafe.svg', source: unsafeCustomProp },
+      ]).verdicts[0]?.diagnostics.filter((d) => d.ruleId === 'miter/core/no-unsafe-embed') ?? [];
+    expect(unsafeHits).toHaveLength(4);
+    expect(unsafeHits.some((d) => d.location.line === 4)).toBe(true);
+    expect(unsafeHits.some((d) => d.location.line === 6)).toBe(true);
+
+    const camoCustomProp = [
+      '<svg viewBox="0 0 100 100" role="img">',
+      '  <title>Camo Custom Props</title>',
+      '  <style>',
+      '    .card { --c: var(--host-fg); }',
+      '  </style>',
+      '  <rect width="50" height="50" style="--inline-c: var(--host-bg);"/>',
+      '</svg>',
+    ].join('\n');
+
+    const camoHits =
+      checkStatic([{ file: 'raw-camo.svg', source: camoCustomProp }], {
+        flagProfile: 'standalone',
+      }).verdicts[0]?.diagnostics.filter((d) => d.ruleId === 'miter/core/standalone-camo-safe') ??
+      [];
+    expect(camoHits).toHaveLength(2);
+    expect(camoHits.some((d) => d.location.line === 4)).toBe(true);
+    expect(camoHits.some((d) => d.location.line === 6)).toBe(true);
   });
 
   it('checks require-a11y-semantics per profile', () => {

@@ -102,13 +102,19 @@ export function extractUrlFragmentIds(value: string): string[] {
 export function parseCssFragment(
   input: string,
   context: 'value' | 'declarationList',
-): { ast: CssNode; parseErrors: string[] } {
+): { ast: CssNode | null; parseErrors: string[] } {
   const parseErrors: string[] = [];
-  const ast = cssTree.parse(input, {
-    context,
-    onParseError(error) {
-      parseErrors.push(error.message);
-    },
-  });
-  return { ast, parseErrors };
+  try {
+    const ast = cssTree.parse(input, {
+      context,
+      positions: true,
+      onParseError(error) {
+        parseErrors.push(error.message);
+      },
+    });
+    return { ast, parseErrors };
+  } catch (error) {
+    parseErrors.push(error instanceof Error ? error.message : String(error));
+    return { ast: null, parseErrors };
+  }
 }
