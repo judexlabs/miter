@@ -8,6 +8,11 @@
     "check": "vp check --deny-warnings && node scripts/build-specs.ts --check && vp test",
     "format": "vp fmt",
     "lint": "vp check --deny-warnings",
+    "site:build": "pnpm --filter @judexlabs/miter-site build",
+    "site:check": "vp -C apps/site check --deny-warnings",
+    "site:dev": "vp -C apps/site dev",
+    "site:preview": "pnpm --filter @judexlabs/miter-site preview",
+    "site:test": "vp -C apps/site test",
     "specs:build": "node scripts/build-specs.ts",
     "specs:check": "node scripts/build-specs.ts --check",
     "test": "vp test"

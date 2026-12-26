@@ -4,9 +4,9 @@
 
 `judexlabs/miter` is a **PUBLIC, dual-licensed** repository hosted on default branch `release`. Every tracked file, comment, test fixture, and commit message is publicly visible.
 
-- **Source code, schemas, CLI, renderer, MCP server, plugins, & tooling:** MIT License (`MIT`, see `LICENSE`).
-- **Specification prose & documentation under `specs/`:** Creative Commons Attribution 4.0 International (`CC BY 4.0`, see `LICENSE-DOCS`).
-- **Trademarks & brand assets:** **All Rights Reserved** (see `NOTICE`).
+- **Source code, schemas, CLI, renderer, MCP server, plugins, site source, & tooling:** MIT License (`MIT`, see `LICENSE`).
+- **Specification prose & documentation under `specs/` and `apps/site/src/content/docs/**`:** Creative Commons Attribution 4.0 International (`CC BY 4.0`, see `LICENSE-DOCS`).
+- **Trademarks, brand assets, & self-hosted fonts:** **All Rights Reserved** for marks/assets; `Inter` and `JetBrains Mono` variable fonts are licensed under `SIL OFL-1.1` (see `NOTICE`).
 
 ## Repository Layout
 
@@ -17,6 +17,7 @@
 - `specs/fixtures/{core,motion,diagram}/<slug>/` — mandatory `pass*.svg` and `fail*.svg` fixtures for every active rule.
 - `specs/dist/catalog.json` — deterministic compiled rule catalog (generated; never hand-edit).
 - `plugins/miter/skills/svg-craft/` — generated `agentskills.io` Craft Skill compiled from `specs/` (never hand-edit).
+- `apps/site` (`@judexlabs/miter-site`, `"private": true`) — standalone bilingual product and documentation site for `miter.judexlabs.com` (Cloudflare Worker `judexlabs-miter`), reading same-repo `specs/dist/catalog.json` and `packages/cli/package.json`.
 - `scripts/build-specs.ts` — zero-dependency spec validator & compiler (`node scripts/build-specs.ts [--check]`).
 
 ## Public Hygiene & Security Boundaries
@@ -40,4 +41,19 @@ pnpm format
 pnpm test
 pnpm build
 pnpm check
+pnpm site:dev
+pnpm site:build
+pnpm site:check
+pnpm site:test
+pnpm site:preview
 ```
+
+### Product & Docs Site (`apps/site`)
+
+- `apps/site` uses a standalone bundler `apps/site/tsconfig.json` (`"moduleResolution": "Bundler"`, `"paths": { "@/*": ["./src/*"] }`) and is excluded from root `vite.config.ts` so root `pnpm lint` stays scoped to `packages/**` and `scripts/**`.
+- **Cloudflare Workers Git Build settings** (`judexlabs-miter`):
+  - Root directory: `/`
+  - Build command: `pnpm site:build`
+  - Deploy command: `pnpm --filter @judexlabs/miter-site exec wrangler deploy`
+  - Custom domain: `miter.judexlabs.com`
+  - Watch paths: `apps/site/*`, `specs/dist/catalog.json`, `packages/cli/package.json`, `pnpm-lock.yaml`

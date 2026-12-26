@@ -48,3 +48,33 @@ jobs:
 
       - name: Dry-run package tarball
         run: pnpm --filter @judexlabs/miter pack --dry-run
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify spec compilation (zero drift)
+        run: pnpm specs:check
+
+      - name: Build site
+        run: pnpm site:build
+
+      - name: Lint, format, and typecheck site
+        run: pnpm site:check
+
+      - name: Run site tests
+        run: pnpm site:test

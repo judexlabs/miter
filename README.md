@@ -9,6 +9,9 @@
   <h1>Miter</h1>
   <p><strong>Precision SVG &amp; motion linter, Chrome <code>getBBox()</code> geometry inspector, safe autofixer, and MCP server.</strong></p>
   <p>
+    <a href="https://miter.judexlabs.com">Website</a> &#183;
+    <a href="https://miter.judexlabs.com/docs">Docs</a> &#183;
+    <a href="https://miter.judexlabs.com/docs/rules">Rule Reference</a> &#183;
     <a href="./INSTALL.md">Agent &amp; MCP Setup</a> &#183;
     <a href="./CHANGELOG.md">Changelog</a> &#183;
     <a href="./specs/rules">Rule Specs</a> &#183;
@@ -100,9 +103,10 @@ pnpm test
 
 ## Dual Licensing
 
-- Source code, schemas, CLI, renderer probe, MCP server, and plugins: **MIT** (`LICENSE`).
-- Specification prose and documentation under `specs/`: **CC BY 4.0** (`LICENSE-DOCS`).
-- Brand marks and trademarks: **All Rights Reserved** (`NOTICE`).
+- Source code, schemas, CLI, renderer probe, MCP server, plugins, and site source: **MIT** (`LICENSE`).
+- Specification prose and documentation under `specs/` and `apps/site/src/content/docs/**`: **CC BY 4.0** (`LICENSE-DOCS`).
+- Brand marks, favicons, OpenGraph images, and trademarks: **All Rights Reserved** (`NOTICE`).
+- Self-hosted variable fonts (`Inter`, `JetBrains Mono` via `@fontsource-variable/*`): **SIL OFL-1.1** (`NOTICE`).
 
 ---
 

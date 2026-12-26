@@ -1,7 +1,7 @@
 import remandLintAll from '@judexlabs/remand-lint/oxlint/all' with { type: 'json' };
 import { defineConfig, type UserConfig } from 'vite-plus';
 
-const ignorePatterns = ['dist/**', 'packages/*/dist/**', 'specs/dist/**'];
+const ignorePatterns = ['dist/**', 'packages/*/dist/**', 'specs/dist/**', 'apps/site/**'];
 
 export default defineConfig({
   fmt: {

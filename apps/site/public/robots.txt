@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miter.judexlabs.com/sitemap.xml
