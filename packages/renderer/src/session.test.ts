@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vite-plus/test';
 import { discoverChrome } from './chrome-discovery.js';
+import { createFakeChromeFixture, type FakeChromeMode } from './fake-chrome-fixture.js';
 import { buildHarnessDocument, buildHarnessUrl } from './harness.js';
 import { ChromeUnavailableError, createBrowserSession } from './session.js';
 
@@ -52,6 +53,25 @@ describe('harness', () => {
     expect(decoded).toContain(SAMPLE_SVG);
   });
 });
+
+async function withFakeChromeMode<T>(
+  mode: FakeChromeMode,
+  fn: (executablePath: string) => Promise<T>,
+): Promise<T> {
+  const fixture = createFakeChromeFixture();
+  const prev = process.env.MITER_FAKE_CHROME_MODE;
+  process.env.MITER_FAKE_CHROME_MODE = mode;
+  try {
+    return await fn(fixture.executablePath);
+  } finally {
+    if (prev === undefined) {
+      delete process.env.MITER_FAKE_CHROME_MODE;
+    } else {
+      process.env.MITER_FAKE_CHROME_MODE = prev;
+    }
+    fixture.cleanup();
+  }
+}
 
 describe('createBrowserSession', () => {
   it('rejects with ChromeUnavailableError (MTR-ENV-001) when chromePath is invalid', async () => {
@@ -132,6 +152,92 @@ describe('createBrowserSession', () => {
       const cleaned = await waitForDirectoryRemoval(tmpDir);
       expect(cleaned).toBe(true);
       await session.close();
+    },
+  );
+
+  it.skipIf(process.platform === 'win32')(
+    'drains child stderr after DevTools URL so warm sessions never deadlock',
+    async () => {
+      await withFakeChromeMode('drain-stderr', async (executablePath) => {
+        const session = await createBrowserSession({
+          chromePath: executablePath,
+          commandTimeoutMs: 5000,
+        });
+        try {
+          const drained = await session.evaluate<boolean>('__stderr_done');
+          expect(drained).toBe(true);
+        } finally {
+          await session.close();
+        }
+      });
+    },
+  );
+
+  it.skipIf(process.platform === 'win32')(
+    'rejects loadSvg promptly when the CDP WebSocket disconnects mid-load',
+    async () => {
+      await withFakeChromeMode('drop-on-navigate', async (executablePath) => {
+        const session = await createBrowserSession({
+          chromePath: executablePath,
+          commandTimeoutMs: 60_000,
+        });
+        try {
+          await expect(session.loadSvg(SAMPLE_SVG, 'web')).rejects.toThrow(/closed|error/i);
+        } finally {
+          await session.close();
+        }
+      });
+    },
+  );
+
+  it.skipIf(process.platform === 'win32')(
+    'rejects loadSvg promptly when close() is called mid-load',
+    async () => {
+      await withFakeChromeMode('stall-on-navigate', async (executablePath) => {
+        const session = await createBrowserSession({
+          chromePath: executablePath,
+          commandTimeoutMs: 60_000,
+        });
+        const loadPromise = session.loadSvg(SAMPLE_SVG, 'web');
+        const assertion = expect(loadPromise).rejects.toThrow(/closed/i);
+        await session.close();
+        await assertion;
+      });
+    },
+  );
+
+  it.skipIf(process.platform === 'win32')(
+    'clears device metrics override when captureScreenshot fails without masking the primary error',
+    async () => {
+      await withFakeChromeMode('fail-screenshot', async (executablePath) => {
+        const session = await createBrowserSession({ chromePath: executablePath });
+        try {
+          await expect(session.capturePng(320, 240)).rejects.toThrow('screenshot boom');
+          const methods = await session.evaluate<string[]>('__methods');
+          const setIdx = methods.indexOf('Emulation.setDeviceMetricsOverride');
+          const shotIdx = methods.indexOf('Page.captureScreenshot');
+          const clearIdx = methods.indexOf('Emulation.clearDeviceMetricsOverride');
+          expect(setIdx).toBeGreaterThanOrEqual(0);
+          expect(shotIdx).toBeGreaterThan(setIdx);
+          expect(clearIdx).toBeGreaterThan(shotIdx);
+        } finally {
+          await session.close();
+        }
+      });
+    },
+  );
+
+  it.skipIf(process.platform === 'win32')(
+    'preserves the primary screenshot error even when clearing device metrics override also fails',
+    async () => {
+      await withFakeChromeMode('fail-screenshot-and-clear', async (executablePath) => {
+        const session = await createBrowserSession({ chromePath: executablePath });
+        try {
+          await expect(session.capturePng(320, 240)).rejects.toThrow('screenshot boom');
+        } finally {
+          await session.close();
+        }
+      });
     },
   );
 });

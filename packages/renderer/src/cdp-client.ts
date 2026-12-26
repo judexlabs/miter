@@ -15,6 +15,7 @@ interface CdpMessage {
 }
 
 type CdpEventListener = (params: Record<string, unknown>, sessionId?: string) => void;
+type CdpDisconnectListener = (error: Error) => void;
 
 const DEFAULT_COMMAND_TIMEOUT_MS = 15_000;
 
@@ -44,8 +45,10 @@ export class CdpClient {
   private readonly defaultTimeoutMs: number;
   private readonly pending = new Map<number, PendingCommand>();
   private readonly listeners = new Map<string, Set<CdpEventListener>>();
+  private readonly disconnectListeners = new Set<CdpDisconnectListener>();
   private nextId = 1;
   private closed = false;
+  private closeError: Error | undefined;
 
   private constructor(socket: WebSocket, defaultTimeoutMs: number) {
     this.socket = socket;
@@ -163,6 +166,17 @@ export class CdpClient {
     };
   }
 
+  onDisconnect(listener: CdpDisconnectListener): () => void {
+    if (this.closed) {
+      listener(this.closeError ?? new Error('CDP client closed'));
+      return () => {};
+    }
+    this.disconnectListeners.add(listener);
+    return () => {
+      this.disconnectListeners.delete(listener);
+    };
+  }
+
   close(): Promise<void> {
     if (this.closed) return Promise.resolve();
     this.handleDisconnect(new Error('CDP client closed'));
@@ -228,11 +242,16 @@ export class CdpClient {
   private handleDisconnect(error: Error): void {
     if (this.closed) return;
     this.closed = true;
+    this.closeError = error;
     for (const entry of this.pending.values()) {
       clearTimeout(entry.timer);
       entry.reject(error);
     }
     this.pending.clear();
     this.listeners.clear();
+    for (const listener of this.disconnectListeners) {
+      listener(error);
+    }
+    this.disconnectListeners.clear();
   }
 }
