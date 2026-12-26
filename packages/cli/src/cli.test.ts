@@ -109,6 +109,64 @@ describe('miter CLI (bundled dist/cli.js)', () => {
     expect(`${strictRes.stdout}${strictRes.stderr}`).toContain('MTR-ENV-001');
   });
 
+  it('surfaces MTR-PARSE-001 before MTR-ENV-001 for malformed SVG under --rendered when Chrome is unavailable', () => {
+    const dir = makeTempDir();
+    const file = path.join(dir, 'broken.svg');
+    fs.writeFileSync(file, MALFORMED_SVG, 'utf8');
+
+    const res = runCli(['check', file, '--rendered', '--format', 'json'], {
+      env: { MITER_CHROME_PATH: '/nonexistent/chrome' },
+    });
+    expect(res.status).toBe(2);
+    const payload = JSON.parse(res.stdout) as {
+      fatal: Array<{ code: string }>;
+    };
+    expect(payload.fatal.some((item) => item.code === 'MTR-PARSE-001')).toBe(true);
+    expect(payload.fatal.some((item) => item.code === 'MTR-ENV-001')).toBe(false);
+  });
+
+  it('does not write fixed SVG files when Chrome is unavailable under --rendered or --strict-env', () => {
+    const dir = makeTempDir();
+    const file = path.join(dir, 'no-viewbox.svg');
+    fs.writeFileSync(file, MISSING_VIEWBOX_SVG, 'utf8');
+
+    const renderedRes = runCli(['fix', file, '--rendered', '--format', 'json'], {
+      env: { MITER_CHROME_PATH: '/nonexistent/chrome' },
+    });
+    expect(renderedRes.status).toBe(2);
+    const renderedPayload = JSON.parse(renderedRes.stdout) as {
+      fatal: Array<{ code: string }>;
+    };
+    expect(renderedPayload.fatal.some((item) => item.code === 'MTR-ENV-001')).toBe(true);
+    expect(fs.readFileSync(file, 'utf8')).toBe(MISSING_VIEWBOX_SVG);
+
+    const strictRes = runCli(['fix', file, '--strict-env'], {
+      env: { MITER_CHROME_PATH: '/nonexistent/chrome' },
+    });
+    expect(strictRes.status).toBe(2);
+    expect(`${strictRes.stdout}${strictRes.stderr}`).toContain('MTR-ENV-001');
+    expect(fs.readFileSync(file, 'utf8')).toBe(MISSING_VIEWBOX_SVG);
+  });
+
+  it('rejects empty or whitespace-only --config and --render-png values with exit 2', () => {
+    const dir = makeTempDir();
+    const file = path.join(dir, 'clean.svg');
+    fs.writeFileSync(file, CLEAN_ICON_SVG, 'utf8');
+
+    for (const badArgs of [
+      ['check', file, '--static-only', '--config='],
+      ['check', file, '--static-only', '--config', '   '],
+      ['fix', file, '--dry-run', '--static-only', '--config='],
+      ['inspect', file, '--render-png='],
+      ['inspect', file, '--render-png', '   '],
+      ['inspect', file, '--config='],
+    ]) {
+      const res = runCli(badArgs, { env: { MITER_CHROME_PATH: '/nonexistent/chrome' } });
+      expect(res.status, `expected exit 2 for ${badArgs.join(' ')}`).toBe(2);
+      expect(res.stderr).toMatch(/Invalid --(?:config|render-png) value/);
+    }
+  });
+
   it('marks rendered rules skipped (CHROME_UNAVAILABLE) in default --auto mode without exiting 2', () => {
     const dir = makeTempDir();
     const file = path.join(dir, 'clean.svg');

@@ -102,6 +102,9 @@ function checkDefsIdCollisionBatch(contexts: readonly StaticRuleContext[]): Diag
 
   const byId = new Map<string, BatchIdOccurrence[]>();
   for (const ctx of contexts) {
+    if (ctx.profile === 'standalone') {
+      continue;
+    }
     const seenInFile = new Set<string>();
     for (const { id, element } of collectElementIds(ctx.parsed.root)) {
       if (seenInFile.has(id)) {

@@ -41,6 +41,7 @@ describe('core static rules — spec fixture conformance', () => {
       for (const fileName of passFiles) {
         const source = await fs.readFile(path.join(dirPath, fileName), 'utf8');
         const report = checkStatic([{ file: `specs/fixtures/core/${slug}/${fileName}`, source }]);
+        expect(report.fatal, `expected no fatal errors for ${fileName}`).toEqual([]);
         const hits = report.verdicts[0]?.diagnostics.filter((d) => d.ruleId === ruleId) ?? [];
         expect(hits, `expected ${ruleId} to pass ${fileName}`).toEqual([]);
       }
@@ -48,6 +49,7 @@ describe('core static rules — spec fixture conformance', () => {
       for (const fileName of failFiles) {
         const source = await fs.readFile(path.join(dirPath, fileName), 'utf8');
         const report = checkStatic([{ file: `specs/fixtures/core/${slug}/${fileName}`, source }]);
+        expect(report.fatal, `expected no fatal errors for ${fileName}`).toEqual([]);
         const hits = report.verdicts[0]?.diagnostics.filter((d) => d.ruleId === ruleId) ?? [];
         expect(hits.length, `expected ${ruleId} to fail ${fileName}`).toBeGreaterThanOrEqual(1);
         const meta = getCatalogRule(ruleId);
@@ -84,6 +86,59 @@ describe('defs-id-collision', () => {
         .flatMap((v) => v.diagnostics)
         .some((d) => d.ruleId === 'miter/core/defs-id-collision' && d.severity === 'error'),
     ).toBe(true);
+  });
+
+  it('excludes standalone SVGs from cross-file duplicate checks while preserving inline cross-file and single-file duplicate errors', () => {
+    const sa1 = {
+      file: 'standalone-a.svg',
+      source:
+        '<svg viewBox="0 0 100 100" data-miter-profile="standalone" role="img"><title>A</title><defs><linearGradient id="brand-grad"/></defs><rect fill="url(#brand-grad)" width="100" height="100"/></svg>',
+    };
+    const sa2 = {
+      file: 'standalone-b.svg',
+      source:
+        '<svg viewBox="0 0 100 100" data-miter-profile="standalone" role="img"><title>B</title><defs><linearGradient id="brand-grad"/></defs><rect fill="url(#brand-grad)" width="100" height="100"/></svg>',
+    };
+    const inline1 = {
+      file: 'inline-a.svg',
+      source:
+        '<svg viewBox="0 0 24 24" data-miter-profile="icon" aria-hidden="true" focusable="false"><defs><linearGradient id="brand-grad"/></defs><rect fill="url(#brand-grad)" width="24" height="24"/></svg>',
+    };
+    const inline2 = {
+      file: 'inline-b.svg',
+      source:
+        '<svg viewBox="0 0 100 100" data-miter-profile="illustration" role="img"><title>C</title><defs><linearGradient id="brand-grad"/></defs><rect fill="url(#brand-grad)" width="100" height="100"/></svg>',
+    };
+
+    const standaloneBatch = checkStatic([sa1, sa2]);
+    expect(
+      standaloneBatch.verdicts
+        .flatMap((v) => v.diagnostics)
+        .filter((d) => d.ruleId === 'miter/core/defs-id-collision'),
+    ).toEqual([]);
+
+    const mixedBatch = checkStatic([sa1, inline1, inline2]);
+    const crossHits = mixedBatch.verdicts
+      .flatMap((v) => v.diagnostics)
+      .filter(
+        (d) =>
+          d.ruleId === 'miter/core/defs-id-collision' &&
+          d.evidence['kind'] === 'cross-file-duplicate',
+      );
+    expect(crossHits).toHaveLength(2);
+    expect(crossHits.every((d) => d.severity === 'error')).toBe(true);
+    expect(crossHits.map((d) => d.file).sort()).toEqual(['inline-a.svg', 'inline-b.svg']);
+
+    const dupStandalone = {
+      file: 'dup-standalone.svg',
+      source:
+        '<svg viewBox="0 0 100 100" data-miter-profile="standalone" role="img"><title>D</title><defs><clipPath id="hero-clip"/><clipPath id="hero-clip"/></defs></svg>',
+    };
+    expect(
+      checkStatic([dupStandalone]).verdicts[0]?.diagnostics.find(
+        (d) => d.ruleId === 'miter/core/defs-id-collision',
+      )?.severity,
+    ).toBe('error');
   });
 
   it('flags generic exporter IDs as error on web profiles and warn on standalone, while duplicates are always error', () => {

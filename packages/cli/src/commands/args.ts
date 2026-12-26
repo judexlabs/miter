@@ -72,6 +72,9 @@ function parseCommonFlag(
   }
   if (matchesFlag(token, '--config')) {
     const { value, nextIndex } = readFlagValue(argv, index, '--config');
+    if (value.trim().length === 0) {
+      throw new Error('Invalid --config value. Expected a non-empty file path.');
+    }
     state.configPath = value;
     return { handled: true, nextIndex };
   }
@@ -178,6 +181,9 @@ export function parseInspectArgs(argv: readonly string[]): InspectCommandArgs {
     if (matchesFlag(token, '--render-png')) {
       const { value, nextIndex } = readFlagValue(argv, i, '--render-png');
       i = nextIndex;
+      if (value.trim().length === 0) {
+        throw new Error('Invalid --render-png value. Expected a non-empty file path.');
+      }
       parsed.renderPngPath = value;
       continue;
     }

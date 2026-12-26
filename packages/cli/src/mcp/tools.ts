@@ -196,18 +196,6 @@ export function registerMiterTools(server: McpServer, sessionManager: WarmSessio
         config: cfg.config,
       });
 
-      let wrote = false;
-      if (write && resolved.absPath && fixed.changed && !fixed.fatal) {
-        try {
-          await writeFileAtomically(resolved.absPath, fixed.source);
-          wrote = true;
-        } catch (error) {
-          return errorResult(
-            `Failed to write "${filePath}": ${error instanceof Error ? error.message : String(error)}`,
-          );
-        }
-      }
-
       try {
         const report = await runAuditWithWarmSession(
           { file: resolved.svgInput.file, source: fixed.source },
@@ -218,13 +206,29 @@ export function registerMiterTools(server: McpServer, sessionManager: WarmSessio
             sessionManager,
           },
         );
+        const envBlocked = report.fatal.some((item) => item.code === 'MTR-ENV-001');
+
+        let wrote = false;
+        if (write && resolved.absPath && fixed.changed && !fixed.fatal && !envBlocked) {
+          try {
+            await writeFileAtomically(resolved.absPath, fixed.source);
+            wrote = true;
+          } catch (error) {
+            return errorResult(
+              `Failed to write "${filePath}": ${error instanceof Error ? error.message : String(error)}`,
+            );
+          }
+        }
+
         const parsedReport = JSON.parse(formatJson(report)) as Record<string, unknown>;
-        const summary = [
-          fixed.changed
-            ? `${wrote ? 'Wrote' : 'Previewed'} safe fixes for ${resolved.svgInput.file} (applied: ${fixed.appliedRules.join(', ')}).`
-            : `No safe autofixes changed ${resolved.svgInput.file}.`,
-          formatCompact(report),
-        ].join('\n');
+        const actionSummary = !fixed.changed
+          ? `No safe autofixes changed ${resolved.svgInput.file}.`
+          : wrote
+            ? `Wrote safe fixes for ${resolved.svgInput.file} (applied: ${fixed.appliedRules.join(', ')}).`
+            : envBlocked && write
+              ? `Skipped writing safe fixes for ${resolved.svgInput.file} because rendered checks were unavailable (applied in preview: ${fixed.appliedRules.join(', ')}).`
+              : `Previewed safe fixes for ${resolved.svgInput.file} (applied: ${fixed.appliedRules.join(', ')}).`;
+        const summary = [actionSummary, formatCompact(report)].join('\n');
 
         return {
           ...(report.fatal.length > 0 ? { isError: true } : {}),

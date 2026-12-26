@@ -22,7 +22,7 @@ Inline SVGs share a single HTML document ID namespace. When two icons or illustr
 
 ## Implement & Fix
 
-Name IDs with a unique, descriptive prefix (e.g. `id="hero-bar-clip"`). Note: duplicate IDs in any profile (and cross-file duplicates) are `error`; generic exporter IDs in `standalone` are `warn`. Running `--fix` rewrites IDs on `<defs>` children and top-level `<clipPath>`, `<mask>`, `<pattern>`, `<marker>`, `<linearGradient>`, `<radialGradient>`, `<filter>`, and `<symbol>` elements—along with matching `url(#id)`, `href="#id"`, and `xlink:href="#id"` references—using a deterministic `m-<6hex>-` prefix derived from the relative path (or normalized content for inline inputs). IDs already matching `^m-[0-9a-f]{6}-` are skipped for strict idempotence.
+Name IDs with a unique, descriptive prefix (e.g. `id="hero-bar-clip"`). Note: duplicate IDs within a document are `error` in any profile; cross-file duplicates are `error` for inline web profiles (`icon`, `illustration`, `diagram`) and exclude `standalone`; generic exporter IDs in `standalone` are `warn`. Running `--fix` rewrites IDs on `<defs>` children and top-level `<clipPath>`, `<mask>`, `<pattern>`, `<marker>`, `<linearGradient>`, `<radialGradient>`, `<filter>`, and `<symbol>` elements—along with matching `url(#id)`, `href="#id"`, and `xlink:href="#id"` references—using a deterministic `m-<6hex>-` prefix derived from the relative path (or normalized content for inline inputs). IDs already matching `^m-[0-9a-f]{6}-` are skipped for strict idempotence.
 
 ## Do NOT
 

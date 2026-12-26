@@ -136,6 +136,9 @@ describe('plugin and documentation contracts', () => {
       'README.md',
       'INSTALL.md',
       'CHANGELOG.md',
+      'LICENSE',
+      'LICENSE-DOCS',
+      'NOTICE',
       'packages/cli/README.md',
       'packages/cli/LICENSE',
       'packages/cli/LICENSE-DOCS',
@@ -148,6 +151,15 @@ describe('plugin and documentation contracts', () => {
       expect(fs.readFileSync(fullPath, 'utf8').trim().length).toBeGreaterThan(0);
     }
 
+    for (const fileName of ['LICENSE', 'LICENSE-DOCS', 'NOTICE']) {
+      const rootBuf = fs.readFileSync(path.join(REPO_ROOT, fileName));
+      const pkgBuf = fs.readFileSync(path.join(REPO_ROOT, 'packages/cli', fileName));
+      expect(
+        pkgBuf.equals(rootBuf),
+        `packages/cli/${fileName} must match root ${fileName} byte-for-byte`,
+      ).toBe(true);
+    }
+
     const ciWorkflow = fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/ci.yml'), 'utf8');
     expect(ciWorkflow).toContain('node scripts/build-specs.ts --check');
     expect(ciWorkflow).toContain('pnpm build');
@@ -156,7 +168,7 @@ describe('plugin and documentation contracts', () => {
     expect(ciWorkflow).toContain("node-version: '24'");
   });
 
-  it('contains zero local home paths, file:../ overrides, or private references across plugins, specs, and root docs', () => {
+  it('contains zero local home paths, file:../ overrides, or private references across plugins, specs, package sources, AGENTS.md, and root docs', () => {
     const docAndManifestFiles = [
       'README.md',
       'INSTALL.md',
@@ -174,14 +186,19 @@ describe('plugin and documentation contracts', () => {
       .map((rel) => path.join(REPO_ROOT, rel))
       .filter((abs) => fs.existsSync(abs));
 
+    const packageSrcDirs = fs
+      .readdirSync(path.join(REPO_ROOT, 'packages'), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => path.join(REPO_ROOT, 'packages', entry.name, 'src'));
+
     const scanTargets = [
       ...collectFilesRecursively(path.join(REPO_ROOT, 'plugins')),
       ...collectFilesRecursively(path.join(REPO_ROOT, 'specs')),
+      ...packageSrcDirs.flatMap((dir) => collectFilesRecursively(dir)),
       ...docAndManifestFiles,
     ];
 
-    const forbiddenPatterns = [
-      /file:\.\.\//,
+    const privateAndHomePatterns = [
       /\/(?:Users|home)\/[A-Za-z0-9._-]+/,
       /[A-Za-z]:\\Users\\/,
       /\.github-private/,
@@ -189,6 +206,11 @@ describe('plugin and documentation contracts', () => {
       /judexlabs\/curia/,
       /curia\.judexlabs\.com/,
       /id\.judexlabs\.com/,
+    ];
+
+    const forbiddenPatterns = [
+      /file:\.\.\//,
+      ...privateAndHomePatterns,
       /docs\/superpowers/,
       /\.superpowers/,
     ];
@@ -199,6 +221,11 @@ describe('plugin and documentation contracts', () => {
       for (const pattern of forbiddenPatterns) {
         expect(content, `Forbidden pattern ${pattern} found in ${rel}`).not.toMatch(pattern);
       }
+    }
+
+    const agentsContent = fs.readFileSync(path.join(REPO_ROOT, 'AGENTS.md'), 'utf8');
+    for (const pattern of privateAndHomePatterns) {
+      expect(agentsContent, `Forbidden pattern ${pattern} found in AGENTS.md`).not.toMatch(pattern);
     }
   });
 });

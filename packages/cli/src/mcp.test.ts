@@ -168,6 +168,22 @@ describe('miter stdio MCP server (bundled dist/cli.js)', () => {
       });
       expect(fixWriteWithoutPath.isError).toBe(true);
 
+      const envBlockedFile = path.join(dir, 'env-blocked.svg');
+      fs.writeFileSync(envBlockedFile, MISSING_VIEWBOX_SVG, 'utf8');
+      const fixRenderedFail = await client.callTool({
+        name: 'miter_fix',
+        arguments: { path: envBlockedFile, write: true, mode: 'rendered' },
+      });
+      expect(fixRenderedFail.isError).toBe(true);
+      expect(getText(fixRenderedFail)).toContain('MTR-ENV-001');
+      const envBlockedData = fixRenderedFail.structuredContent as {
+        changed: boolean;
+        wrote: boolean;
+      };
+      expect(envBlockedData.changed).toBe(true);
+      expect(envBlockedData.wrote).toBe(false);
+      expect(fs.readFileSync(envBlockedFile, 'utf8')).toBe(MISSING_VIEWBOX_SVG);
+
       const inspectFail = await client.callTool({
         name: 'miter_inspect',
         arguments: { svg: CLEAN_ICON_SVG },

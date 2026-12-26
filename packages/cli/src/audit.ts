@@ -1,6 +1,6 @@
 import { getCatalog, getCatalogRule } from '@judexlabs/miter-core/catalog';
-import type { Diagnostic, SkippedRule } from '@judexlabs/miter-core/diagnostics';
-import { checkStatic, type FatalParseError } from '@judexlabs/miter-core/engine';
+import type { Diagnostic, FileVerdict, SkippedRule } from '@judexlabs/miter-core/diagnostics';
+import { checkStatic } from '@judexlabs/miter-core/engine';
 import {
   type CombinedReport,
   formatCompact,
@@ -91,6 +91,18 @@ export function computeExitCode(report: CombinedReport, maxWarnings?: number): n
   return 0;
 }
 
+function hasActiveRenderedRule(verdicts: readonly FileVerdict[], config: MiterConfig): boolean {
+  const renderedRules = getCatalog().filter((rule) => rule.layer === 'rendered');
+  return verdicts.some(
+    (verdict) =>
+      !verdict.fatal &&
+      renderedRules.some(
+        (rule) =>
+          getOverrideSeverity(config, rule.id) !== 'off' && rule.profiles.includes(verdict.profile),
+      ),
+  );
+}
+
 export async function runAudit(
   inputs: readonly SvgInput[],
   options: {
@@ -102,29 +114,6 @@ export async function runAudit(
     session?: BrowserSession;
   },
 ): Promise<CombinedReport> {
-  const failClosed = options.mode === 'rendered' || options.strictEnv === true;
-  if (failClosed && !options.session) {
-    const discovery = discoverChrome(options.chromePath);
-    if (!discovery.found) {
-      const fatal: FatalParseError[] = [
-        {
-          code: 'MTR-ENV-001',
-          message: discovery.message,
-          file: inputs[0]?.file ?? '<environment>',
-        },
-      ];
-      return {
-        verdicts: [],
-        fatal,
-        summary: { errors: 0, warnings: 0, infos: 0 },
-        environment: {
-          chromeAvailable: false,
-          renderedSkippedReason: 'CHROME_UNAVAILABLE',
-        },
-      };
-    }
-  }
-
   const staticReport = checkStatic(inputs, {
     flagProfile: options.flagProfile,
     config: options.config,
@@ -144,6 +133,23 @@ export async function runAudit(
   const renderedInputs = inputs.filter((input) => !fatalFiles.has(input.file));
   if (renderedInputs.length === 0) {
     return combined;
+  }
+
+  const failClosed = options.mode === 'rendered' || options.strictEnv === true;
+  if (failClosed && !options.session && hasActiveRenderedRule(combined.verdicts, options.config)) {
+    const discovery = discoverChrome(options.chromePath);
+    if (!discovery.found) {
+      combined.fatal.push({
+        code: 'MTR-ENV-001',
+        message: discovery.message,
+        file: renderedInputs[0]?.file ?? '<environment>',
+      });
+      combined.environment = {
+        chromeAvailable: false,
+        renderedSkippedReason: 'CHROME_UNAVAILABLE',
+      };
+      return combined;
+    }
   }
 
   const renderedReport = await checkRendered(renderedInputs, {

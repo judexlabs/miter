@@ -45,28 +45,17 @@ export async function runFix(argv: readonly string[], cwd = process.cwd()): Prom
   }
 
   const nextInputs: SvgInput[] = [];
-  const summaryLines: string[] = [];
+  const fixedEntries: Array<{
+    input: (typeof inputs)[number];
+    fixed: ReturnType<typeof fixSvg>;
+  }> = [];
 
   for (const input of inputs) {
     const fixed = fixSvg(
       { file: input.file, source: input.source },
       { flagProfile: args.flagProfile, config },
     );
-
-    if (!fixed.fatal && fixed.changed) {
-      if (!args.dryRun) {
-        try {
-          await writeFileAtomically(input.absPath, fixed.source);
-        } catch (error) {
-          process.stderr.write(
-            `Failed to write ${input.file}: ${error instanceof Error ? error.message : String(error)}\n`,
-          );
-          return 2;
-        }
-      }
-      const verb = args.dryRun ? 'Would fix' : 'Fixed';
-      summaryLines.push(`${verb} ${input.file} (applied: ${fixed.appliedRules.join(', ')})`);
-    }
+    fixedEntries.push({ input, fixed });
     nextInputs.push({ file: input.file, source: fixed.source });
   }
 
@@ -77,6 +66,28 @@ export async function runFix(argv: readonly string[], cwd = process.cwd()): Prom
     mode,
     strictEnv: args.strictEnv,
   });
+
+  const envBlocked = report.fatal.some((item) => item.code === 'MTR-ENV-001');
+  const summaryLines: string[] = [];
+
+  if (!envBlocked) {
+    for (const { input, fixed } of fixedEntries) {
+      if (!fixed.fatal && fixed.changed) {
+        if (!args.dryRun) {
+          try {
+            await writeFileAtomically(input.absPath, fixed.source);
+          } catch (error) {
+            process.stderr.write(
+              `Failed to write ${input.file}: ${error instanceof Error ? error.message : String(error)}\n`,
+            );
+            return 2;
+          }
+        }
+        const verb = args.dryRun ? 'Would fix' : 'Fixed';
+        summaryLines.push(`${verb} ${input.file} (applied: ${fixed.appliedRules.join(', ')})`);
+      }
+    }
+  }
 
   if (args.format === 'compact' && summaryLines.length > 0) {
     process.stdout.write(`${summaryLines.join('\n')}\n`);
