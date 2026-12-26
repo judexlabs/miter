@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 export type FakeChromeMode =
+  | 'exit-before-devtools'
   | 'drain-stderr'
   | 'drop-on-navigate'
   | 'stall-on-navigate'
@@ -218,6 +219,11 @@ server.on('upgrade', (req, socket) => {
 process.on('SIGTERM', () => {
   server.close(() => process.exit(0));
 });
+
+if (mode === 'exit-before-devtools') {
+  process.stderr.write('simulated early startup failure\\n');
+  process.exit(1);
+}
 
 server.listen(0, '127.0.0.1', () => {
   const addr = server.address();

@@ -17,6 +17,19 @@ export function buildChromeArgs(userDataDir: string): string[] {
     '--disable-gpu',
     '--no-first-run',
     '--no-default-browser-check',
+    '--disable-background-networking',
+    '--disable-breakpad',
+    '--disable-component-update',
+    '--disable-crash-reporter',
+    '--disable-default-apps',
+    '--disable-dev-shm-usage',
+    '--disable-extensions',
+    '--disable-sync',
+    '--metrics-recording-only',
+    '--mute-audio',
+    '--no-pings',
+    '--password-store=basic',
+    '--use-mock-keychain',
     '--remote-debugging-port=0',
     `--user-data-dir=${userDataDir}`,
   ];
@@ -82,6 +95,20 @@ export function isProcessRunning(child: ChildProcess): boolean {
 
 export function tryKillProcess(child: ChildProcess, signal: NodeJS.Signals): boolean {
   if (!isProcessRunning(child)) return false;
+  if (process.platform !== 'win32' && child.pid !== undefined) {
+    try {
+      process.kill(-child.pid, signal);
+      return true;
+    } catch (error) {
+      if (getErrnoCode(error) !== 'ESRCH') {
+        const message = error instanceof Error ? error.message : String(error);
+        process.emitWarning(
+          `Failed to send ${signal} to Chrome process group ${child.pid}: ${message}`,
+        );
+        return false;
+      }
+    }
+  }
   try {
     return child.kill(signal);
   } catch (error) {

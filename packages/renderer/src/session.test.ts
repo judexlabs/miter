@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vite-plus/test';
 import { discoverChrome } from './chrome-discovery.js';
+import { buildChromeArgs } from './chrome-process.js';
 import { createFakeChromeFixture, type FakeChromeMode } from './fake-chrome-fixture.js';
 import { buildHarnessDocument, buildHarnessUrl } from './harness.js';
 import { ChromeUnavailableError, createBrowserSession } from './session.js';
@@ -74,6 +75,19 @@ async function withFakeChromeMode<T>(
 }
 
 describe('createBrowserSession', () => {
+  it('builds hardened headless Chrome args without disabling the sandbox', () => {
+    const args = buildChromeArgs('/tmp/miter-profile');
+    expect(args).toContain('--headless=new');
+    expect(args).toContain('--password-store=basic');
+    expect(args).toContain('--use-mock-keychain');
+    expect(args).toContain('--disable-breakpad');
+    expect(args).toContain('--disable-crash-reporter');
+    expect(args).toContain('--disable-background-networking');
+    expect(args).toContain('--disable-dev-shm-usage');
+    expect(args).toContain('--user-data-dir=/tmp/miter-profile');
+    expect(args).not.toContain('--no-sandbox');
+  });
+
   it('rejects with ChromeUnavailableError (MTR-ENV-001) when chromePath is invalid', async () => {
     const call = createBrowserSession({ chromePath: '/nonexistent/miter-chrome-binary' });
     await expect(call).rejects.toBeInstanceOf(ChromeUnavailableError);
@@ -146,12 +160,34 @@ describe('createBrowserSession', () => {
         chromePath,
         idleTimeoutMs: 150,
       });
-      const tmpDir = session.userDataDir;
-      expect(fs.existsSync(tmpDir)).toBe(true);
+      try {
+        const tmpDir = session.userDataDir;
+        expect(fs.existsSync(tmpDir)).toBe(true);
 
-      const cleaned = await waitForDirectoryRemoval(tmpDir);
-      expect(cleaned).toBe(true);
-      await session.close();
+        const cleaned = await waitForDirectoryRemoval(tmpDir);
+        expect(cleaned).toBe(true);
+      } finally {
+        await session.close();
+      }
+    },
+  );
+
+  it.skipIf(process.platform === 'win32')(
+    'cleans up startup signal listeners when Chrome exits before DevTools URL',
+    async () => {
+      await withFakeChromeMode('exit-before-devtools', async (executablePath) => {
+        const beforeSigint = process.listenerCount('SIGINT');
+        const beforeSigterm = process.listenerCount('SIGTERM');
+        const beforeExit = process.listenerCount('exit');
+
+        await expect(createBrowserSession({ chromePath: executablePath })).rejects.toThrow(
+          /exited before DevTools endpoint was ready/,
+        );
+
+        expect(process.listenerCount('SIGINT')).toBe(beforeSigint);
+        expect(process.listenerCount('SIGTERM')).toBe(beforeSigterm);
+        expect(process.listenerCount('exit')).toBe(beforeExit);
+      });
     },
   );
 

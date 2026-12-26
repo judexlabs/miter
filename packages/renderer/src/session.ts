@@ -364,10 +364,52 @@ export async function createBrowserSession(
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'miter-chrome-'));
   let child: ChildProcess | undefined;
   let client: CdpClient | undefined;
+  let startupCleaned = false;
+
+  const detachStartupListeners = (): void => {
+    process.off('exit', onStartupExit);
+    process.off('SIGINT', onStartupSigint);
+    process.off('SIGTERM', onStartupSigterm);
+  };
+
+  const cleanupStartupSync = (): void => {
+    if (startupCleaned) return;
+    startupCleaned = true;
+    detachStartupListeners();
+    if (child && isProcessRunning(child)) {
+      tryKillProcess(child, 'SIGKILL');
+    }
+    removeTempDir(userDataDir);
+  };
+
+  const onStartupExit = (): void => {
+    cleanupStartupSync();
+  };
+
+  const onStartupSigint = (): void => {
+    const shouldReemit = process.listenerCount('SIGINT') === 1;
+    cleanupStartupSync();
+    if (shouldReemit) {
+      process.kill(process.pid, 'SIGINT');
+    }
+  };
+
+  const onStartupSigterm = (): void => {
+    const shouldReemit = process.listenerCount('SIGTERM') === 1;
+    cleanupStartupSync();
+    if (shouldReemit) {
+      process.kill(process.pid, 'SIGTERM');
+    }
+  };
+
+  process.on('exit', onStartupExit);
+  process.on('SIGINT', onStartupSigint);
+  process.on('SIGTERM', onStartupSigterm);
 
   try {
     child = spawn(discovery.executablePath, buildChromeArgs(userDataDir), {
       stdio: ['ignore', 'ignore', 'pipe'],
+      detached: process.platform !== 'win32',
     });
     const browserWsUrl = await waitForDevToolsUrl(child, launchTimeoutMs);
     client = await CdpClient.connect(browserWsUrl, commandTimeoutMs);
@@ -385,17 +427,23 @@ export async function createBrowserSession(
     await client.send('Network.enable', undefined, sessionId);
     await client.send('Network.setBlockedURLs', { urls: BLOCKED_URL_PATTERNS }, sessionId);
 
-    return createSessionHandle(client, sessionId, child, userDataDir, {
+    const handle = createSessionHandle(client, sessionId, child, userDataDir, {
       idleTimeoutMs: options.idleTimeoutMs,
       commandTimeoutMs,
     });
+    detachStartupListeners();
+    return handle;
   } catch (error) {
-    await client?.close();
-    if (child && isProcessRunning(child)) {
-      tryKillProcess(child, 'SIGKILL');
-      await waitForChildExit(child, 1000);
+    try {
+      await client?.close();
+      if (child && isProcessRunning(child)) {
+        tryKillProcess(child, 'SIGKILL');
+        await waitForChildExit(child, 1000);
+      }
+      removeTempDir(userDataDir);
+    } finally {
+      detachStartupListeners();
     }
-    removeTempDir(userDataDir);
     throw error;
   }
 }

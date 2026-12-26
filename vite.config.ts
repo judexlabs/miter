@@ -46,6 +46,7 @@ export default defineConfig({
           name: 'renderer',
           environment: 'node',
           include: ['packages/renderer/**/*.test.ts'],
+          fileParallelism: false,
         },
       },
       {

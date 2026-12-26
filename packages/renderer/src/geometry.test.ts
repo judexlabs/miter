@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vite-plus/test';
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { discoverChrome } from './chrome-discovery.js';
 import { checkRendered } from './geometry.js';
 import { inspectSvg } from './inspect.js';
-import { ChromeUnavailableError } from './session.js';
+import { ChromeUnavailableError, createBrowserSession } from './session.js';
+import type { BrowserSession } from './types.js';
 
 const FIXTURES_ROOT = path.resolve(import.meta.dirname, '../../../specs/fixtures/diagram');
 const RENDERED_RULE_SLUGS = [
@@ -90,16 +91,38 @@ describe('checkRendered chrome unavailability', () => {
 });
 
 describe.skipIf(!hasChrome)('rendered geometry rules (Chrome)', () => {
+  let sharedSession: BrowserSession | undefined;
+
+  const getSharedSession = (): BrowserSession => {
+    if (!sharedSession) {
+      throw new Error('Shared browser session was not initialized.');
+    }
+    return sharedSession;
+  };
+
+  beforeAll(async () => {
+    sharedSession = await createBrowserSession();
+  });
+
+  afterAll(async () => {
+    const session = sharedSession;
+    sharedSession = undefined;
+    if (session) {
+      await session.close();
+    }
+  });
+
   it('normalizes scaled viewBox and nested CTM without false-positive clipping', async () => {
     const svg =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" data-miter-profile="icon"><g transform="translate(4, 4) scale(0.5)"><rect id="inner" x="0" y="0" width="20" height="20"/></g></svg>';
-    const report = await checkRendered([{ file: 'scaled.svg', source: svg }]);
+    const session = getSharedSession();
+    const report = await checkRendered([{ file: 'scaled.svg', source: svg }], { session });
     expect(report.status).toBe('ran');
     expect(report.diagnostics.filter((d) => d.ruleId === 'miter/diagram/viewbox-clipping')).toEqual(
       [],
     );
 
-    const inspected = await inspectSvg({ file: 'scaled.svg', source: svg });
+    const inspected = await inspectSvg({ file: 'scaled.svg', source: svg }, { session });
     expect(inspected.viewBox).toEqual({ x: 0, y: 0, width: 24, height: 24 });
     const rect = inspected.elements.find((el) => el.id === 'inner');
     expect(rect).toBeDefined();
@@ -138,7 +161,10 @@ describe.skipIf(!hasChrome)('rendered geometry rules (Chrome)', () => {
       }
     }
 
-    const report = await checkRendered(inputs.map(({ file, source }) => ({ file, source })));
+    const report = await checkRendered(
+      inputs.map(({ file, source }) => ({ file, source })),
+      { session: getSharedSession() },
+    );
     expect(report.status).toBe('ran');
 
     const passFixtures = inputs.filter((fixture) => fixture.kind === 'pass');
@@ -210,12 +236,15 @@ describe.skipIf(!hasChrome)('rendered geometry rules (Chrome)', () => {
       '</svg>',
     ].join('\n');
 
-    const report = await checkRendered([
-      { file: 'ignored.svg', source: ignoredClip },
-      { file: 'clipped.svg', source: maskedAndClipped },
-      { file: 'roles.svg', source: rolesAndBackdrop },
-      { file: 'node-collision.svg', source: nodeRoleCollision },
-    ]);
+    const report = await checkRendered(
+      [
+        { file: 'ignored.svg', source: ignoredClip },
+        { file: 'clipped.svg', source: maskedAndClipped },
+        { file: 'roles.svg', source: rolesAndBackdrop },
+        { file: 'node-collision.svg', source: nodeRoleCollision },
+      ],
+      { session: getSharedSession() },
+    );
 
     expect(report.status).toBe('ran');
     expect(report.diagnostics.filter((d) => d.file === 'ignored.svg')).toHaveLength(0);
@@ -290,10 +319,13 @@ describe.skipIf(!hasChrome)('rendered geometry rules (Chrome)', () => {
       '</svg>',
     ].join('\n');
 
-    const report = await checkRendered([
-      { file: 'heuristics.svg', source: backdropContrast },
-      { file: 'neg-origin.svg', source: negativeOrigin },
-    ]);
+    const report = await checkRendered(
+      [
+        { file: 'heuristics.svg', source: backdropContrast },
+        { file: 'neg-origin.svg', source: negativeOrigin },
+      ],
+      { session: getSharedSession() },
+    );
 
     expect(report.status).toBe('ran');
     const hDiags = report.diagnostics.filter((d) => d.file === 'heuristics.svg');
@@ -335,11 +367,14 @@ describe.skipIf(!hasChrome)('rendered geometry rules (Chrome)', () => {
       '</svg>',
     ].join('\n');
 
-    const report = await checkRendered([
-      { file: 'css-fill.svg', source: cssFillSvg },
-      { file: 'placeholder.svg', source: invisiblePlaceholderSvg },
-      { file: 'fade-in.svg', source: fadeInOpacityZeroSvg },
-    ]);
+    const report = await checkRendered(
+      [
+        { file: 'css-fill.svg', source: cssFillSvg },
+        { file: 'placeholder.svg', source: invisiblePlaceholderSvg },
+        { file: 'fade-in.svg', source: fadeInOpacityZeroSvg },
+      ],
+      { session: getSharedSession() },
+    );
 
     expect(report.status).toBe('ran');
 
@@ -366,7 +401,10 @@ describe.skipIf(!hasChrome)('rendered geometry rules (Chrome)', () => {
       '</svg>',
     ].join('\n');
 
-    const withoutPng = await inspectSvg({ file: 'card.svg', source: svg });
+    const withoutPng = await inspectSvg(
+      { file: 'card.svg', source: svg },
+      { session: getSharedSession() },
+    );
     expect(withoutPng.profile).toBe('diagram');
     expect(withoutPng.profileSource).toBe('attribute');
     expect(withoutPng.viewBox).toEqual({ x: 0, y: 0, width: 240, height: 120 });
