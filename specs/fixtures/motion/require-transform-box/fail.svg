@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-miter-profile="icon" fill="none" aria-hidden="true" focusable="false">
+  <style>
+    @keyframes orbit-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spinner-arc {
+      transform-origin: center;
+      animation: orbit-spin 1s linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner-arc { animation: none; }
+    }
+  </style>
+  <path class="spinner-arc" d="M12 4a8 8 0 1 1-5.66 2.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>

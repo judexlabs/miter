@@ -1,0 +1,49 @@
+{
+  "name": "@judexlabs/miter",
+  "version": "0.1.0",
+  "description": "Precision SVG & motion linter, renderer-backed geometry inspector, safe autofixer, and MCP server.",
+  "keywords": [
+    "accessibility",
+    "animation",
+    "diagram",
+    "linter",
+    "mcp",
+    "miter",
+    "svg"
+  ],
+  "homepage": "https://github.com/judexlabs/miter",
+  "bugs": {
+    "url": "https://github.com/judexlabs/miter/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/judexlabs/miter.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "miter": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "LICENSE-DOCS",
+    "NOTICE",
+    "README.md"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@judexlabs/miter-core": "workspace:*",
+    "@judexlabs/miter-renderer": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

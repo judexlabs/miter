@@ -1,0 +1,21 @@
+Judex Labs — Miter
+Copyright (c) 2026 Judex Labs
+
+This product includes software developed by Judex Labs
+(https://github.com/judexlabs/miter).
+
+## Dual Licensing Summary
+
+- Source code, schemas, CLI, renderer probe, MCP server, and tooling:
+  MIT License (see `LICENSE`).
+- Rule specification prose and documentation under `specs/`:
+  Creative Commons Attribution 4.0 International (`CC BY 4.0`, see `LICENSE-DOCS`).
+
+## Trademarks & Brand Reservation
+
+"Judex", "Judex Labs", "Miter", and the 06B Meridian Split logo mark are
+trademarks and reserved brand assets of Judex Labs. All rights in these marks
+are reserved. They are excluded from both the MIT License and CC BY 4.0 and may
+not be used to endorse, impersonate, or redistribute derivative products
+without written permission from Judex Labs, other than for truthful nominative
+reference.

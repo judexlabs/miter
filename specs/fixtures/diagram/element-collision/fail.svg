@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" data-miter-profile="diagram" role="img" aria-labelledby="collision-fail-title">
+  <title id="collision-fail-title">Colliding diagram nodes</title>
+  <rect x="24" y="24" width="144" height="72" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <text x="72" y="65" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-size="14">Client</text>
+  <rect x="128" y="24" width="144" height="72" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <text x="220" y="65" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-size="14">Worker</text>
+</svg>

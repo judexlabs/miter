@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" data-miter-profile="illustration" role="img" aria-labelledby="color-fail-title">
+  <title id="color-fail-title">Hardcoded status card</title>
+  <rect x="8" y="8" width="104" height="64" rx="8" fill="#f8fafc" stroke="rgb(15, 23, 42)" stroke-width="2"/>
+  <circle cx="32" cy="40" r="10" fill="#ef4444"/>
+</svg>

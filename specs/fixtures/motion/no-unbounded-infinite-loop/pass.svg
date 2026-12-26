@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-miter-profile="icon" fill="none" aria-hidden="true" focusable="false">
+  <style>
+    @keyframes bell-ring {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(12deg); }
+    }
+    .bell-root:hover .bell-body {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: bell-ring 0.4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bell-root:hover .bell-body { animation: none; }
+    }
+  </style>
+  <g class="bell-root">
+    <path class="bell-body" d="M6 16h12l-1.5-6a4.5 4.5 0 0 0-9 0L6 16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" data-miter-profile="diagram" role="img" aria-labelledby="edge-pass-title">
+  <title id="edge-pass-title">Edge with clear label offset</title>
+  <rect x="16" y="40" width="80" height="40" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <text x="56" y="65" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-size="13">In</text>
+  <rect x="224" y="40" width="80" height="40" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <text x="264" y="65" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-size="13">Out</text>
+  <path data-miter-role="edge" d="M96 60L224 60" stroke="currentColor" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/>
+  <text x="160" y="44" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-size="12">HTTPS</text>
+</svg>

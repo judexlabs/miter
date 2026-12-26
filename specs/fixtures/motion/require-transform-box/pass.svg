@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-miter-profile="icon" fill="none" aria-hidden="true" focusable="false">
+  <style>
+    .spinner-arc {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.25s ease-out;
+    }
+    .spinner-root:hover .spinner-arc {
+      transform: rotate(90deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner-arc { transition: none; }
+    }
+  </style>
+  <g class="spinner-root">
+    <path class="spinner-arc" d="M12 4a8 8 0 1 1-5.66 2.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

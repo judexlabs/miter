@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" data-miter-profile="illustration" role="img" aria-labelledby="fo-pass-title">
+  <title id="fo-pass-title">Pure SVG label</title>
+  <rect x="8" y="8" width="144" height="64" rx="8" fill="var(--surface)" stroke="currentColor"/>
+  <text x="80" y="45" text-anchor="middle" fill="currentColor" font-size="14">Pure SVG</text>
+</svg>

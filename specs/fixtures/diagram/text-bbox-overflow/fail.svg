@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" data-miter-profile="diagram" role="img" aria-labelledby="text-fail-title">
+  <title id="text-fail-title">Overflowing node label</title>
+  <rect x="88" y="32" width="64" height="40" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <text x="120" y="57" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-size="14">Authentication Gateway</text>
+</svg>

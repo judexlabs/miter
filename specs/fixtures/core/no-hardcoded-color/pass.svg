@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" data-miter-profile="illustration" role="img" aria-labelledby="color-pass-title">
+  <title id="color-pass-title">Tokenized status card</title>
+  <rect x="8" y="8" width="104" height="64" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="32" cy="40" r="10" fill="var(--accent)"/>
+</svg>

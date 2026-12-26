@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" data-miter-profile="illustration" role="img" aria-labelledby="defs-pass-title">
+  <title id="defs-pass-title">Scoped clip illustration</title>
+  <defs>
+    <clipPath id="miter-hero-clip">
+      <rect x="8" y="8" width="104" height="64" rx="8"/>
+    </clipPath>
+  </defs>
+  <rect x="0" y="0" width="120" height="80" fill="var(--surface)" clip-path="url(#miter-hero-clip)"/>
+</svg>

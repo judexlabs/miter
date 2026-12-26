@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 1,
+  "ruleCount": 20,
+  "rules": [
+    {
+      "id": "miter/core/coordinate-precision",
+      "slug": "coordinate-precision",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "warn",
+      "autofixable": true,
+      "status": "active",
+      "standards": [
+        "SVG 2 Paths & Coordinates"
+      ],
+      "summary": "Limit decimal precision on geometric attributes and `<path d=\"...\">` coordinates to at most 2 decimal places by default (configurable via `decimals`).",
+      "why": "Design-tool exports frequently emit 5–8 decimal digits (`12.345678`) that bloat payload size, introduce sub-pixel noise in diffs, and slow down parsing without improving visual fidelity.",
+      "implementAndFix": "Round coordinates in `viewBox`, `x`, `y`, `x1`, `y1`, `x2`, `y2`, `cx`, `cy`, `r`, `rx`, `ry`, `width`, `height`, `points`, and `<path d=\"...\">` commands to `<= 2` decimal places (stripping trailing zeros). `--fix` uses `svg-pathdata` for lossless numeric truncation without altering path topology or `data-part` attributes.",
+      "doNot": "- Do not merge separate `<path>` elements or strip `data-part` / `data-layer` attributes to reduce file size.\n- Do not round `opacity`, `stroke-opacity`, `fill-opacity`, `offset`, `stdDeviation`, or `transform` matrix coefficients aggressively where sub-0.01 precision matters.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/coordinate-precision/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/coordinate-precision/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/core/defs-id-collision",
+      "slug": "defs-id-collision",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "error",
+      "autofixable": true,
+      "status": "active",
+      "standards": [
+        "HTML Living Standard §3.2.6.1 id",
+        "SVG 2 Document Structure"
+      ],
+      "summary": "Prevent `<defs>` and referenceable SVG `id` collisions caused by duplicate IDs within a document, duplicate IDs across scanned files, or generic exporter IDs (`clip0`, `clipPath1`, `paint0_linear`, `filter0_d`, `grad1`, `mask0`, `Layer_1`).",
+      "why": "Inline SVGs share a single HTML document ID namespace. When two icons or illustrations both define `id=\"clip0\"` or `id=\"paint0_linear\"`, `url(#clip0)` resolves to the first element in DOM order, silently corrupting or hiding later graphics.",
+      "implementAndFix": "Name IDs with a unique, descriptive prefix (e.g. `id=\"hero-bar-clip\"`). Note: duplicate IDs in any profile (and cross-file duplicates) are `error`; generic exporter IDs in `standalone` are `warn`. Running `--fix` rewrites IDs on `<defs>` children and top-level `<clipPath>`, `<mask>`, `<pattern>`, `<marker>`, `<linearGradient>`, `<radialGradient>`, `<filter>`, and `<symbol>` elements—along with matching `url(#id)`, `href=\"#id\"`, and `xlink:href=\"#id\"` references—using a deterministic `m-<6hex>-` prefix derived from the relative path (or normalized content for inline inputs). IDs already matching `^m-[0-9a-f]{6}-` are skipped for strict idempotence.",
+      "doNot": "- Do not reuse generic design-tool export IDs (`clip0`, `clipPath1`, `paint0_linear`, `filter0_d`, `grad1`, `mask0`, `Layer_1`).\n- Do not fail semantic, non-colliding custom IDs (such as `hero-bar-clip` or `bp-grid`) in single-file checks.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/defs-id-collision/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/defs-id-collision/fail.svg"
+        ]
+      },
+      "profileSeverities": {
+        "icon": "error",
+        "illustration": "error",
+        "diagram": "error",
+        "standalone": "warn"
+      }
+    },
+    {
+      "id": "miter/core/expensive-filter",
+      "slug": "expensive-filter",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "warn",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "Filter Effects Module Level 1"
+      ],
+      "summary": "Flag expensive SVG filter primitives (`feGaussianBlur`, `feTurbulence`, `feDisplacementMap`) and any `<filter>` applied to an animated element (`error` for `icon` or animated targets; `warn` for static `illustration`, `diagram`, and `standalone`).",
+      "why": "Large-area Gaussian blurs, procedural noise (`feTurbulence`), and displacement maps trigger CPU/GPU offscreen buffer allocations and heavy repaints on every frame, especially when combined with CSS or SMIL animation.",
+      "implementAndFix": "Replace `<filter>` drop shadows on icons with clean geometry or CSS `box-shadow` on the container; keep static glows tightly bounded by `filterUnits` and avoid referencing `<filter>` on elements targeted by CSS animations, transitions, or `<animate*>` elements.",
+      "doNot": "- Do not attach `<filter>` effects to UI `icon` assets or continuously animated layers.\n- Do not rely on `feTurbulence` / `feDisplacementMap` over full-viewport backgrounds.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/expensive-filter/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/expensive-filter/fail.svg"
+        ]
+      },
+      "profileSeverities": {
+        "icon": "error",
+        "illustration": "warn",
+        "diagram": "warn",
+        "standalone": "warn"
+      }
+    },
+    {
+      "id": "miter/core/no-foreign-object-export",
+      "slug": "no-foreign-object-export",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration"
+      ],
+      "severity": "warn",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "SVG 2 Embedded Content §foreignObject"
+      ],
+      "summary": "Warn when `<foreignObject>` is used inside `icon` or `illustration` SVGs.",
+      "why": "`<foreignObject>` embeds HTML layout engines inside SVG, producing inconsistent font metrics, clipping, and broken vector exports across browsers, design tools, and `<img>` contexts.",
+      "implementAndFix": "Replace `<foreignObject>` HTML fragments in icons and illustrations with native SVG `<text>`, `<tspan>`, `<rect>`, and `<path>` elements, or move rich HTML UI outside the `<svg>` into surrounding DOM markup.",
+      "doNot": "- Do not rely on `<foreignObject>` for icon labels, badges, or portable vector illustrations.\n- Do not assume `<foreignObject>` content will appear in `<img>` tags or exported PNG/SVG workflows.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/no-foreign-object-export/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/no-foreign-object-export/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/core/no-hardcoded-color",
+      "slug": "no-hardcoded-color",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram"
+      ],
+      "severity": "error",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "CSS Color 4",
+        "CSS Custom Properties"
+      ],
+      "summary": "Disallow hardcoded color literals (`#hex`, `rgb()`, `rgba()`, `hsl()`, `hsla()`, `oklch()`, named colors) in `icon`, `illustration`, and `diagram` profiles; allow `none`, `currentColor`, `transparent`, and `var(--*)`.",
+      "why": "Inline web SVGs with hardcoded `#hex` fills or strokes break dark mode, high-contrast themes, and host design-system token inheritance. In `standalone` (GitHub Camo / static image) exports, inline `#hex` is intentionally permitted.",
+      "implementAndFix": "Use `currentColor` for monochrome UI `icon` strokes/fills and CSS custom properties (`var(--fg)`, `var(--muted)`, `var(--accent)`) with optional safe fallback values for `illustration` and `diagram` assets. Set `data-miter-profile=\"standalone\"` for static README/Camo exports that require self-contained `#hex` colors.",
+      "doNot": "- Do not guess or auto-replace `#hex` values with fabricated CSS variable names via `--fix`.\n- Do not use `var(--*)` inside `standalone` Camo-safe SVGs; `standalone` disables this rule and enforces `standalone-camo-safe` instead.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/no-hardcoded-color/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/no-hardcoded-color/fail.svg"
+        ]
+      },
+      "profileSeverities": {
+        "icon": "error",
+        "illustration": "error",
+        "diagram": "warn"
+      }
+    },
+    {
+      "id": "miter/core/no-unsafe-embed",
+      "slug": "no-unsafe-embed",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "error",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "OWASP SVG Security",
+        "SVG 2 Scripting & External Resources"
+      ],
+      "summary": "Forbid `<script>` elements, inline `on*` event handler attributes, `javascript:` URIs, external `http(s)://` resource URLs, and CSS `@import` rules inside SVG documents.",
+      "why": "Embedded scripts, event handlers, and `javascript:` URIs create XSS vectors when SVGs are rendered inline or opened directly, while external `http(s)://` links and `@import` rules leak user metadata, break offline/sandboxed rendering, and fail Content Security Policy checks.",
+      "implementAndFix": "Remove all `<script>` tags, `on*` attributes (such as `onload`, `onclick`, `onerror`), `javascript:` hrefs, `@import` rules, and external `http(s)://` asset/font references. Use self-contained geometry, inline `<style>` rules, or local `<defs>` `#id` references instead.",
+      "doNot": "- Do not fetch remote fonts, images, or stylesheets via `http://` or `https://` inside an SVG asset.\n- Do not embed interactive JavaScript inside static or inline vector assets.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/no-unsafe-embed/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/no-unsafe-embed/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/core/node-budget",
+      "slug": "node-budget",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "warn",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "Web Performance Core Web Vitals (DOM Size)"
+      ],
+      "summary": "Enforce a per-profile limit on basic geometric primitive elements (`path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`): `icon <= 16`, `illustration <= 300`, `diagram <= 500`, and `standalone <= 500`.",
+      "why": "Excessive SVG DOM nodes bloat HTML/bundle size, increase style/layout recalculation cost, and usually indicate unsimplified raster-to-vector traces or uncollapsed micro-fragments.",
+      "implementAndFix": "Simplify overly dense curves, remove invisible zero-opacity scaffolding, or merge static non-animated decorative fragments in the source authoring tool. Adjust `rules[\"miter/core/node-budget\"].maxNodes` in `miter.json` only for legitimately complex diagrams or illustrations.",
+      "doNot": "- Do not blindly merge distinct `data-part` or `data-layer` semantic groups just to lower node count.\n- Do not strip `text` or structural `<g>` semantics while trimming primitives.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/node-budget/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/node-budget/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/core/require-a11y-semantics",
+      "slug": "require-a11y-semantics",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "warn",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "WAI-ARIA Graphics Module",
+        "WCAG 2.2 SC 1.1.1 Non-text Content"
+      ],
+      "summary": "Require explicit accessibility semantics on the root `<svg>`: decorative `icon` SVGs must set `aria-hidden=\"true\"` and `focusable=\"false\"`, or expose `role=\"img\"` with a non-empty `<title>` or `aria-label`; `illustration`, `diagram`, and `standalone` SVGs must expose `role=\"img\"` with a non-empty `<title>` or `aria-label`.",
+      "why": "Without explicit ARIA semantics, screen readers either skip meaningful diagrams or announce raw path counts and unlabeled graphics, and older/embedded focus engines may tab into decorative icons.",
+      "implementAndFix": "For decorative inline icons paired with visible text, add `aria-hidden=\"true\" focusable=\"false\"` to `<svg>`. For standalone icons, illustrations, diagrams, and exported assets, add `role=\"img\"` plus either a descriptive `<title>` child (optionally linked via `aria-labelledby`) or an `aria-label` attribute.",
+      "doNot": "- Do not auto-generate meaningless placeholder `<title>` text via `--fix`.\n- Do not set `aria-hidden=\"true\"` on informative diagrams or charts that lack surrounding text alternatives.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/require-a11y-semantics/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/require-a11y-semantics/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/core/require-viewbox",
+      "slug": "require-viewbox",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "error",
+      "autofixable": true,
+      "status": "active",
+      "standards": [
+        "SVG 2 §8.2 viewBox",
+        "W3C SVG Accessibility"
+      ],
+      "summary": "Require a valid `viewBox` attribute (`minX minY width height` with positive `width` and `height`) on the root `<svg>` element across all profiles.",
+      "why": "Without `viewBox`, an SVG cannot scale proportionally across container sizes or viewports, causing clipped artwork or distorted aspect ratios when embedded in UI, docs, or `<img>` tags.",
+      "implementAndFix": "Add `viewBox=\"0 0 <width> <height>\"` to the root `<svg>` element using positive finite dimensions. When `--fix` runs and the root `<svg>` has explicit positive numeric `width` and `height` attributes, `miter` inserts `viewBox=\"0 0 <width> <height>\"` deterministically.",
+      "doNot": "- Do not invent an arbitrary `viewBox` when both `width` and `height` are missing or percentage-based; inspect the artwork bounds first.\n- Do not specify a `viewBox` with zero or negative width/height.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/require-viewbox/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/require-viewbox/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/core/standalone-camo-safe",
+      "slug": "standalone-camo-safe",
+      "category": "core",
+      "layer": "static",
+      "profiles": [
+        "standalone"
+      ],
+      "severity": "error",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "GitHub Camo Image Proxy Constraints",
+        "SVG 2 Integration (Image Context)"
+      ],
+      "summary": "Enforce GitHub Camo and `<img>`-context compatibility on `standalone` SVGs by disallowing `<foreignObject>` elements and CSS `var(--*)` custom properties.",
+      "why": "When rendered via GitHub's Camo proxy or an HTML `<img>` element, external host CSS custom properties do not exist (`var(--fg)` resolves to invalid/black) and `<foreignObject>` HTML subtrees are blocked or stripped for security isolation.",
+      "implementAndFix": "In `standalone` SVGs, use explicit inline `#hex` palette colors (paired light/dark files or `@media (prefers-color-scheme: dark)` with `#hex` values) and pure SVG `<text>` / `<tspan>` elements instead of `<foreignObject>` or `var(--*)`.",
+      "doNot": "- Do not reference `var(--*)` CSS custom properties or `<foreignObject>` in `standalone` SVGs.\n- Do not omit explicit background or foreground `#hex` fills when targeting dark/light README embeds.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/core/standalone-camo-safe/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/core/standalone-camo-safe/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/diagram/edge-crosses-text",
+      "slug": "edge-crosses-text",
+      "category": "diagram",
+      "layer": "rendered",
+      "profiles": [
+        "diagram"
+      ],
+      "severity": "warn",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "SVG 2 Path Geometry §getPointAtLength"
+      ],
+      "summary": "Warn when a connector edge (`marker-start`/`marker-end`, `data-miter-role=\"edge\"`, or `<line>`/`<polyline>`/open `<path>` of length `>= 24`) intersects a `<text>` bounding box sampled along `getPointAtLength()` without an opaque backdrop in between.",
+      "why": "Diagram arrows crossing directly over text labels severely degrade legibility even when node boxes themselves do not collide.",
+      "implementAndFix": "Route edges cleanly around label regions, offset edge labels perpendicular to the path, or place an opaque `<rect data-miter-role=\"backdrop\">` between the edge and `<text>` in SVG paint order.",
+      "doNot": "- Do not place edge label `<text>` directly over a stroke path without a backdrop rect or offset.\n- Do not disable edge diagnostics globally instead of fixing path routing.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/diagram/edge-crosses-text/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/diagram/edge-crosses-text/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/diagram/element-collision",
+      "slug": "element-collision",
+      "category": "diagram",
+      "layer": "rendered",
+      "profiles": [
+        "diagram"
+      ],
+      "severity": "error",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "SVG 2 Geometry & Bounding Boxes"
+      ],
+      "summary": "Detect unintended rendered overlap (`> 2 x 2` user units) between non-nested sibling closed nodes (`>= 24 x 16` user units) or independent `<text>` labels in `diagram` SVGs.",
+      "why": "When generated diagrams miscalculate cumulative widths or spacing, sibling boxes and labels collide visually and become unreadable.",
+      "implementAndFix": "Run `miter inspect` to get exact rendered bounding boxes and separate colliding nodes with explicit spacing (multiples of 8px). Ancestor-descendant containment, canvas backgrounds (`>= 85%` canvas area), thin dividers (`min(w, h) <= 4`), and elements with `data-miter-role=\"bg\"` or `data-miter-role=\"decor\"` are automatically excluded.",
+      "doNot": "- Do not use `data-miter-role=\"bg\"` or `data-miter-role=\"decor\"` on foreground diagram nodes to suppress real overlaps.\n- Do not blindly shift nodes automatically in `--fix`; adjust layout coordinates intentionally.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/diagram/element-collision/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/diagram/element-collision/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/diagram/non-scaling-stroke",
+      "slug": "non-scaling-stroke",
+      "category": "diagram",
+      "layer": "static",
+      "profiles": [
+        "diagram"
+      ],
+      "severity": "warn",
+      "autofixable": true,
+      "status": "active",
+      "standards": [
+        "SVG 2 Painting §vector-effect"
+      ],
+      "summary": "Recommend `vector-effect=\"non-scaling-stroke\"` on stroked geometric elements in `diagram` SVGs.",
+      "why": "When architecture diagrams scale down into narrow cards or mobile viewports, unscaled strokes become hairline-thin or vanish; `non-scaling-stroke` keeps connector and border weights crisp at every zoom level.",
+      "implementAndFix": "Add `vector-effect=\"non-scaling-stroke\"` to stroked `<path>`, `<line>`, `<polyline>`, `<polygon>`, `<rect>`, `<circle>`, and `<ellipse>` elements in `diagram` SVGs (skipping elements with `stroke=\"none\"`). `--fix` adds `vector-effect=\"non-scaling-stroke\"` deterministically.",
+      "doNot": "- Do not apply `non-scaling-stroke` blindly to `icon` or `illustration` artwork where proportional stroke scaling is intended.\n- Do not modify elements whose effective stroke is `none` or width `0`.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/diagram/non-scaling-stroke/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/diagram/non-scaling-stroke/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/diagram/text-bbox-overflow",
+      "slug": "text-bbox-overflow",
+      "category": "diagram",
+      "layer": "rendered",
+      "profiles": [
+        "diagram",
+        "illustration",
+        "standalone"
+      ],
+      "severity": "error",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "SVG 2 Text Layout & getBBox"
+      ],
+      "summary": "Verify in rendered Chrome DOM that every `<text>` / `<tspan>` fits inside its host container shape (the smallest closed shape enclosing its center point with area `< 85%` of canvas area) with `<= 0.5` user-unit overflow and `>= 2` user-unit inner padding.",
+      "why": "Real browser font metrics (including CJK fallback and bold weights) differ from static string-length estimates, causing diagram labels to overflow their enclosing node boxes.",
+      "implementAndFix": "Inspect the label and host box coordinates with `miter inspect`, then widen the container box, wrap text into `<tspan>` lines, or adjust `font-size`. Background plates (`>= 85%` canvas area) and `<pattern>` fill rects are excluded as host candidates.",
+      "doNot": "- Do not estimate text width in JavaScript using fixed per-character pixel constants.\n- Do not shrink diagram fonts below legible sizes instead of resizing the node box on an 8px grid.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/diagram/text-bbox-overflow/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/diagram/text-bbox-overflow/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/diagram/viewbox-clipping",
+      "slug": "viewbox-clipping",
+      "category": "diagram",
+      "layer": "rendered",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "error",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "SVG 2 Coordinate Systems §getBBox & getScreenCTM"
+      ],
+      "summary": "Verify in rendered Chrome DOM that every visible element's `getBBox()` transformed via `svgRoot.getScreenCTM().inverse().multiply(el.getScreenCTM())` fits inside the root `viewBox` within a `1` user-unit tolerance.",
+      "why": "Transforms, strokes, and unmeasured text baselines frequently push shapes outside the `viewBox`, silently cropping labels and arrows at viewport edges.",
+      "implementAndFix": "Run `miter inspect` to read normalized `viewBox` coordinates and either expand `viewBox` or reposition clipped elements inside bounds. Elements intentionally clipped by a `<clipPath>` or `<mask>`, or tagged `data-miter-ignore`, are exempt.",
+      "doNot": "- Do not guess rendered text/transform bounds using static attribute arithmetic alone.\n- Do not use `data-miter-ignore` to silence genuinely cropped labels or shapes.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/diagram/viewbox-clipping/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/diagram/viewbox-clipping/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/motion/no-layout-property-animation",
+      "slug": "no-layout-property-animation",
+      "category": "motion",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram"
+      ],
+      "severity": "error",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "CSS Animations & Compositor-Only Properties",
+        "Web Animations API"
+      ],
+      "summary": "Disallow animating SVG geometry/layout properties (`width`, `height`, `x`, `y`, `cx`, `cy`, `r`, `d`, `font-size`) via CSS animations, transitions, or SMIL `<animate*>` elements in `icon`, `illustration`, and `diagram` profiles.",
+      "why": "Animating geometric attributes forces main-thread SVG geometry recalculation, bounding-box invalidation, and repaint on every frame instead of running on the compositor (`transform` and `opacity`).",
+      "implementAndFix": "Replace `width`/`height`/`x`/`y`/`r` animations with `transform: translate(...)` / `scale(...)` (paired with `transform-box: fill-box`) or `opacity`. In `standalone` SVGs, pure SMIL attribute animations are tolerated when paired with a `prefers-reduced-motion` fallback.",
+      "doNot": "- Do not animate `d`, `width`, `height`, `x`, `y`, `cx`, `cy`, `r`, or `font-size` in web UI `icon`, `illustration`, or `diagram` SVGs.\n- Do not ship SMIL `<animate>` without a `prefers-reduced-motion` fallback.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/motion/no-layout-property-animation/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/motion/no-layout-property-animation/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/motion/no-unbounded-infinite-loop",
+      "slug": "no-unbounded-infinite-loop",
+      "category": "motion",
+      "layer": "static",
+      "profiles": [
+        "icon"
+      ],
+      "severity": "warn",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "WCAG 2.2 SC 2.2.2 Pause, Stop, Hide"
+      ],
+      "summary": "Warn when an `icon` SVG runs an unconditional `infinite` CSS or SMIL animation without interaction scoping (`:hover`, `:focus`, `:focus-visible`, `[data-state]`, `[aria-*]`) or an explicit `data-motion=\"ambient\"` opt-in.",
+      "why": "Always-on infinite motion across UI icons distracts users, violates WCAG 2.2 SC 2.2.2 guidelines for non-essential continuous movement, and increases idle power draw.",
+      "implementAndFix": "Scope icon animations to user interaction states (`.icon-btn:hover .part`, `[data-state=\"active\"] .part`), use finite iteration counts (`1`–`3`), or explicitly opt in genuinely intentional ambient indicators with `data-motion=\"ambient\"`.",
+      "doNot": "- Do not attach unconditional `animation: ... infinite` loops to static UI toolbar or navigation icons.\n- Do not add `data-motion=\"ambient\"` as a blanket bypass on decorative UI icons.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/motion/no-unbounded-infinite-loop/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/motion/no-unbounded-infinite-loop/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/motion/require-path-length-one",
+      "slug": "require-path-length-one",
+      "category": "motion",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "warn",
+      "autofixable": false,
+      "status": "active",
+      "standards": [
+        "SVG 2 Paths §pathLength"
+      ],
+      "summary": "Recommend `pathLength=\"1\"` on paths using stroke draw-on/reveal animations (`stroke-dashoffset` converging to `0` or expanding from `0`), while skipping repeating dashed-line (marching-ants) animations.",
+      "why": "Draw-on animations that hardcode pixel path lengths (e.g. `stroke-dasharray: 47.12`) break silently whenever path geometry is edited. Setting `pathLength=\"1\"` normalizes `stroke-dasharray` and `stroke-dashoffset` to `[0, 1]`. Repeating multi-segment marching-ants animations rely on explicit user-unit dash rhythm and must not be flagged.",
+      "implementAndFix": "For draw-on/reveal stroke animations, add `pathLength=\"1\"` to the `<path>` (or shape) and normalize `stroke-dasharray: 1` with `stroke-dashoffset: 1` → `0`. Keep marching-ants dashed scroll animations in user units with repeating multi-segment `stroke-dasharray` values.",
+      "doNot": "- Do not autofix `pathLength=\"1\"` blindly onto existing animations—rewriting user-unit `stroke-dasharray` / `stroke-dashoffset` depends on true path length and author intent.\n- Do not flag repeating dashed marching-ants loops as missing `pathLength=\"1\"`.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/motion/require-path-length-one/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/motion/require-path-length-one/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/motion/require-reduced-motion",
+      "slug": "require-reduced-motion",
+      "category": "motion",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "error",
+      "autofixable": true,
+      "status": "active",
+      "standards": [
+        "Media Queries Level 5 §prefers-reduced-motion",
+        "WCAG 2.2 SC 2.3.3 Animation from Interactions"
+      ],
+      "summary": "Require `@media (prefers-reduced-motion: reduce)` coverage whenever an SVG contains CSS animations/transitions or SMIL `<animate*>` elements.",
+      "why": "Motion-sensitive users rely on OS reduced-motion preferences to suppress continuous, parallax, or large-displacement SVG animations without losing access to the underlying graphic.",
+      "implementAndFix": "Add a `@media (prefers-reduced-motion: reduce)` rule targeting the animated selectors (`animation: none; transition: none;`). `--fix` is **CSS-animation-only**: it stamps `data-miter-scope=\"m-<6hex>\"` on the root `<svg>` and injects a scoped reduced-motion rule using `[data-miter-scope=\"m-<6hex>\"] ...` (never bare `* { ... }`). For SMIL `<animate*>` elements, `--fix` does not modify the SVG; instead group pure decorative motion elements under `.motion-only` and hide only `.motion-only` under `@media (prefers-reduced-motion: reduce)`.",
+      "doNot": "- Do not inject bare global `* { animation: none !important; }` CSS that leaks into host web pages.\n- Do not hide the entire SMIL host shape (`display: none`) when it also conveys essential static geometry.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/motion/require-reduced-motion/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/motion/require-reduced-motion/fail.svg"
+        ]
+      }
+    },
+    {
+      "id": "miter/motion/require-transform-box",
+      "slug": "require-transform-box",
+      "category": "motion",
+      "layer": "static",
+      "profiles": [
+        "icon",
+        "illustration",
+        "diagram",
+        "standalone"
+      ],
+      "severity": "error",
+      "autofixable": true,
+      "status": "active",
+      "standards": [
+        "CSS Transforms Module Level 1 §transform-box"
+      ],
+      "summary": "Require `transform-box: fill-box` (or explicit `transform-box: view-box`) whenever a CSS animation or transition targets `transform` on an SVG element.",
+      "why": "By default, SVG elements resolve `transform-origin` relative to the entire SVG `viewBox` (`view-box`), not the element's own bounding box. Rotating or scaling an icon part around `center` without `transform-box: fill-box` causes the element to orbit across the whole canvas.",
+      "implementAndFix": "Add `transform-box: fill-box;` alongside `transform-origin` on animated SVG elements (or declare `transform-box: view-box;` explicitly when canvas-relative rotation is intentional). `--fix` inserts `transform-box: fill-box` only when the target CSS rule block is uniquely determined.",
+      "doNot": "- Do not omit `transform-box` when animating `rotate()`, `scale()`, or `skew()` with percentage `transform-origin` values.\n- Do not override an explicit `transform-box: view-box` declaration.",
+      "fixtures": {
+        "pass": [
+          "specs/fixtures/motion/require-transform-box/pass.svg"
+        ],
+        "fail": [
+          "specs/fixtures/motion/require-transform-box/fail.svg"
+        ]
+      }
+    }
+  ]
+}

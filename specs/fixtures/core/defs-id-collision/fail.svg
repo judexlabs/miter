@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" data-miter-profile="illustration" role="img" aria-labelledby="defs-fail-title">
+  <title id="defs-fail-title">Generic and duplicate defs IDs</title>
+  <defs>
+    <clipPath id="clip0">
+      <rect x="8" y="8" width="104" height="64" rx="8"/>
+    </clipPath>
+    <linearGradient id="paint0_linear" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--accent)"/>
+      <stop offset="1" stop-color="var(--surface)"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="120" height="80" fill="url(#paint0_linear)" clip-path="url(#clip0)"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" data-miter-profile="illustration" role="img" aria-labelledby="fo-fail-title">
+  <title id="fo-fail-title">ForeignObject illustration</title>
+  <rect x="8" y="8" width="144" height="64" rx="8" fill="var(--surface)" stroke="currentColor"/>
+  <foreignObject x="20" y="20" width="120" height="40">
+    <div xmlns="http://www.w3.org/1999/xhtml">HTML embed</div>
+  </foreignObject>
+</svg>

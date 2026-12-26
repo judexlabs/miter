@@ -1,0 +1,25 @@
+{
+  "name": "miter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm run specs:build && pnpm --filter @judexlabs/miter-core build && pnpm --filter @judexlabs/miter-renderer build && pnpm --filter @judexlabs/miter build",
+    "check": "vp check --deny-warnings && node scripts/build-specs.ts --check && vp test",
+    "format": "vp fmt",
+    "lint": "vp check --deny-warnings",
+    "specs:build": "node scripts/build-specs.ts",
+    "specs:check": "node scripts/build-specs.ts --check",
+    "test": "vp test"
+  },
+  "devDependencies": {
+    "@judexlabs/remand-lint": "^0.1.2",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.11.1"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
