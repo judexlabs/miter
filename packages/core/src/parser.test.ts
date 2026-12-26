@@ -12,6 +12,7 @@ describe('parseSvg', () => {
       '<svg></svg><rect/>',
       '<svg></svg>trailing garbage',
       '<svg><!-- unclosed comment',
+      '<svg viewBox="0 0 24 24"></svg><![CDATA[',
       '<div>not an svg</div>',
       '<!doctype html><html><body>hi</body></html>',
     ];
@@ -29,17 +30,34 @@ describe('parseSvg', () => {
     }
   });
 
-  it('parses valid SVG with XML prolog, comments, and self-closing root', () => {
-    const svg =
-      '<?xml version="1.0" encoding="UTF-8"?>\n<!-- header -->\n<svg viewBox="0 0 24 24"/>\n';
-    const res = parseSvg(svg, 'icon.svg');
-    if (!res.ok) {
-      throw new Error(`Expected parseSvg to succeed, got: ${res.fatal.message}`);
+  it('parses valid SVG with XML prolog, comments, closing tag whitespace, trailing PIs, and self-closing root', () => {
+    const validCases = [
+      '<?xml version="1.0" encoding="UTF-8"?>\n<!-- header -->\n<svg viewBox="0 0 24 24"/>\n',
+      '<svg viewBox="0 0 24 24"></svg >',
+      '<svg viewBox="0 0 24 24"></svg\n>',
+      '<svg viewBox="0 0 24 24"></svg><?target data?>',
+      '<svg viewBox="0 0 24 24"></svg><!-- trailing -->',
+    ];
+
+    for (const svg of validCases) {
+      const res = parseSvg(svg, 'icon.svg');
+      if (!res.ok) {
+        throw new Error(`Expected parseSvg to succeed for ${svg}, got: ${res.fatal.message}`);
+      }
+      expect(res.root.name).toBe('svg');
+      expect(res.root.attribs['viewBox']).toBe('0 0 24 24');
+      expect(res.styles).toEqual([]);
     }
-    expect(res.root.name).toBe('svg');
-    expect(res.root.attribs['viewBox']).toBe('0 0 24 24');
-    expect(res.styles).toEqual([]);
-    expect(res.indexToLineCol(res.root.startIndex ?? 0)).toEqual({ line: 3, column: 1 });
+
+    const prologSvg = validCases[0] ?? '';
+    const prologRes = parseSvg(prologSvg, 'icon.svg');
+    if (!prologRes.ok) {
+      throw new Error('Expected prolog SVG to parse');
+    }
+    expect(prologRes.indexToLineCol(prologRes.root.startIndex ?? 0)).toEqual({
+      line: 3,
+      column: 1,
+    });
   });
 
   it('preserves exact line/column offsets and parses inline <style> blocks with css-tree positions', () => {
@@ -69,7 +87,7 @@ describe('parseSvg', () => {
     expect(res.indexToLineCol(rectIdx)).toEqual({ line: 5, column: 3 });
   });
 
-  it('extracts CSS inside CDATA <style> blocks with accurate offsets', () => {
+  it('extracts CSS inside CDATA <style> blocks with accurate offsets and parseError line:column', () => {
     const svg =
       '<svg viewBox="0 0 24 24"><style><![CDATA[.x { stroke: currentColor; }]]></style></svg>';
     const res = parseSvg(svg, 'cdata.svg');
@@ -78,6 +96,19 @@ describe('parseSvg', () => {
     }
     expect(res.styles).toHaveLength(1);
     expect(res.styles[0]?.cssText).toBe('.x { stroke: currentColor; }');
+    expect(res.styles[0]?.contentStartIndex).toBe(41);
     expect(res.styles[0]?.ast).not.toBeNull();
+
+    const mixedSvg =
+      '<svg><style>\n  <![CDATA[\n    @media (min-width: ) {}\n  ]]>\n</style></svg>';
+    const mixedRes = parseSvg(mixedSvg, 'mixed-cdata.svg');
+    if (!mixedRes.ok) {
+      throw new Error(`Expected parseSvg to succeed, got: ${mixedRes.fatal.message}`);
+    }
+    expect(mixedRes.styles).toHaveLength(1);
+    expect(mixedRes.styles[0]?.parseErrors[0]).toMatchObject({
+      line: 3,
+      column: 24,
+    });
   });
 });

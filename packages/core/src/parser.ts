@@ -7,6 +7,7 @@ export interface ParsedStyleBlock {
   element: Element;
   cssText: string;
   contentStartIndex: number;
+  cssOffsetToSourceIndex: (offset: number) => number;
   ast: CssNode | null;
   parseErrors: Array<{
     message: string;
@@ -173,8 +174,34 @@ function checkXmlWellFormedness(source: string): string | null {
   return null;
 }
 
+interface CssSourceSegment {
+  cssStart: number;
+  cssEnd: number;
+  sourceStart: number;
+}
+
+function createCssOffsetMapper(
+  segments: CssSourceSegment[],
+  fallbackStart: number,
+): (offset: number) => number {
+  return (offset: number) => {
+    const clamped = Math.max(0, offset);
+    for (const seg of segments) {
+      if (clamped >= seg.cssStart && clamped <= seg.cssEnd) {
+        return seg.sourceStart + (clamped - seg.cssStart);
+      }
+    }
+    const last = segments[segments.length - 1];
+    if (last) {
+      return last.sourceStart + (clamped - last.cssStart);
+    }
+    return fallbackStart + clamped;
+  };
+}
+
 function extractStyleBlocks(
   root: Element,
+  source: string,
   indexToLineCol: (index: number) => { line: number; column: number },
 ): ParsedStyleBlock[] {
   const blocks: ParsedStyleBlock[] = [];
@@ -182,22 +209,32 @@ function extractStyleBlocks(
   const visit = (node: Element): void => {
     if (node.name === 'style') {
       let cssText = '';
-      let contentStartIndex = node.startIndex ?? 0;
-      let foundStart = false;
+      const segments: CssSourceSegment[] = [];
 
       for (const child of node.children) {
         if (isText(child)) {
-          if (!foundStart && child.startIndex !== null) {
-            contentStartIndex = child.startIndex;
-            foundStart = true;
+          if (child.startIndex !== null) {
+            segments.push({
+              cssStart: cssText.length,
+              cssEnd: cssText.length + child.data.length,
+              sourceStart: child.startIndex,
+            });
           }
           cssText += child.data;
         } else if (isCDATA(child)) {
+          let cdataOffset =
+            child.startIndex !== null && source.startsWith('<![CDATA[', child.startIndex)
+              ? child.startIndex + '<![CDATA['.length
+              : null;
           for (const cdataChild of child.children) {
             if (isText(cdataChild)) {
-              if (!foundStart && cdataChild.startIndex !== null) {
-                contentStartIndex = cdataChild.startIndex;
-                foundStart = true;
+              if (cdataOffset !== null) {
+                segments.push({
+                  cssStart: cssText.length,
+                  cssEnd: cssText.length + cdataChild.data.length,
+                  sourceStart: cdataOffset,
+                });
+                cdataOffset += cdataChild.data.length;
               }
               cssText += cdataChild.data;
             }
@@ -205,13 +242,16 @@ function extractStyleBlocks(
         }
       }
 
+      const contentStartIndex = segments[0]?.sourceStart ?? node.startIndex ?? 0;
+      const cssOffsetToSourceIndex = createCssOffsetMapper(segments, contentStartIndex);
       const parseErrors: ParsedStyleBlock['parseErrors'] = [];
       let ast: CssNode | null = null;
       if (cssText.trim().length > 0) {
         ast = cssTree.parse(cssText, {
           positions: true,
           onParseError(error) {
-            const loc = indexToLineCol(contentStartIndex + error.offset);
+            const sourceOffset = cssOffsetToSourceIndex(error.offset);
+            const loc = indexToLineCol(sourceOffset);
             parseErrors.push({
               message: error.formattedMessage || error.message,
               line: loc.line,
@@ -226,6 +266,7 @@ function extractStyleBlocks(
         element: node,
         cssText,
         contentStartIndex,
+        cssOffsetToSourceIndex,
         ast,
         parseErrors,
       });
@@ -240,6 +281,54 @@ function extractStyleBlocks(
 
   visit(root);
   return blocks;
+}
+
+function findAfterRootIndex(source: string, endIndex: number): number | null {
+  if (source[endIndex] === '>') {
+    return endIndex + 1;
+  }
+  let idx = endIndex;
+  while (idx < source.length && /\s/.test(source[idx] ?? '')) {
+    idx += 1;
+  }
+  if (source[idx] === '>') {
+    return idx + 1;
+  }
+  return null;
+}
+
+function isValidTrailingMisc(trailing: string): boolean {
+  let pos = 0;
+  while (pos < trailing.length) {
+    while (pos < trailing.length && /\s/.test(trailing[pos] ?? '')) {
+      pos += 1;
+    }
+    if (pos >= trailing.length) {
+      return true;
+    }
+    if (trailing.startsWith('<!--', pos)) {
+      const closeIdx = trailing.indexOf('-->', pos + 4);
+      if (closeIdx === -1) {
+        return false;
+      }
+      pos = closeIdx + 3;
+      continue;
+    }
+    if (trailing.startsWith('<?', pos)) {
+      const afterQuestion = trailing.slice(pos + 2);
+      if (!/^[A-Za-z_:]/.test(afterQuestion)) {
+        return false;
+      }
+      const closeIdx = trailing.indexOf('?>', pos + 2);
+      if (closeIdx === -1) {
+        return false;
+      }
+      pos = closeIdx + 2;
+      continue;
+    }
+    return false;
+  }
+  return true;
 }
 
 export function parseSvg(source: string, file = '<inline>'): ParseResult {
@@ -320,11 +409,8 @@ export function parseSvg(source: string, file = '<inline>'): ParseResult {
   }
 
   if (root.endIndex !== null) {
-    const trailing = source
-      .slice(root.endIndex + 1)
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .trim();
-    if (trailing.length > 0) {
+    const afterRoot = findAfterRootIndex(source, root.endIndex);
+    if (afterRoot === null || !isValidTrailingMisc(source.slice(afterRoot))) {
       return {
         ok: false,
         fatal: {
@@ -337,7 +423,7 @@ export function parseSvg(source: string, file = '<inline>'): ParseResult {
   }
 
   const indexToLineCol = createIndexToLineCol(source);
-  const styles = extractStyleBlocks(root, indexToLineCol);
+  const styles = extractStyleBlocks(root, source, indexToLineCol);
 
   return {
     ok: true,
