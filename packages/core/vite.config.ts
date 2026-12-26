@@ -10,6 +10,7 @@ export default defineConfig({
       'src/parser.ts',
       'src/profile.ts',
       'src/config.ts',
+      'src/engine.ts',
     ],
     format: ['esm'],
     target: 'es2023',
