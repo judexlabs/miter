@@ -37,7 +37,7 @@ Flags accept both `--flag value` and `--flag=value` forms. Use `--` to terminate
 | `--dry-run` | `fix` | Compute and report safe autofixes without writing files. |
 | `--json` | `inspect` | Emit JSON v1 geometry report to stdout. |
 | `--render-png <out.png>` | `inspect` | Capture a PNG screenshot at the SVG's natural size (device scale factor `1`) and write to `<out.png>`. |
-| `-h`, `--help` | all | Show usage text and exit `0`. |
+| `-h`, `--help` | root, `check`, `fix`, `inspect`, `explain` | Show usage text and exit `0`. (`mcp` ignores CLI arguments and starts the stdio server directly.) |
 | `-v`, `--version` | root | Print package version and exit `0`. |
 
 ## Exit Codes
