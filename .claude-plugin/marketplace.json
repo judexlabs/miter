@@ -1,0 +1,32 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "miter",
+  "version": "0.1.0",
+  "license": "MIT",
+  "homepage": "https://github.com/judexlabs/miter",
+  "repository": "https://github.com/judexlabs/miter",
+  "metadata": {
+    "description": "Miter SVG & motion linter, Chrome getBBox() geometry inspector, safe autofixer, and svg-craft authoring plugin for coding agents."
+  },
+  "owner": {
+    "name": "Judex Labs",
+    "url": "https://github.com/judexlabs/miter"
+  },
+  "plugins": [
+    {
+      "name": "miter",
+      "description": "Precision SVG & motion linter, renderer-backed Chrome getBBox() inspector, safe autofixer, and MCP server for coding agents.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "author": {
+        "name": "Judex Labs",
+        "url": "https://github.com/judexlabs/miter"
+      },
+      "source": "./plugins/miter",
+      "category": "development",
+      "homepage": "https://github.com/judexlabs/miter",
+      "repository": "https://github.com/judexlabs/miter",
+      "tags": ["miter", "svg", "lint", "accessibility", "animation", "diagram", "mcp"]
+    }
+  ]
+}

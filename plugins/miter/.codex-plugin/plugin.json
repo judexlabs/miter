@@ -1,0 +1,29 @@
+{
+  "name": "miter",
+  "version": "0.1.0",
+  "description": "Precision SVG & motion linter, renderer-backed Chrome getBBox() inspector, safe autofixer, and MCP server for coding agents.",
+  "author": {
+    "name": "Judex Labs",
+    "url": "https://github.com/judexlabs/miter"
+  },
+  "homepage": "https://github.com/judexlabs/miter",
+  "repository": "https://github.com/judexlabs/miter",
+  "license": "MIT",
+  "keywords": ["miter", "svg", "lint", "accessibility", "animation", "diagram", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Miter",
+    "shortDescription": "Precision SVG & motion linter and geometry inspector",
+    "longDescription": "Audit SVG icons, illustrations, diagrams, and Camo-safe standalone graphics across 20 static and Chrome rendered getBBox() rules, apply safe deterministic autofixes, and inspect exact viewBox user-unit coordinates via MCP.",
+    "developerName": "Judex Labs",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Audit the SVG files in this repository with Miter and fix any safe defects",
+      "Inspect this SVG diagram with miter_inspect to resolve text overflow and node collisions",
+      "Write a Camo-safe standalone SVG diagram following the svg-craft skill"
+    ],
+    "websiteURL": "https://github.com/judexlabs/miter"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "miter",
+  "displayName": "Miter",
+  "version": "0.1.0",
+  "description": "Precision SVG & motion linter, renderer-backed Chrome getBBox() inspector, safe autofixer, and MCP server for coding agents.",
+  "suggestedPrompts": [
+    "Audit the SVG files in this repository with Miter and fix any safe defects",
+    "Inspect this SVG diagram with miter_inspect to resolve text overflow and node collisions",
+    "Write a Camo-safe standalone SVG diagram following the svg-craft skill"
+  ],
+  "author": {
+    "name": "Judex Labs",
+    "url": "https://github.com/judexlabs/miter"
+  },
+  "homepage": "https://github.com/judexlabs/miter",
+  "repository": "https://github.com/judexlabs/miter",
+  "license": "MIT",
+  "keywords": ["miter", "svg", "lint", "accessibility", "animation", "diagram", "mcp"]
+}

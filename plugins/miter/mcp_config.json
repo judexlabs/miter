@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "miter": {
+      "command": "npx",
+      "args": ["-y", "@judexlabs/miter", "mcp"]
+    }
+  }
+}

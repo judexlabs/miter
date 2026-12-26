@@ -1,0 +1,24 @@
+{
+  "name": "miter",
+  "version": "0.1.0",
+  "license": "MIT",
+  "homepage": "https://github.com/judexlabs/miter",
+  "repository": "https://github.com/judexlabs/miter",
+  "interface": {
+    "displayName": "Miter"
+  },
+  "plugins": [
+    {
+      "name": "miter",
+      "version": "0.1.0",
+      "source": {
+        "source": "local",
+        "path": "./plugins/miter"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
