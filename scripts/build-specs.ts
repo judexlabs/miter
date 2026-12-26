@@ -422,7 +422,7 @@ function loadAllRules(repoRoot: string): CompiledRule[] {
       rules.push(parseRuleFile(repoRoot, path.join(catDir, file), category, slug));
     }
   }
-  return rules.toSorted((a, b) => a.id.localeCompare(b.id));
+  return rules.toSorted((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
 export async function compileSpecs(
@@ -444,12 +444,13 @@ export async function compileSpecs(
   const driftFiles: string[] = [];
   for (const { relPath, content } of outputs) {
     const absPath = path.join(repoRoot, relPath);
-    const existing = fs.existsSync(absPath) ? toLf(fs.readFileSync(absPath, 'utf8')) : null;
-    if (existing !== content) {
+    const existing = fs.existsSync(absPath) ? fs.readFileSync(absPath) : null;
+    const expected = Buffer.from(content, 'utf8');
+    if (!existing || !existing.equals(expected)) {
       driftFiles.push(relPath);
       if (!options.check) {
         fs.mkdirSync(path.dirname(absPath), { recursive: true });
-        fs.writeFileSync(absPath, content, 'utf8');
+        fs.writeFileSync(absPath, expected);
       }
     }
   }

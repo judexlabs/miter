@@ -35,4 +35,31 @@ describe('build-specs', () => {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
   });
+
+  it('detects CRLF corruption as drift under check mode', async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'miter-crlf-'));
+    try {
+      fs.mkdirSync(path.join(tmp, 'specs/rules/core'), { recursive: true });
+      fs.mkdirSync(path.join(tmp, 'specs/fixtures/core/demo'), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmp, 'specs/rules/core/demo.md'),
+        '---\nid: miter/core/demo\ncategory: core\nlayer: static\nprofiles: [icon]\nseverity: error\nautofixable: false\nstatus: active\nstandards: []\n---\n\n## Summary\nDemo.\n\n## Why\nWhy.\n\n## Implement & Fix\nFix.\n\n## Do NOT\nDo not.\n',
+      );
+      fs.writeFileSync(
+        path.join(tmp, 'specs/fixtures/core/demo/pass.svg'),
+        '<svg viewBox="0 0 24 24"/>',
+      );
+      fs.writeFileSync(path.join(tmp, 'specs/fixtures/core/demo/fail.svg'), '<svg/>');
+
+      await compileSpecs(tmp);
+      const catalogPath = path.join(tmp, 'specs/dist/catalog.json');
+      const lfBytes = fs.readFileSync(catalogPath, 'utf8');
+      fs.writeFileSync(catalogPath, lfBytes.replace(/\n/g, '\r\n'), 'utf8');
+
+      const checkResult = await compileSpecs(tmp, { check: true });
+      expect(checkResult.driftFiles).toEqual(['specs/dist/catalog.json']);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
 });
