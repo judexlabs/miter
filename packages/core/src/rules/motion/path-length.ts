@@ -50,7 +50,9 @@ function getEffectiveDashArray(el: Element, doc: MotionDocument): number[] {
     if (styleRule.inReducedMotion) {
       continue;
     }
-    if (!styleRule.selectors.some((sel) => matchesSelector(el, sel))) {
+    if (
+      !styleRule.selectors.some((sel) => matchesSelector(el, sel, { rejectStatePseudos: true }))
+    ) {
       continue;
     }
     for (const decl of styleRule.declarations) {

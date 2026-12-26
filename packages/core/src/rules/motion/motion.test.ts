@@ -200,9 +200,9 @@ describe('miter/motion/require-path-length-one', () => {
   it('fires on draw-on reveal animations without pathLength="1" (SMIL and CSS)', () => {
     const smilDrawOn = [
       '<svg viewBox="0 0 24 24" data-miter-profile="icon" fill="none" aria-hidden="true" focusable="false">',
-      '  <style>@media (prefers-reduced-motion: reduce) { .motion-only { display: none; } }</style>',
+      '  <style>.draw:hover { stroke-dasharray: 4 8; } @media (prefers-reduced-motion: reduce) { .motion-only { display: none; } }</style>',
       '  <g class="motion-only">',
-      '    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-dasharray="28" stroke-dashoffset="28">',
+      '    <path class="draw" d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-dasharray="28" stroke-dashoffset="28">',
       '      <animate attributeName="stroke-dashoffset" from="28" to="0" dur="0.4s" fill="freeze"/>',
       '    </path>',
       '  </g>',
@@ -427,18 +427,37 @@ describe('miter/motion/require-reduced-motion', () => {
       ) ?? [];
     expect(hits).toHaveLength(1);
   });
+
+  it('rejects false-negative reduced-motion patterns (SMIL animation:none, fill-mode none, multi-item, :hover)', () => {
+    const cases = [
+      '<svg viewBox="0 0 24 24" data-miter-profile="standalone" role="img"><title>S</title><style>@media (prefers-reduced-motion: reduce) { .a { animation: none; } }</style><circle class="a" cx="12" cy="12" r="4" fill="#EA5444"><animate attributeName="opacity" values="0;1" dur="1s"/></circle></svg>',
+      '<svg viewBox="0 0 24 24" data-miter-profile="icon" aria-hidden="true" focusable="false"><style>@keyframes spin { from { opacity: 0.5; } to { opacity: 1; } } .a { animation: spin 1s linear; } @media (prefers-reduced-motion: reduce) { .a { animation: 1s linear none running spin; } }</style><circle class="a" cx="12" cy="12" r="4" fill="currentColor"/></svg>',
+      '<svg viewBox="0 0 24 24" data-miter-profile="icon" aria-hidden="true" focusable="false"><style>@keyframes spin { from { opacity: 0.5; } to { opacity: 1; } } .a { animation: spin 1s linear; } @media (prefers-reduced-motion: reduce) { .a { animation: spin 1s, none; } }</style><circle class="a" cx="12" cy="12" r="4" fill="currentColor"/></svg>',
+      '<svg viewBox="0 0 24 24" data-miter-profile="icon" aria-hidden="true" focusable="false"><style>@keyframes spin { from { opacity: 0.5; } to { opacity: 1; } } .a { animation: spin 1s linear; } @media (prefers-reduced-motion: reduce) { .a:hover { animation: none; } }</style><circle class="a" cx="12" cy="12" r="4" fill="currentColor"/></svg>',
+    ];
+    for (const source of cases) {
+      const report = checkStatic([{ file: 'rm-neg.svg', source }]);
+      expect(report.fatal).toEqual([]);
+      expect(
+        report.verdicts[0]?.diagnostics.filter(
+          (d) => d.ruleId === 'miter/motion/require-reduced-motion',
+        ).length,
+      ).toBeGreaterThanOrEqual(1);
+    }
+  });
 });
 
 describe('miter/diagram/non-scaling-stroke', () => {
-  it('runs on diagram only and checks stroked shapes while skipping unstroked, stroke="none", and stroke-width="0"', () => {
+  it('runs on diagram only, skips non-stroked shapes, and does not inherit vector-effect or apply :hover overrides', () => {
     const diagramWithMixedShapes = [
-      '<svg viewBox="0 0 240 120" data-miter-profile="diagram" role="img">',
+      '<svg viewBox="0 0 240 120" data-miter-profile="diagram" role="img" vector-effect="non-scaling-stroke">',
       '  <title>Mixed shapes</title>',
+      '  <style>.hover-nss:hover { vector-effect: non-scaling-stroke; stroke: none; }</style>',
       '  <defs><clipPath id="clip-box"><rect x="0" y="0" width="240" height="120"/></clipPath></defs>',
       '  <rect x="8" y="8" width="224" height="104" fill="var(--surface)"/>',
       '  <rect x="16" y="16" width="80" height="40" stroke="none" fill="var(--surface)"/>',
       '  <line x1="16" y1="80" x2="96" y2="80" stroke="currentColor" stroke-width="0"/>',
-      '  <path d="M120 40h80" stroke="currentColor" stroke-width="2"/>',
+      '  <g vector-effect="non-scaling-stroke"><path class="hover-nss" d="M120 40h80" stroke="currentColor" stroke-width="2"/></g>',
       '</svg>',
     ].join('\n');
 
@@ -450,7 +469,7 @@ describe('miter/diagram/non-scaling-stroke', () => {
       ) ?? [];
     expect(hits).toHaveLength(1);
     expect(hits[0]?.severity).toBe('warn');
-    expect(hits[0]?.location.selector).toBe('path');
+    expect(hits[0]?.location.selector).toBe('path.hover-nss');
 
     const iconReport = checkStatic([{ file: 'icon.svg', source: diagramWithMixedShapes }], {
       flagProfile: 'icon',

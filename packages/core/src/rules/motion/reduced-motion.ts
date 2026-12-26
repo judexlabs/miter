@@ -1,9 +1,10 @@
 import * as cssTree from 'css-tree';
-import type { Selector } from 'css-tree';
+import type { CssNode, Declaration, Selector } from 'css-tree';
 import { type Element, isTag } from 'domhandler';
 import type { Diagnostic } from '../../diagnostics.js';
-import { createDiagnostic, getElementLocation } from '../helpers.js';
+import { createDiagnostic, getElementLocation, parseCssFragment } from '../helpers.js';
 import type { StaticRule, StaticRuleContext } from '../types.js';
+import { collectStatePseudos } from './selector.js';
 import {
   analyzeMotionDocument,
   extractAnimationInfo,
@@ -12,6 +13,41 @@ import {
 } from './shared.js';
 
 const REQUIRE_REDUCED_MOTION_ID = 'miter/motion/require-reduced-motion';
+
+const ANIMATION_NON_NAME_KEYWORDS = new Set([
+  'none',
+  'infinite',
+  'normal',
+  'reverse',
+  'alternate',
+  'alternate-reverse',
+  'forwards',
+  'backwards',
+  'both',
+  'running',
+  'paused',
+  'linear',
+  'ease',
+  'ease-in',
+  'ease-out',
+  'ease-in-out',
+  'step-start',
+  'step-end',
+  'auto',
+]);
+
+const TRANSITION_NON_PROP_KEYWORDS = new Set([
+  'none',
+  'normal',
+  'linear',
+  'ease',
+  'ease-in',
+  'ease-out',
+  'ease-in-out',
+  'step-start',
+  'step-end',
+  'allow-discrete',
+]);
 
 interface ReducedMotionRuleInfo {
   selectors: Selector[];
@@ -33,6 +69,113 @@ function isUniversalSelector(selector: Selector): boolean {
   return count === 1 && hasSingleStar;
 }
 
+function splitCommaItems(decl: Declaration): CssNode[][] {
+  const valueNode =
+    decl.value.type === 'Raw' ? parseCssFragment(decl.value.value, 'value').ast : decl.value;
+  if (!valueNode) {
+    return [];
+  }
+  if (valueNode.type !== 'Value') {
+    return [[valueNode]];
+  }
+  const items: CssNode[][] = [[]];
+  valueNode.children.forEach((child) => {
+    if (child.type === 'Operator' && child.value === ',') {
+      items.push([]);
+    } else {
+      items[items.length - 1]?.push(child);
+    }
+  });
+  return items.filter((item) => item.length > 0);
+}
+
+function isZeroTimeNode(node: CssNode): boolean {
+  if (node.type === 'Number') {
+    return Number.parseFloat(node.value) === 0;
+  }
+  if (node.type === 'Dimension') {
+    const unit = node.unit.toLowerCase();
+    return (unit === 's' || unit === 'ms') && Number.parseFloat(node.value) === 0;
+  }
+  return false;
+}
+
+function isTimeNode(node: CssNode): boolean {
+  return (
+    (node.type === 'Dimension' &&
+      (node.unit.toLowerCase() === 's' || node.unit.toLowerCase() === 'ms')) ||
+    (node.type === 'Number' && Number.parseFloat(node.value) === 0)
+  );
+}
+
+function isAnimationItemDisabled(item: readonly CssNode[]): boolean {
+  let hasNoneKeyword = false;
+  let hasAnimationName = false;
+  let hasPaused = false;
+  let firstTimeNode: CssNode | null = null;
+
+  for (const node of item) {
+    if (node.type === 'Identifier') {
+      const lower = node.name.toLowerCase();
+      if (lower === 'none') {
+        hasNoneKeyword = true;
+      } else if (lower === 'paused') {
+        hasPaused = true;
+      } else if (!ANIMATION_NON_NAME_KEYWORDS.has(lower)) {
+        hasAnimationName = true;
+      }
+    } else if (firstTimeNode === null && isTimeNode(node)) {
+      firstTimeNode = node;
+    }
+  }
+
+  if (hasPaused) {
+    return true;
+  }
+  if (!hasAnimationName && hasNoneKeyword) {
+    return true;
+  }
+  if (firstTimeNode !== null && isZeroTimeNode(firstTimeNode)) {
+    return true;
+  }
+  return false;
+}
+
+function isTransitionItemDisabled(item: readonly CssNode[]): boolean {
+  let hasNoneKeyword = false;
+  let hasProperty = false;
+  let firstTimeNode: CssNode | null = null;
+
+  for (const node of item) {
+    if (node.type === 'Identifier') {
+      const lower = node.name.toLowerCase();
+      if (lower === 'none') {
+        hasNoneKeyword = true;
+      } else if (!TRANSITION_NON_PROP_KEYWORDS.has(lower)) {
+        hasProperty = true;
+      }
+    } else if (firstTimeNode === null && isTimeNode(node)) {
+      firstTimeNode = node;
+    }
+  }
+
+  if (!hasProperty && hasNoneKeyword) {
+    return true;
+  }
+  if (firstTimeNode !== null && isZeroTimeNode(firstTimeNode)) {
+    return true;
+  }
+  return false;
+}
+
+function areAllItemsDisabled(
+  decl: Declaration,
+  predicate: (item: readonly CssNode[]) => boolean,
+): boolean {
+  const items = splitCommaItems(decl);
+  return items.length > 0 && items.every(predicate);
+}
+
 function collectReducedMotionRules(
   styleRules: ReturnType<typeof analyzeMotionDocument>['styleRules'],
 ): ReducedMotionRuleInfo[] {
@@ -49,20 +192,69 @@ function collectReducedMotionRules(
     for (const decl of styleRule.declarations) {
       const prop = decl.property.toLowerCase();
       const val = cssTree.generate(decl.value).trim().toLowerCase();
-      if (
-        (prop === 'animation' &&
-          (val === 'none' || val.startsWith('none ') || val.includes(' none'))) ||
-        (prop === 'animation-name' && val === 'none') ||
-        (prop === 'animation-duration' && (val === '0s' || val === '0ms' || val === '0')) ||
-        (prop === 'animation-play-state' && val === 'paused')
-      ) {
-        disablesAnimation = true;
-      } else if (
-        (prop === 'transition' && (val === 'none' || val.startsWith('none '))) ||
-        (prop === 'transition-property' && val === 'none') ||
-        (prop === 'transition-duration' && (val === '0s' || val === '0ms' || val === '0'))
-      ) {
-        disablesTransition = true;
+
+      if (prop === 'animation') {
+        if (areAllItemsDisabled(decl, isAnimationItemDisabled)) {
+          disablesAnimation = true;
+        }
+      } else if (prop === 'animation-name') {
+        if (
+          areAllItemsDisabled(
+            decl,
+            (item) =>
+              item.length === 1 &&
+              item[0]?.type === 'Identifier' &&
+              item[0].name.toLowerCase() === 'none',
+          )
+        ) {
+          disablesAnimation = true;
+        }
+      } else if (prop === 'animation-duration') {
+        if (
+          areAllItemsDisabled(
+            decl,
+            (item) => item.length === 1 && item[0] !== undefined && isZeroTimeNode(item[0]),
+          )
+        ) {
+          disablesAnimation = true;
+        }
+      } else if (prop === 'animation-play-state') {
+        if (
+          areAllItemsDisabled(
+            decl,
+            (item) =>
+              item.length === 1 &&
+              item[0]?.type === 'Identifier' &&
+              item[0].name.toLowerCase() === 'paused',
+          )
+        ) {
+          disablesAnimation = true;
+        }
+      } else if (prop === 'transition') {
+        if (areAllItemsDisabled(decl, isTransitionItemDisabled)) {
+          disablesTransition = true;
+        }
+      } else if (prop === 'transition-property') {
+        if (
+          areAllItemsDisabled(
+            decl,
+            (item) =>
+              item.length === 1 &&
+              item[0]?.type === 'Identifier' &&
+              item[0].name.toLowerCase() === 'none',
+          )
+        ) {
+          disablesTransition = true;
+        }
+      } else if (prop === 'transition-duration') {
+        if (
+          areAllItemsDisabled(
+            decl,
+            (item) => item.length === 1 && item[0] !== undefined && isZeroTimeNode(item[0]),
+          )
+        ) {
+          disablesTransition = true;
+        }
       } else if (
         (prop === 'display' && val === 'none') ||
         (prop === 'visibility' && val === 'hidden')
@@ -91,15 +283,39 @@ function ruleCoversKind(rm: ReducedMotionRuleInfo, kind: 'animation' | 'transiti
     : rm.disablesTransition || rm.hidesElement;
 }
 
+function selectorMatchesWithinScope(
+  el: Element,
+  rmSel: Selector,
+  allowedStatePseudos: ReadonlySet<string>,
+): boolean {
+  if (isUniversalSelector(rmSel)) {
+    return true;
+  }
+  if (allowedStatePseudos.size === 0) {
+    return matchesSelector(el, rmSel, { rejectStatePseudos: true });
+  }
+  if (!matchesSelector(el, rmSel)) {
+    return false;
+  }
+  const rmPseudos = collectStatePseudos(rmSel);
+  for (const pseudo of rmPseudos) {
+    if (!allowedStatePseudos.has(pseudo)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 function isElementCovered(
   el: Element,
   kind: 'animation' | 'transition',
   reducedRules: readonly ReducedMotionRuleInfo[],
+  allowedStatePseudos: ReadonlySet<string>,
 ): boolean {
   return reducedRules.some(
     (rm) =>
       ruleCoversKind(rm, kind) &&
-      rm.selectors.some((sel) => isUniversalSelector(sel) || matchesSelector(el, sel)),
+      rm.selectors.some((sel) => selectorMatchesWithinScope(el, sel, allowedStatePseudos)),
   );
 }
 
@@ -129,11 +345,13 @@ function isSmilCovered(
   }
 
   return reducedRules.some((rm) => {
-    if (!rm.hidesElement && !rm.disablesAnimation) {
+    if (!rm.hidesElement) {
       return false;
     }
     return rm.selectors.some(
-      (sel) => isUniversalSelector(sel) || candidates.some((el) => matchesSelector(el, sel)),
+      (sel) =>
+        isUniversalSelector(sel) ||
+        candidates.some((el) => matchesSelector(el, sel, { rejectStatePseudos: true })),
     );
   });
 }
@@ -142,6 +360,7 @@ function checkRequireReducedMotion(ctx: StaticRuleContext): Diagnostic[] {
   const doc = analyzeMotionDocument(ctx);
   const reducedRules = collectReducedMotionRules(doc.styleRules);
   const diagnostics: Diagnostic[] = [];
+  const noStatePseudos = new Set<string>();
 
   for (const styleRule of doc.styleRules) {
     if (styleRule.inReducedMotion) {
@@ -155,21 +374,20 @@ function checkRequireReducedMotion(ctx: StaticRuleContext): Diagnostic[] {
       continue;
     }
 
-    const matched = doc.allElements.filter((el) =>
-      styleRule.selectors.some((sel) => matchesSelector(el, sel)),
-    );
-
-    const uncovered = activeKinds.some((kind) => {
-      if (matched.length > 0) {
-        return matched.some((el) => !isElementCovered(el, kind, reducedRules));
-      }
-      const ruleSelectorTexts = styleRule.selectors.map((sel) => cssTree.generate(sel).trim());
-      return !reducedRules.some(
-        (rm) =>
-          ruleCoversKind(rm, kind) &&
-          (rm.selectors.some(isUniversalSelector) ||
-            ruleSelectorTexts.every((text) => rm.selectorTexts.has(text))),
-      );
+    const uncovered = styleRule.selectors.some((animSel) => {
+      const animStatePseudos = collectStatePseudos(animSel);
+      const matched = doc.allElements.filter((el) => matchesSelector(el, animSel));
+      return activeKinds.some((kind) => {
+        if (matched.length > 0) {
+          return matched.some((el) => !isElementCovered(el, kind, reducedRules, animStatePseudos));
+        }
+        const selText = cssTree.generate(animSel).trim();
+        return !reducedRules.some(
+          (rm) =>
+            ruleCoversKind(rm, kind) &&
+            (rm.selectors.some(isUniversalSelector) || rm.selectorTexts.has(selText)),
+        );
+      });
     });
 
     if (uncovered) {
@@ -199,7 +417,7 @@ function checkRequireReducedMotion(ctx: StaticRuleContext): Diagnostic[] {
       continue;
     }
 
-    if (activeKinds.some((kind) => !isElementCovered(el, kind, reducedRules))) {
+    if (activeKinds.some((kind) => !isElementCovered(el, kind, reducedRules, noStatePseudos))) {
       diagnostics.push(
         createDiagnostic({
           ruleId: REQUIRE_REDUCED_MOTION_ID,

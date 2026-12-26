@@ -1,5 +1,36 @@
+import * as cssTree from 'css-tree';
 import type { CssNode, Selector } from 'css-tree';
 import { type Element, isTag } from 'domhandler';
+
+const STATE_PSEUDO_CLASSES = new Set([
+  'hover',
+  'focus',
+  'focus-visible',
+  'focus-within',
+  'active',
+  'visited',
+  'link',
+  'any-link',
+  'target',
+  'disabled',
+  'enabled',
+  'checked',
+  'indeterminate',
+  'valid',
+  'invalid',
+  'required',
+  'optional',
+  'read-only',
+  'read-write',
+  'placeholder-shown',
+  'autofill',
+  'user-valid',
+  'user-invalid',
+]);
+
+interface MatchSelectorOptions {
+  rejectStatePseudos?: boolean;
+}
 
 interface SelectorSegment {
   compound: CssNode[];
@@ -143,7 +174,28 @@ function matchesSegmentsAt(
   return false;
 }
 
-export function matchesSelector(el: Element, selector: Selector): boolean {
+export function collectStatePseudos(selector: Selector): Set<string> {
+  const found = new Set<string>();
+  cssTree.walk(selector, {
+    visit: 'PseudoClassSelector',
+    enter(node) {
+      const lower = node.name.toLowerCase();
+      if (STATE_PSEUDO_CLASSES.has(lower)) {
+        found.add(lower);
+      }
+    },
+  });
+  return found;
+}
+
+export function matchesSelector(
+  el: Element,
+  selector: Selector,
+  options?: MatchSelectorOptions,
+): boolean {
+  if (options?.rejectStatePseudos && collectStatePseudos(selector).size > 0) {
+    return false;
+  }
   const segments = splitSelectorSegments(selector);
   if (segments.length === 0) {
     return false;

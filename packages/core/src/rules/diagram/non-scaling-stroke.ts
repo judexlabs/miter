@@ -47,14 +47,14 @@ function resolveElementStroke(
   let state: StrokeStyle = {
     stroke: el.attribs['stroke'] ?? inherited.stroke,
     strokeWidth: el.attribs['stroke-width'] ?? inherited.strokeWidth,
-    vectorEffect: el.attribs['vector-effect'] ?? inherited.vectorEffect,
+    vectorEffect: el.attribs['vector-effect'] ?? null,
   };
 
   for (const styleRule of styleRules) {
     if (styleRule.inReducedMotion) {
       continue;
     }
-    if (styleRule.selectors.some((sel) => matchesSelector(el, sel))) {
+    if (styleRule.selectors.some((sel) => matchesSelector(el, sel, { rejectStatePseudos: true }))) {
       state = applyDeclarations(state, styleRule.declarations);
     }
   }
