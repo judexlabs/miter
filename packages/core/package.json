@@ -29,6 +29,14 @@
       "types": "./dist/engine.d.ts",
       "import": "./dist/engine.js"
     },
+    "./fixer": {
+      "types": "./dist/fixer.d.ts",
+      "import": "./dist/fixer.js"
+    },
+    "./formatters": {
+      "types": "./dist/formatters.d.ts",
+      "import": "./dist/formatters.js"
+    },
     "./package.json": "./package.json",
     "./parser": {
       "types": "./dist/parser.d.ts",

@@ -11,6 +11,8 @@ export default defineConfig({
       'src/profile.ts',
       'src/config.ts',
       'src/engine.ts',
+      'src/fixer.ts',
+      'src/formatters.ts',
     ],
     format: ['esm'],
     target: 'es2023',

@@ -13,8 +13,16 @@ import type { StaticRule, StaticRuleContext } from '../types.js';
 
 const NON_SCALING_STROKE_ID = 'miter/diagram/non-scaling-stroke';
 
-const SHAPE_TAGS = new Set(['path', 'line', 'polyline', 'polygon', 'rect', 'circle', 'ellipse']);
-const NON_VISUAL_CONTAINERS = new Set(['clipPath', 'mask']);
+export const SHAPE_TAGS = new Set([
+  'path',
+  'line',
+  'polyline',
+  'polygon',
+  'rect',
+  'circle',
+  'ellipse',
+]);
+export const NON_VISUAL_CONTAINERS = new Set(['clipPath', 'mask']);
 
 interface StrokeStyle {
   stroke: string | null;
@@ -38,7 +46,7 @@ function applyDeclarations(state: StrokeStyle, declarations: readonly Declaratio
   return { stroke, strokeWidth, vectorEffect };
 }
 
-function resolveElementStroke(
+export function resolveElementStroke(
   el: Element,
   inherited: StrokeStyle,
   styleRules: readonly ParsedStyleRule[],
@@ -67,7 +75,7 @@ function resolveElementStroke(
   return state;
 }
 
-function isEffectiveStrokeActive(state: StrokeStyle): boolean {
+export function isEffectiveStrokeActive(state: StrokeStyle): boolean {
   if (!state.stroke) {
     return false;
   }

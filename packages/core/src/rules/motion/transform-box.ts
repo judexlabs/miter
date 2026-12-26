@@ -20,7 +20,7 @@ function hasTransformProperty(declarations: readonly Declaration[]): boolean {
   return declarations.some((decl) => TRANSFORM_PROPS.has(decl.property.toLowerCase()));
 }
 
-function getTransformBoxValue(declarations: readonly Declaration[]): string | null {
+export function getTransformBoxValue(declarations: readonly Declaration[]): string | null {
   let found: string | null = null;
   for (const decl of declarations) {
     if (decl.property.toLowerCase() === 'transform-box') {
@@ -30,7 +30,7 @@ function getTransformBoxValue(declarations: readonly Declaration[]): string | nu
   return found;
 }
 
-function collectTransformMetadata(doc: MotionDocument): {
+export function collectTransformMetadata(doc: MotionDocument): {
   transformKeyframes: Set<string>;
   effectiveTransformBox: Map<Element, string>;
   elementsWithTransformDecl: Set<Element>;
@@ -82,7 +82,7 @@ function collectTransformMetadata(doc: MotionDocument): {
   return { transformKeyframes, effectiveTransformBox, elementsWithTransformDecl };
 }
 
-function targetsTransform(
+export function targetsTransform(
   declarations: readonly Declaration[],
   transformKeyframes: ReadonlySet<string>,
   matchedElements: readonly Element[],

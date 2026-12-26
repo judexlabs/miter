@@ -30,7 +30,7 @@ const GENERIC_EXPORTER_ID_PATTERNS: readonly RegExp[] = [
   /^id\d*$/i,
 ];
 
-function isGenericExporterId(id: string): boolean {
+export function isGenericExporterId(id: string): boolean {
   return GENERIC_EXPORTER_ID_PATTERNS.some((pattern) => pattern.test(id));
 }
 

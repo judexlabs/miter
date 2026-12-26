@@ -176,7 +176,7 @@ function areAllItemsDisabled(
   return items.length > 0 && items.every(predicate);
 }
 
-function collectReducedMotionRules(
+export function collectReducedMotionRules(
   styleRules: ReturnType<typeof analyzeMotionDocument>['styleRules'],
 ): ReducedMotionRuleInfo[] {
   const result: ReducedMotionRuleInfo[] = [];
@@ -306,7 +306,7 @@ function selectorMatchesWithinScope(
   return true;
 }
 
-function isElementCovered(
+export function isElementCovered(
   el: Element,
   kind: 'animation' | 'transition',
   reducedRules: readonly ReducedMotionRuleInfo[],

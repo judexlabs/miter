@@ -8,7 +8,7 @@ const COORDINATE_PRECISION_ID = 'miter/core/coordinate-precision';
 
 const NUMBER_TOKEN_RE = /[+-]?(?:\d+\.\d+|\.\d+|\d+)(?:[eE][+-]?\d+)?/g;
 
-const GEOMETRIC_ATTRS = new Set([
+export const GEOMETRIC_ATTRS = new Set([
   'viewBox',
   'x',
   'y',
@@ -26,7 +26,7 @@ const GEOMETRIC_ATTRS = new Set([
   'points',
 ]);
 
-function isValidViewBox(value: string): boolean {
+export function isValidViewBox(value: string): boolean {
   const parts = value.trim().split(/[\s,]+/);
   if (parts.length !== 4) {
     return false;
@@ -40,7 +40,7 @@ function isValidViewBox(value: string): boolean {
   return width !== undefined && height !== undefined && width > 0 && height > 0;
 }
 
-function countDecimalPlaces(value: number): number {
+export function countDecimalPlaces(value: number): number {
   if (!Number.isFinite(value)) {
     return 0;
   }
