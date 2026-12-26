@@ -1,0 +1,137 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vite-plus/test';
+import { discoverChrome } from './chrome-discovery.js';
+import { buildHarnessDocument, buildHarnessUrl } from './harness.js';
+import { ChromeUnavailableError, createBrowserSession } from './session.js';
+
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const SAMPLE_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40"><text x="10" y="25">Hello</text></svg>';
+const detectedChrome = discoverChrome();
+
+function waitForDirectoryRemoval(dirPath: string): Promise<boolean> {
+  if (!fs.existsSync(dirPath)) return Promise.resolve(true);
+  const parentDir = path.dirname(dirPath);
+  return new Promise((resolve, reject) => {
+    const watcher = fs.watch(parentDir, () => {
+      if (!fs.existsSync(dirPath)) {
+        watcher.close();
+        resolve(true);
+      }
+    });
+    watcher.on('error', (error) => {
+      watcher.close();
+      reject(error);
+    });
+    if (!fs.existsSync(dirPath)) {
+      watcher.close();
+      resolve(true);
+    }
+  });
+}
+
+describe('harness', () => {
+  it('builds a data:image/svg+xml URL for standalone mode', () => {
+    const doc = buildHarnessDocument(SAMPLE_SVG, 'standalone');
+    expect(doc.mountMode).toBe('standalone');
+    expect(doc.url.startsWith('data:image/svg+xml;charset=utf-8,')).toBe(true);
+    const decoded = decodeURIComponent(doc.url.slice('data:image/svg+xml;charset=utf-8,'.length));
+    expect(decoded).toBe(SAMPLE_SVG);
+    expect(buildHarnessUrl(SAMPLE_SVG, 'standalone')).toBe(doc.url);
+  });
+
+  it('builds a neutral HTML wrapper for web mode', () => {
+    const doc = buildHarnessDocument(SAMPLE_SVG, 'web');
+    expect(doc.mountMode).toBe('web');
+    expect(doc.url.startsWith('data:text/html;charset=utf-8,')).toBe(true);
+    const decoded = decodeURIComponent(doc.url.slice('data:text/html;charset=utf-8,'.length));
+    expect(decoded).toContain('margin: 0');
+    expect(decoded).toContain('color: CanvasText');
+    expect(decoded).toContain('background: Canvas');
+    expect(decoded).toContain(SAMPLE_SVG);
+  });
+});
+
+describe('createBrowserSession', () => {
+  it('rejects with ChromeUnavailableError (MTR-ENV-001) when chromePath is invalid', async () => {
+    const call = createBrowserSession({ chromePath: '/nonexistent/miter-chrome-binary' });
+    await expect(call).rejects.toBeInstanceOf(ChromeUnavailableError);
+    await expect(call).rejects.toMatchObject({ code: 'MTR-ENV-001' });
+  });
+
+  it.skipIf(!detectedChrome.found)(
+    'launches, blocks external URLs, evaluates getBBox, captures PNG, and cleans up',
+    async () => {
+      const chromePath = detectedChrome.found ? detectedChrome.executablePath : '';
+      const beforeSigint = process.listenerCount('SIGINT');
+      const beforeSigterm = process.listenerCount('SIGTERM');
+      const beforeExit = process.listenerCount('exit');
+
+      const session = await createBrowserSession({ chromePath });
+      const tmpDir = session.userDataDir;
+      expect(fs.existsSync(tmpDir)).toBe(true);
+
+      try {
+        await session.loadSvg(SAMPLE_SVG, 'web');
+        const width = await session.evaluate<number>(
+          'document.querySelector("text").getBBox().width',
+        );
+        expect(width).toBeGreaterThan(0);
+
+        const fetchBlocked = await session.evaluate<boolean>(`
+          fetch('https://example.com/miter-blocked-check')
+            .then(() => false)
+            .catch(() => true)
+        `);
+        expect(fetchBlocked).toBe(true);
+
+        const imgBlocked = await session.evaluate<boolean>(`
+          new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(false);
+            img.onerror = () => resolve(true);
+            img.src = 'https://example.com/miter-blocked-image.png';
+          })
+        `);
+        expect(imgBlocked).toBe(true);
+
+        const png = await session.capturePng(200, 100);
+        expect(png.subarray(0, 8).equals(PNG_MAGIC)).toBe(true);
+
+        await session.loadSvg(SAMPLE_SVG, 'standalone');
+        const contentType = await session.evaluate<string>('document.contentType');
+        expect(contentType).toBe('image/svg+xml');
+        const standaloneWidth = await session.evaluate<number>(
+          'document.querySelector("text").getBBox().width',
+        );
+        expect(standaloneWidth).toBeGreaterThan(0);
+      } finally {
+        await session.close();
+        await session.close();
+      }
+
+      expect(fs.existsSync(tmpDir)).toBe(false);
+      expect(process.listenerCount('SIGINT')).toBe(beforeSigint);
+      expect(process.listenerCount('SIGTERM')).toBe(beforeSigterm);
+      expect(process.listenerCount('exit')).toBe(beforeExit);
+    },
+  );
+
+  it.skipIf(!detectedChrome.found)(
+    'closes session and removes temp user-data-dir when idleTimeoutMs expires',
+    async () => {
+      const chromePath = detectedChrome.found ? detectedChrome.executablePath : '';
+      const session = await createBrowserSession({
+        chromePath,
+        idleTimeoutMs: 150,
+      });
+      const tmpDir = session.userDataDir;
+      expect(fs.existsSync(tmpDir)).toBe(true);
+
+      const cleaned = await waitForDirectoryRemoval(tmpDir);
+      expect(cleaned).toBe(true);
+      await session.close();
+    },
+  );
+});

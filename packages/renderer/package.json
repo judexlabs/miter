@@ -13,7 +13,27 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./package.json": "./package.json"
+    "./cdp-client": {
+      "types": "./dist/cdp-client.d.ts",
+      "import": "./dist/cdp-client.js"
+    },
+    "./chrome-discovery": {
+      "types": "./dist/chrome-discovery.d.ts",
+      "import": "./dist/chrome-discovery.js"
+    },
+    "./harness": {
+      "types": "./dist/harness.d.ts",
+      "import": "./dist/harness.js"
+    },
+    "./package.json": "./package.json",
+    "./session": {
+      "types": "./dist/session.d.ts",
+      "import": "./dist/session.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    }
   },
   "scripts": {
     "build": "vp pack"
