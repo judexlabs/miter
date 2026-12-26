@@ -229,7 +229,11 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0
 
-  packages/renderer: {}
+  packages/renderer:
+    dependencies:
+      '@judexlabs/miter-core':
+        specifier: workspace:*
+        version: link:../core
 
 packages:
 

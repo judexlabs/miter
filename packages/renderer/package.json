@@ -21,9 +21,17 @@
       "types": "./dist/chrome-discovery.d.ts",
       "import": "./dist/chrome-discovery.js"
     },
+    "./geometry": {
+      "types": "./dist/geometry.d.ts",
+      "import": "./dist/geometry.js"
+    },
     "./harness": {
       "types": "./dist/harness.d.ts",
       "import": "./dist/harness.js"
+    },
+    "./inspect": {
+      "types": "./dist/inspect.d.ts",
+      "import": "./dist/inspect.js"
     },
     "./package.json": "./package.json",
     "./session": {
@@ -37,6 +45,9 @@
   },
   "scripts": {
     "build": "vp pack"
+  },
+  "dependencies": {
+    "@judexlabs/miter-core": "workspace:*"
   },
   "engines": {
     "node": ">=24.0.0"

@@ -9,6 +9,8 @@ export default defineConfig({
       'src/cdp-client.ts',
       'src/harness.ts',
       'src/session.ts',
+      'src/geometry.ts',
+      'src/inspect.ts',
     ],
     format: ['esm'],
     target: 'es2023',
