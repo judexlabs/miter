@@ -199,10 +199,12 @@ export async function runAudit(
   }
   combined.summary = { errors, warnings, infos };
   appendSkippedRenderedRules(combined, options.config);
-  combined.environment = {
-    chromeAvailable: true,
-    ...(options.chromePath ? { chromePath: options.chromePath } : {}),
-  };
+  if (renderedReport.chromeProbed === true) {
+    combined.environment = {
+      chromeAvailable: true,
+      ...(options.chromePath ? { chromePath: options.chromePath } : {}),
+    };
+  }
   return combined;
 }
 

@@ -2,87 +2,14 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { loadMiterConfig } from '@judexlabs/miter-core/config';
 import { parseSvg } from '@judexlabs/miter-core/parser';
-import type { MiterProfile } from '@judexlabs/miter-core/types';
 import { discoverChrome } from '@judexlabs/miter-renderer/chrome-discovery';
 import { type InspectReport, inspectSvg } from '@judexlabs/miter-renderer/inspect';
 import { ChromeUnavailableError } from '@judexlabs/miter-renderer/session';
-import { parseProfileFlag, resolveDisplayPath } from '../targets.js';
+import { resolveDisplayPath } from '../targets.js';
+import { type InspectCommandArgs, parseInspectArgs } from './args.js';
 
 const INSPECT_USAGE =
   'Usage: miter inspect <file> [--profile icon|illustration|diagram|standalone] [--json] [--render-png <out.png>] [--config miter.json]';
-
-interface ParsedInspectArgs {
-  file?: string;
-  flagProfile?: MiterProfile;
-  json: boolean;
-  renderPngPath?: string;
-  configPath?: string;
-  help: boolean;
-}
-
-function readFlagValue(
-  argv: readonly string[],
-  index: number,
-  flag: string,
-): { value: string; nextIndex: number } {
-  const token = argv[index] ?? '';
-  const eqIndex = token.indexOf('=');
-  if (eqIndex !== -1) {
-    return { value: token.slice(eqIndex + 1), nextIndex: index };
-  }
-  const next = argv[index + 1];
-  if (next === undefined) {
-    throw new Error(`Missing value for ${flag}`);
-  }
-  return { value: next, nextIndex: index + 1 };
-}
-
-function parseInspectArgs(argv: readonly string[]): ParsedInspectArgs {
-  const parsed: ParsedInspectArgs = { json: false, help: false };
-  for (let i = 0; i < argv.length; i += 1) {
-    const token = argv[i] ?? '';
-    if (token === '-h' || token === '--help') {
-      parsed.help = true;
-      continue;
-    }
-    if (token === '--json') {
-      parsed.json = true;
-      continue;
-    }
-    if (token === '--profile' || token.startsWith('--profile=')) {
-      const { value, nextIndex } = readFlagValue(argv, i, '--profile');
-      i = nextIndex;
-      const profile = parseProfileFlag(value);
-      if (!profile) {
-        throw new Error(
-          `Invalid --profile value "${value}". Expected icon, illustration, diagram, or standalone.`,
-        );
-      }
-      parsed.flagProfile = profile;
-      continue;
-    }
-    if (token === '--render-png' || token.startsWith('--render-png=')) {
-      const { value, nextIndex } = readFlagValue(argv, i, '--render-png');
-      i = nextIndex;
-      parsed.renderPngPath = value;
-      continue;
-    }
-    if (token === '--config' || token.startsWith('--config=')) {
-      const { value, nextIndex } = readFlagValue(argv, i, '--config');
-      i = nextIndex;
-      parsed.configPath = value;
-      continue;
-    }
-    if (token.startsWith('-')) {
-      throw new Error(`Unknown option: ${token}`);
-    }
-    if (parsed.file !== undefined) {
-      throw new Error(`Unexpected extra argument: ${token}`);
-    }
-    parsed.file = token;
-  }
-  return parsed;
-}
 
 function round(value: number): number {
   return Math.round(value * 100) / 100;
@@ -115,7 +42,7 @@ function formatInspectText(report: InspectReport, pngPath?: string): string {
 }
 
 export async function runInspect(argv: readonly string[], cwd = process.cwd()): Promise<number> {
-  let args: ParsedInspectArgs;
+  let args: InspectCommandArgs;
   try {
     args = parseInspectArgs(argv);
   } catch (error) {

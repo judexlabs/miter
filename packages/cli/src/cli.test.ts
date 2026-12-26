@@ -134,6 +134,50 @@ describe('miter CLI (bundled dist/cli.js)', () => {
     ).toBe(true);
   });
 
+  it('does not report chromeAvailable: true when all rendered rules are disabled', () => {
+    const dir = makeTempDir();
+    const file = path.join(dir, 'clean.svg');
+    fs.writeFileSync(file, CLEAN_ICON_SVG, 'utf8');
+    fs.writeFileSync(
+      path.join(dir, 'miter.json'),
+      JSON.stringify({
+        rules: {
+          'miter/diagram/viewbox-clipping': 'off',
+          'miter/diagram/text-bbox-overflow': 'off',
+          'miter/diagram/element-collision': 'off',
+          'miter/diagram/edge-crosses-text': 'off',
+        },
+      }),
+      'utf8',
+    );
+
+    const res = runCli(['check', file, '--format', 'json'], {
+      cwd: dir,
+      env: { MITER_CHROME_PATH: '/nonexistent/chrome' },
+    });
+    expect(res.status).toBe(0);
+    const payload = JSON.parse(res.stdout) as {
+      environment?: { chromeAvailable?: boolean };
+      verdicts: Array<{ skipped: Array<{ ruleId: string; reason: string }> }>;
+    };
+    expect(payload.environment?.chromeAvailable).not.toBe(true);
+    expect(
+      payload.verdicts[0]?.skipped.some(
+        (rule) =>
+          rule.ruleId === 'miter/diagram/viewbox-clipping' && rule.reason === 'RULE_DISABLED',
+      ),
+    ).toBe(true);
+  });
+
+  it('supports -- separator for dash-prefixed filenames in check', () => {
+    const dir = makeTempDir();
+    const file = path.join(dir, '-leading-dash.svg');
+    fs.writeFileSync(file, CLEAN_ICON_SVG, 'utf8');
+
+    const res = runCli(['check', '--static-only', '--', '-leading-dash.svg'], { cwd: dir });
+    expect(res.status).toBe(0);
+  });
+
   it('marks rendered rules skipped (STATIC_ONLY) and respects conflicting flags', () => {
     const dir = makeTempDir();
     const file = path.join(dir, 'clean.svg');

@@ -53,6 +53,7 @@ export interface RenderedCheckOptions {
 export interface RenderedCheckReport {
   status: 'ran' | 'skipped';
   skipReason?: 'CHROME_UNAVAILABLE';
+  chromeProbed?: boolean;
   diagnostics: Diagnostic[];
   skippedRules: SkippedRule[];
 }
@@ -337,7 +338,7 @@ export async function checkRendered(
   }
 
   if (entries.length === 0) {
-    return { status: 'ran', diagnostics: [], skippedRules: [] };
+    return { status: 'ran', chromeProbed: false, diagnostics: [], skippedRules: [] };
   }
 
   const disabledRuleIds = new Set(
@@ -349,8 +350,16 @@ export async function checkRendered(
     reason: 'RULE_DISABLED',
   }));
 
-  if (disabledRuleIds.size === RENDERED_RULE_IDS.length) {
-    return { status: 'ran', diagnostics: [], skippedRules };
+  const hasActiveRenderedRule = entries.some((entry) =>
+    RENDERED_RULE_IDS.some((ruleId) => {
+      if (disabledRuleIds.has(ruleId)) return false;
+      const meta = getCatalogRule(ruleId);
+      return !meta || meta.profiles.includes(entry.profile);
+    }),
+  );
+
+  if (!hasActiveRenderedRule) {
+    return { status: 'ran', chromeProbed: false, diagnostics: [], skippedRules };
   }
 
   const externalSession = options?.session;
@@ -422,5 +431,5 @@ export async function checkRendered(
   }
 
   sortDiagnostics(diagnostics);
-  return { status: 'ran', diagnostics, skippedRules };
+  return { status: 'ran', chromeProbed: true, diagnostics, skippedRules };
 }

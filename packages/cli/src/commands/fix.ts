@@ -1,141 +1,17 @@
 import { loadMiterConfig } from '@judexlabs/miter-core/config';
 import { fixSvg } from '@judexlabs/miter-core/fixer';
-import type { MiterProfile, SvgInput } from '@judexlabs/miter-core/types';
-import {
-  type AuditMode,
-  computeExitCode,
-  formatReport,
-  type OutputFormat,
-  runAudit,
-} from '../audit.js';
-import { expandSvgTargets, parseProfileFlag, writeFileAtomically } from '../targets.js';
+import type { SvgInput } from '@judexlabs/miter-core/types';
+import { type AuditMode, computeExitCode, formatReport, runAudit } from '../audit.js';
+import { expandSvgTargets, writeFileAtomically } from '../targets.js';
+import { type AuditCommandArgs, parseAuditCommandArgs } from './args.js';
 
 const FIX_USAGE =
   'Usage: miter fix <paths...> [--profile icon|illustration|diagram|standalone] [--dry-run] [--static-only|--rendered] [--strict-env] [--format compact|json|sarif] [--config miter.json] [--max-warnings <n>]';
 
-interface ParsedFixArgs {
-  targets: string[];
-  flagProfile?: MiterProfile;
-  dryRun: boolean;
-  staticOnly: boolean;
-  rendered: boolean;
-  strictEnv: boolean;
-  format: OutputFormat;
-  configPath?: string;
-  maxWarnings?: number;
-  help: boolean;
-}
-
-function parseOutputFormat(value: string): OutputFormat | undefined {
-  return value === 'compact' || value === 'json' || value === 'sarif' ? value : undefined;
-}
-
-function readFlagValue(
-  argv: readonly string[],
-  index: number,
-  flag: string,
-): { value: string; nextIndex: number } {
-  const token = argv[index] ?? '';
-  const eqIndex = token.indexOf('=');
-  if (eqIndex !== -1) {
-    return { value: token.slice(eqIndex + 1), nextIndex: index };
-  }
-  const next = argv[index + 1];
-  if (next === undefined) {
-    throw new Error(`Missing value for ${flag}`);
-  }
-  return { value: next, nextIndex: index + 1 };
-}
-
-function parseFixArgs(argv: readonly string[]): ParsedFixArgs {
-  const parsed: ParsedFixArgs = {
-    targets: [],
-    dryRun: false,
-    staticOnly: false,
-    rendered: false,
-    strictEnv: false,
-    format: 'compact',
-    help: false,
-  };
-
-  for (let i = 0; i < argv.length; i += 1) {
-    const token = argv[i] ?? '';
-    if (token === '-h' || token === '--help') {
-      parsed.help = true;
-      continue;
-    }
-    if (token === '--dry-run') {
-      parsed.dryRun = true;
-      continue;
-    }
-    if (token === '--static-only') {
-      parsed.staticOnly = true;
-      continue;
-    }
-    if (token === '--rendered') {
-      parsed.rendered = true;
-      continue;
-    }
-    if (token === '--strict-env') {
-      parsed.strictEnv = true;
-      continue;
-    }
-    if (token === '--profile' || token.startsWith('--profile=')) {
-      const { value, nextIndex } = readFlagValue(argv, i, '--profile');
-      i = nextIndex;
-      const profile = parseProfileFlag(value);
-      if (!profile) {
-        throw new Error(
-          `Invalid --profile value "${value}". Expected icon, illustration, diagram, or standalone.`,
-        );
-      }
-      parsed.flagProfile = profile;
-      continue;
-    }
-    if (token === '--format' || token.startsWith('--format=')) {
-      const { value, nextIndex } = readFlagValue(argv, i, '--format');
-      i = nextIndex;
-      const format = parseOutputFormat(value);
-      if (!format) {
-        throw new Error(`Invalid --format value "${value}". Expected compact, json, or sarif.`);
-      }
-      parsed.format = format;
-      continue;
-    }
-    if (token === '--config' || token.startsWith('--config=')) {
-      const { value, nextIndex } = readFlagValue(argv, i, '--config');
-      i = nextIndex;
-      parsed.configPath = value;
-      continue;
-    }
-    if (token === '--max-warnings' || token.startsWith('--max-warnings=')) {
-      const { value, nextIndex } = readFlagValue(argv, i, '--max-warnings');
-      i = nextIndex;
-      if (!/^\d+$/.test(value)) {
-        throw new Error(
-          `Invalid --max-warnings value "${value}". Expected a non-negative integer.`,
-        );
-      }
-      parsed.maxWarnings = Number.parseInt(value, 10);
-      continue;
-    }
-    if (token === '--') {
-      parsed.targets.push(...argv.slice(i + 1));
-      break;
-    }
-    if (token.startsWith('-')) {
-      throw new Error(`Unknown option: ${token}`);
-    }
-    parsed.targets.push(token);
-  }
-
-  return parsed;
-}
-
 export async function runFix(argv: readonly string[], cwd = process.cwd()): Promise<number> {
-  let args: ParsedFixArgs;
+  let args: AuditCommandArgs;
   try {
-    args = parseFixArgs(argv);
+    args = parseAuditCommandArgs(argv, { allowDryRun: true });
   } catch (error) {
     process.stderr.write(
       `${error instanceof Error ? error.message : String(error)}\n${FIX_USAGE}\n`,
