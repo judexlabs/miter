@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vite-plus/test';
+import { MITER_DICTIONARY } from '../i18n/dictionaries/miter.ts';
 import { buildLlmsIndex } from '../lib/llms.ts';
 import { normalizeMdxToMarkdown } from '../lib/mdx-markdown.ts';
 import { buildMiterSoftwareApplicationJsonLd } from '../lib/product-jsonld.ts';
@@ -233,6 +234,34 @@ describe('miter-install data', () => {
       'spec-mcp',
     ]);
     expect(MITER_EXIT_CODES.map((entry) => entry.code)).toEqual(['0', '1', '2']);
+  });
+
+  it('provides localized en and zh-cn prose for all 4 scenario profiles in MITER_DICTIONARY', () => {
+    const profileIds = ['icon', 'illustration', 'diagram', 'standalone'] as const;
+    const enProfiles = MITER_DICTIONARY.en.capabilities.profiles;
+    const zhProfiles = MITER_DICTIONARY['zh-cn'].capabilities.profiles;
+
+    expect(Object.keys(enProfiles)).toEqual(profileIds);
+    expect(Object.keys(zhProfiles)).toEqual(profileIds);
+
+    for (const row of MITER_PROFILES_TABLE) {
+      const enEntry = enProfiles[row.profile];
+      const zhEntry = zhProfiles[row.profile];
+
+      expect(enEntry).toEqual({
+        useCase: row.useCase,
+        colorPolicy: row.colorPolicy,
+        renderedChecks: row.renderedChecks,
+      });
+      expect(zhEntry.useCase.trim().length).toBeGreaterThan(0);
+      expect(zhEntry.colorPolicy.trim().length).toBeGreaterThan(0);
+      expect(zhEntry.renderedChecks.trim().length).toBeGreaterThan(0);
+      expect(zhEntry.useCase).not.toBe(enEntry.useCase);
+      expect(zhEntry.colorPolicy).not.toBe(enEntry.colorPolicy);
+    }
+
+    expect(zhProfiles.diagram.renderedChecks).not.toBe(enProfiles.diagram.renderedChecks);
+    expect(zhProfiles.diagram.renderedChecks).toContain('全部 4 项');
   });
 
   it('matches formatCompact grammar and includes verbatim miter explain output', () => {

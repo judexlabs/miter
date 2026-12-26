@@ -65,6 +65,16 @@ export interface MiterDictionary {
       readonly nodeBudget: string;
       readonly renderedChecks: string;
     };
+    readonly profiles: Readonly<
+      Record<
+        'icon' | 'illustration' | 'diagram' | 'standalone',
+        {
+          readonly useCase: string;
+          readonly colorPolicy: string;
+          readonly renderedChecks: string;
+        }
+      >
+    >;
   };
   readonly install: {
     readonly heading: string;
@@ -185,6 +195,29 @@ export const MITER_DICTIONARY: Readonly<Record<Locale, MiterDictionary>> = {
         nodeBudget: 'Node Budget',
         renderedChecks: 'Rendered Geometry Checks',
       },
+      profiles: {
+        icon: {
+          useCase: 'Inline UI icons',
+          colorPolicy: 'currentColor / var(--*); #hex is error',
+          renderedChecks: 'viewbox-clipping',
+        },
+        illustration: {
+          useCase: 'Inline layered scenes',
+          colorPolicy: 'var(--*); #hex is error',
+          renderedChecks: 'viewbox-clipping, text-bbox-overflow',
+        },
+        diagram: {
+          useCase: 'Architecture & flow charts',
+          colorPolicy: 'CSS variables preferred; #hex is warn',
+          renderedChecks:
+            'All 4 (viewbox-clipping, text-bbox-overflow, element-collision, edge-crosses-text)',
+        },
+        standalone: {
+          useCase: 'GitHub README / Camo / <img> SVGs',
+          colorPolicy: 'Explicit #hex allowed; var(--*) & <foreignObject> forbidden',
+          renderedChecks: 'viewbox-clipping, text-bbox-overflow',
+        },
+      },
     },
     install: {
       heading: 'Install Miter.',
@@ -302,6 +335,29 @@ export const MITER_DICTIONARY: Readonly<Record<Locale, MiterDictionary>> = {
         colorPolicy: '颜色策略',
         nodeBudget: '节点预算',
         renderedChecks: '渲染几何检查',
+      },
+      profiles: {
+        icon: {
+          useCase: '内联 UI 图标',
+          colorPolicy: 'currentColor / var(--*)；#hex 报错（error）',
+          renderedChecks: 'viewbox-clipping',
+        },
+        illustration: {
+          useCase: '内联分层插画',
+          colorPolicy: 'var(--*)；#hex 报错（error）',
+          renderedChecks: 'viewbox-clipping, text-bbox-overflow',
+        },
+        diagram: {
+          useCase: '架构图与流程图',
+          colorPolicy: '优先 CSS 变量；#hex 警告（warn）',
+          renderedChecks:
+            '全部 4 项（viewbox-clipping, text-bbox-overflow, element-collision, edge-crosses-text）',
+        },
+        standalone: {
+          useCase: 'GitHub README / Camo / <img> SVG',
+          colorPolicy: '允许显式 #hex；禁止 var(--*) 与 <foreignObject>',
+          renderedChecks: 'viewbox-clipping, text-bbox-overflow',
+        },
       },
     },
     install: {
