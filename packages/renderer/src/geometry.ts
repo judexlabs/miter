@@ -19,6 +19,7 @@ import {
 import { buildProbeExpression } from './probe-script.js';
 import type { ProbeElement, ProbeRawResult, ProbeRect } from './probe-types.js';
 import { ChromeUnavailableError, createBrowserSession } from './session.js';
+import type { BrowserSession } from './types.js';
 
 const RULE_VIEWBOX_CLIPPING = 'miter/diagram/viewbox-clipping';
 const RULE_TEXT_BBOX_OVERFLOW = 'miter/diagram/text-bbox-overflow';
@@ -42,6 +43,7 @@ export interface RenderedCheckOptions {
   flagProfile?: MiterProfile;
   config?: MiterConfig;
   chromePath?: string;
+  session?: BrowserSession;
   includeStrokeInViewBox?: boolean;
   idleTimeoutMs?: number;
   launchTimeoutMs?: number;
@@ -351,19 +353,22 @@ export async function checkRendered(
     return { status: 'ran', diagnostics: [], skippedRules };
   }
 
-  let session;
-  try {
-    session = await createBrowserSession({
-      chromePath: options?.chromePath,
-      idleTimeoutMs: options?.idleTimeoutMs,
-      launchTimeoutMs: options?.launchTimeoutMs,
-      commandTimeoutMs: options?.commandTimeoutMs,
-    });
-  } catch (error) {
-    if (error instanceof ChromeUnavailableError) {
-      return buildChromeUnavailableReport(error.message);
+  const externalSession = options?.session;
+  let session = externalSession;
+  if (!session) {
+    try {
+      session = await createBrowserSession({
+        chromePath: options?.chromePath,
+        idleTimeoutMs: options?.idleTimeoutMs,
+        launchTimeoutMs: options?.launchTimeoutMs,
+        commandTimeoutMs: options?.commandTimeoutMs,
+      });
+    } catch (error) {
+      if (error instanceof ChromeUnavailableError) {
+        return buildChromeUnavailableReport(error.message);
+      }
+      throw error;
     }
-    throw error;
   }
 
   const diagnostics: Diagnostic[] = [];
@@ -401,7 +406,9 @@ export async function checkRendered(
       }
     }
   } finally {
-    await session.close();
+    if (!externalSession) {
+      await session.close();
+    }
   }
 
   for (const ruleId of excludedRuleIds) {

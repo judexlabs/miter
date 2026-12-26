@@ -10,11 +10,13 @@ import { analyzeProbe, getMountMode } from './probe-analysis.js';
 import { buildProbeExpression } from './probe-script.js';
 import type { ProbeRawResult, ProbeRect } from './probe-types.js';
 import { createBrowserSession } from './session.js';
+import type { BrowserSession } from './types.js';
 
 export interface InspectOptions {
   flagProfile?: MiterProfile;
   config?: MiterConfig;
   chromePath?: string;
+  session?: BrowserSession;
   renderPng?: boolean;
   pngWidth?: number;
   pngHeight?: number;
@@ -66,12 +68,15 @@ export async function inspectSvg(
     config,
   });
 
-  const session = await createBrowserSession({
-    chromePath: options?.chromePath,
-    idleTimeoutMs: options?.idleTimeoutMs,
-    launchTimeoutMs: options?.launchTimeoutMs,
-    commandTimeoutMs: options?.commandTimeoutMs,
-  });
+  const externalSession = options?.session;
+  const session =
+    externalSession ??
+    (await createBrowserSession({
+      chromePath: options?.chromePath,
+      idleTimeoutMs: options?.idleTimeoutMs,
+      launchTimeoutMs: options?.launchTimeoutMs,
+      commandTimeoutMs: options?.commandTimeoutMs,
+    }));
 
   try {
     await session.loadSvg(parsed.source, getMountMode(resolved.profile));
@@ -107,6 +112,8 @@ export async function inspectSvg(
       png,
     };
   } finally {
-    await session.close();
+    if (!externalSession) {
+      await session.close();
+    }
   }
 }
