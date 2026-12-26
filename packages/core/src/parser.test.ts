@@ -110,5 +110,16 @@ describe('parseSvg', () => {
       line: 3,
       column: 24,
     });
+
+    const boundarySvg = '<svg><style>\n<![CDATA[}]]></style></svg>';
+    const boundaryRes = parseSvg(boundarySvg, 'boundary-cdata.svg');
+    if (!boundaryRes.ok) {
+      throw new Error(`Expected parseSvg to succeed, got: ${boundaryRes.fatal.message}`);
+    }
+    expect(boundaryRes.styles).toHaveLength(1);
+    expect(boundaryRes.styles[0]?.parseErrors[0]).toMatchObject({
+      line: 2,
+      column: 10,
+    });
   });
 });

@@ -187,7 +187,7 @@ function createCssOffsetMapper(
   return (offset: number) => {
     const clamped = Math.max(0, offset);
     for (const seg of segments) {
-      if (clamped >= seg.cssStart && clamped <= seg.cssEnd) {
+      if (clamped >= seg.cssStart && clamped < seg.cssEnd) {
         return seg.sourceStart + (clamped - seg.cssStart);
       }
     }
