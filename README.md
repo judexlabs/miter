@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/judexlabs/.github/release/brand/judex-mark-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/judexlabs/.github/release/brand/judex-mark-light.svg" />
-      <img alt="Miter" src="https://raw.githubusercontent.com/judexlabs/.github/release/brand/judex-mark-light.svg" width="56" height="56" />
+      <img alt="Miter" src="https://raw.githubusercontent.com/judexlabs/.github/release/brand/judex-mark-light.svg" width="48" height="48" />
     </picture>
   </a>
   <h1>Miter</h1>
@@ -103,3 +103,16 @@ pnpm test
 - Source code, schemas, CLI, renderer probe, MCP server, and plugins: **MIT** (`LICENSE`).
 - Specification prose and documentation under `specs/`: **CC BY 4.0** (`LICENSE-DOCS`).
 - Brand marks and trademarks: **All Rights Reserved** (`NOTICE`).
+
+---
+
+<p align="center">
+  <strong>Judex Labs Ecosystem:</strong>
+  <a href="https://judexlabs.com">judexlabs.com</a> &#183;
+  <a href="https://github.com/judexlabs/docket">docket</a> &#183;
+  <a href="https://github.com/judexlabs/remand">remand</a> &#183;
+  <a href="https://github.com/judexlabs/inquest">inquest</a> &#183;
+  <a href="https://github.com/judexlabs/miter">miter</a> &#183;
+  <a href="https://github.com/judexlabs/rubric">rubric</a> &#183;
+  <a href="https://github.com/judexlabs/website">website</a>
+</p>
