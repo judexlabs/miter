@@ -306,6 +306,54 @@ describe.skipIf(!hasChrome)('rendered geometry rules (Chrome)', () => {
     ).toHaveLength(0);
   });
 
+  it('uses computed CSS fill and skips unpainted placeholders while auditing opacity: 0 shapes', async () => {
+    const cssFillSvg = [
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" data-miter-profile="diagram">',
+      '  <style>.css-fill { fill: white; }</style>',
+      '  <path data-miter-role="edge" d="M20 40L120 40" stroke="black" stroke-width="2" fill="none"/>',
+      '  <rect class="css-fill" x="36" y="24" width="68" height="32" fill="none"/>',
+      '  <text x="70" y="44" text-anchor="middle" font-size="12">CSS</text>',
+      '  <rect class="css-fill" x="150" y="24" width="52" height="24" fill="none"/>',
+      '  <text x="176" y="40" text-anchor="middle" font-size="12">Overflowing Label</text>',
+      '  <path class="css-fill" d="M250 20L300 20L300 60L250 60Z" fill="none" stroke="black" stroke-width="2"/>',
+      '  <text x="275" y="21" text-anchor="middle" font-size="12">Top</text>',
+      '</svg>',
+    ].join('\n');
+
+    const invisiblePlaceholderSvg = [
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" data-miter-profile="diagram">',
+      '  <rect x="24" y="24" width="120" height="72" fill="white" stroke="black"/>',
+      '  <rect id="hit-bounds" x="100" y="24" width="200" height="72" fill="none" stroke="none"/>',
+      '  <text x="84" y="64" text-anchor="middle" font-size="12" fill="none" stroke="none">Ghost</text>',
+      '</svg>',
+    ].join('\n');
+
+    const fadeInOpacityZeroSvg = [
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" data-miter-profile="diagram">',
+      '  <rect x="24" y="24" width="120" height="72" fill="white" stroke="black"/>',
+      '  <rect id="fade-in" x="100" y="24" width="180" height="72" fill="white" stroke="black" style="opacity: 0"/>',
+      '</svg>',
+    ].join('\n');
+
+    const report = await checkRendered([
+      { file: 'css-fill.svg', source: cssFillSvg },
+      { file: 'placeholder.svg', source: invisiblePlaceholderSvg },
+      { file: 'fade-in.svg', source: fadeInOpacityZeroSvg },
+    ]);
+
+    expect(report.status).toBe('ran');
+
+    const cssDiags = report.diagnostics.filter((d) => d.file === 'css-fill.svg');
+    expect(cssDiags.filter((d) => d.ruleId === 'miter/diagram/edge-crosses-text')).toHaveLength(0);
+    expect(cssDiags.filter((d) => d.ruleId === 'miter/diagram/text-bbox-overflow')).toHaveLength(1);
+
+    expect(report.diagnostics.filter((d) => d.file === 'placeholder.svg')).toHaveLength(0);
+
+    const fadeDiags = report.diagnostics.filter((d) => d.file === 'fade-in.svg');
+    expect(fadeDiags.filter((d) => d.ruleId === 'miter/diagram/viewbox-clipping')).toHaveLength(1);
+    expect(fadeDiags.filter((d) => d.ruleId === 'miter/diagram/element-collision')).toHaveLength(1);
+  });
+
   it('inspectSvg returns viewBox, element bboxes, defsIds, resolvedFonts, and PNG bytes', async () => {
     const svg = [
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" data-miter-profile="diagram">',

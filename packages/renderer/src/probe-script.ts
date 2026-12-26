@@ -213,16 +213,14 @@ export function buildProbeExpression(options?: { includeStrokeInViewBox?: boolea
         const closedShape = (SHAPE_TAGS.has(tag) && tag !== 'path') || (tag === 'path' && /[Zz]/.test(dAttr));
         const isPatternFill = checkPatternFill(el, style);
         const fillCss = (style.fill || '').trim().toLowerCase();
-        const fillAttr = (el.getAttribute('fill') || '').trim().toLowerCase();
         const fillOp = parseFloat(style.fillOpacity || '1');
         const fillAlpha = parseAlpha(fillCss);
         const hasFill =
-          fillCss !== 'none' && fillCss !== 'transparent' &&
-          fillAttr !== 'none' && fillAttr !== 'transparent' &&
-          fillOp > 0 && fillAlpha > 0 && effOp > 0;
-        const isInvisible = !hasFill && (!isNonNone(strokeVal) || strokeW === 0);
+          fillCss !== 'none' && fillCss !== 'transparent' && fillOp > 0 && fillAlpha > 0;
+        const hasStroke = isNonNone(strokeVal) && strokeW > 0;
+        const isInvisible = !hasFill && !hasStroke;
         const isOpaqueBackdrop =
-          closedShape && !ignored && hasFill &&
+          closedShape && !ignored && hasFill && effOp > 0 &&
           (role === 'backdrop' || (tag === 'rect' && !isPatternFill && effOp >= 0.99 && fillOp >= 0.99 && fillAlpha >= 0.99));
         const id = (el.getAttribute('id') || '').trim() || undefined;
         const selector = makeSelector(el);
@@ -246,7 +244,7 @@ export function buildProbeExpression(options?: { includeStrokeInViewBox?: boolea
             const hasMarker =
               isNonNone(el.getAttribute('marker-start')) || isNonNone(el.getAttribute('marker-end')) ||
               isNonNone(style.markerStart) || isNonNone(style.markerEnd);
-            const isOpenPath = tag === 'path' && (!/[Zz]/.test(dAttr) || fillAttr === 'none' || fillCss === 'none');
+            const isOpenPath = tag === 'path' && (!/[Zz]/.test(dAttr) || fillCss === 'none');
             const isCanvasDivider =
               !hasMarker && role !== 'edge' && viewBox !== null &&
               ((bbox.height <= 2 && bbox.width >= viewBox.width * 0.85) ||

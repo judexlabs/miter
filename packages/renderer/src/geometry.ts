@@ -126,7 +126,7 @@ function checkViewBoxClipping(probe: AnalyzedProbe, ctx: RuleContext): Diagnosti
 
   const diagnostics: Diagnostic[] = [];
   for (const el of probe.elements) {
-    if (el.ignored || el.clipped) continue;
+    if (el.ignored || el.clipped || el.isInvisible) continue;
     const box = el.viewBoxCheckBox;
     const left = viewBox.x - box.x;
     const top = viewBox.y - box.y;
@@ -242,7 +242,7 @@ function checkElementCollision(probe: AnalyzedProbe, ctx: RuleContext): Diagnost
     : probe.naturalSize.width * probe.naturalSize.height;
 
   const nodes = probe.elements.filter((el) => {
-    if (!el.closedShape || el.ignored || el.isPatternFill) return false;
+    if (!el.closedShape || el.ignored || el.isInvisible || el.isPatternFill) return false;
     if (el.role === 'bg' || el.role === 'decor' || el.role === 'backdrop') return false;
     if (el.bbox.width < 24 || el.bbox.height < 16) return false;
     if (Math.min(el.bbox.width, el.bbox.height) <= 4) return false;
@@ -252,7 +252,12 @@ function checkElementCollision(probe: AnalyzedProbe, ctx: RuleContext): Diagnost
 
   const texts = probe.elements.filter(
     (el) =>
-      el.isText && el.hasTextContent && !el.ignored && el.role !== 'bg' && el.role !== 'decor',
+      el.isText &&
+      el.hasTextContent &&
+      !el.ignored &&
+      !el.isInvisible &&
+      el.role !== 'bg' &&
+      el.role !== 'decor',
   );
 
   return [...checkPairCollisions(nodes, ctx, 'node'), ...checkPairCollisions(texts, ctx, 'text')];
