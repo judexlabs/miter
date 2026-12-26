@@ -141,14 +141,13 @@ function stripStatePseudos(selector: Selector): string {
   return text.length > 0 ? text : cssTree.generate(selector).trim();
 }
 
+const ROOT_SELECTOR_RE = /^(?:svg|:root)(?=[\s.#[:>+~]|$)/i;
+
 function toScopedSelector(scopeAttr: string, selectorText: string): string {
   const prefix = `svg[data-miter-scope="${scopeAttr}"]`;
   const trimmed = selectorText.trim();
-  if (trimmed === 'svg' || trimmed === ':root') {
-    return prefix;
-  }
-  if (trimmed.startsWith('svg ')) {
-    return `${prefix}${trimmed.slice(3)}`;
+  if (ROOT_SELECTOR_RE.test(trimmed)) {
+    return trimmed.replace(ROOT_SELECTOR_RE, prefix);
   }
   return `${prefix} ${trimmed}`;
 }

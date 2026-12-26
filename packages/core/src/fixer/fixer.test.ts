@@ -447,4 +447,37 @@ describe('fixSvg — motion and diagram safety boundaries', () => {
       ),
     ).toEqual([]);
   });
+
+  it('scopes root-attached selectors (svg.spin, svg>path) cleanly and stays idempotent', () => {
+    const cases = [
+      '<svg class="spin" viewBox="0 0 24 24" data-miter-profile="icon" aria-hidden="true" focusable="false"><style>@keyframes f { from { opacity: 0.4; } to { opacity: 1; } } svg.spin { animation: f 0.5s ease; }</style><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>',
+      '<svg viewBox="0 0 24 24" data-miter-profile="icon" aria-hidden="true" focusable="false"><style>@keyframes f { from { opacity: 0.4; } to { opacity: 1; } } svg>path { animation: f 0.5s ease; }</style><path d="M4 12h16" stroke="currentColor"/></svg>',
+    ];
+    for (const source of cases) {
+      const first = fixSvg({ file: 'root-sel.svg', source });
+      expect(first.changed).toBe(true);
+      expect(
+        first.report.verdicts[0]?.diagnostics.filter(
+          (d) => d.ruleId === 'miter/motion/require-reduced-motion',
+        ),
+      ).toEqual([]);
+      const second = fixSvg({ file: 'root-sel.svg', source: first.source });
+      expect(second.source).toBe(first.source);
+      expect(second.changed).toBe(false);
+    }
+  });
+
+  it('preserves positive viewBox and width/height dimensions that would round down to 0', () => {
+    const svg =
+      '<svg viewBox="0 0 0.001 0.001" width="0.004" height="0.004" aria-hidden="true" focusable="false"><circle cx="0.0005" cy="0.0005" r="0.0002" fill="currentColor"/></svg>';
+    const fixed = fixSvg({ file: 'tiny.svg', source: svg });
+    expect(fixed.source).toContain('viewBox="0 0 0.001 0.001"');
+    expect(fixed.source).toContain('width="0.004"');
+    expect(fixed.source).toContain('height="0.004"');
+    expect(
+      fixed.report.verdicts[0]?.diagnostics.filter(
+        (d) => d.ruleId === 'miter/core/require-viewbox',
+      ),
+    ).toEqual([]);
+  });
 });

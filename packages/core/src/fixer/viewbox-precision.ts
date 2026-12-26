@@ -146,13 +146,24 @@ export function fixCoordinatePrecision(
     for (const attr of span.attrs) {
       if (GEOMETRIC_ATTRS.has(attr.name)) {
         let changed = false;
+        let tokenIndex = 0;
         const nextValue = attr.rawValue.replace(NUMBER_TOKEN_RE, (token) => {
+          const currentIndex = tokenIndex;
+          tokenIndex += 1;
           const num = Number(token);
           if (countDecimalPlaces(num) <= decimals) {
             return token;
           }
+          const rounded = roundNumber(num, decimals);
+          const isPositiveViewBoxDim =
+            attr.name === 'viewBox' && (currentIndex === 2 || currentIndex === 3) && num > 0;
+          const isPositiveSizeAttr =
+            (attr.name === 'width' || attr.name === 'height') && currentIndex === 0 && num > 0;
+          if ((isPositiveViewBoxDim || isPositiveSizeAttr) && rounded <= 0) {
+            return token;
+          }
           changed = true;
-          return String(roundNumber(num, decimals));
+          return String(rounded);
         });
         if (changed && nextValue !== attr.rawValue) {
           edits.push({
