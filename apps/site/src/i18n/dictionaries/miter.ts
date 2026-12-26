@@ -325,7 +325,7 @@ export const MITER_DICTIONARY: Readonly<Record<Locale, MiterDictionary>> = {
         'spec-mcp': {
           badge: `${mcpToolCount} 个 MCP 工具 · 2 个技能`,
           title: '规范编译工艺与 MCP 闭环',
-          body: '从 specs/rules/** 确定性编译出 specs/dist/catalog.json 与 svg-craft 创作技能，并配套 miter 验证技能与 5 个 stdio MCP 工具。',
+          body: '从 specs/rules/ 确定性编译出 specs/dist/catalog.json 与 svg-craft 创作技能，并配套 miter 验证技能与 5 个 stdio MCP 工具。',
         },
       },
       profilesHeading: '场景预设',

@@ -245,6 +245,7 @@ const SHIKI_LANGS = [
   'ts',
   'tsx',
   'typescript',
+  'xml',
   'yaml',
 ];
 
@@ -280,6 +281,7 @@ export function createMdxOptions(): MdxRollupOptions {
           defaultColor: false,
           defaultLanguage: 'text',
           fallbackLanguage: 'text',
+          langAlias: { svg: 'xml' },
           langs: SHIKI_LANGS,
           transformers: [createCodeMetaTransformer()],
         },
