@@ -276,6 +276,7 @@ describe.skipIf(!hasChrome)('rendered geometry rules (Chrome)', () => {
     ].join('\n');
 
     const report = await checkRendered([{ file: 'banner.svg', source: standaloneSvg }], {
+      session: getSharedSession(),
       config: {
         profiles: {},
         rules: {
@@ -423,7 +424,10 @@ describe.skipIf(!hasChrome)('rendered geometry rules (Chrome)', () => {
     expect(label?.padding).toBeDefined();
     expect(label?.padding?.left).toBeGreaterThan(2);
 
-    const withPng = await inspectSvg({ file: 'card.svg', source: svg }, { renderPng: true });
+    const withPng = await inspectSvg(
+      { file: 'card.svg', source: svg },
+      { renderPng: true, session: getSharedSession() },
+    );
     expect(withPng.png).toBeInstanceOf(Buffer);
     expect(withPng.png?.byteLength ?? 0).toBeGreaterThan(8);
     expect(withPng.png?.subarray(0, 8).equals(PNG_SIGNATURE)).toBe(true);

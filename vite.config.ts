@@ -55,6 +55,7 @@ export default defineConfig({
     '*.{ts,tsx,js,jsx,mjs,json}': 'vp check --fix',
   },
   test: {
+    globalSetup: ['./scripts/vitest-chrome-warmup.ts'],
     projects: [
       {
         test: {
