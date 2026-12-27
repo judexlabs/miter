@@ -43,6 +43,9 @@ jobs:
       - name: Verify Lucide icon pack compilation (zero drift)
         run: node scripts/build-lucide.ts --check
 
+      - name: Verify curated examples compilation (zero drift)
+        run: node scripts/build-examples.ts --check
+
       - name: Build packages
         run: pnpm build
 
@@ -78,6 +81,9 @@ jobs:
 
       - name: Verify spec compilation (zero drift)
         run: pnpm specs:check
+
+      - name: Verify curated examples compilation (zero drift)
+        run: pnpm examples:check
 
       - name: Build site
         run: pnpm site:build

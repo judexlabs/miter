@@ -23,13 +23,15 @@
 - `apps/site` (`@judexlabs/miter-site`, `"private": true`) — standalone bilingual product, docs, and interactive `/icons` gallery site for `miter.judexlabs.com` (Cloudflare Worker `judexlabs-miter`), reading same-repo `specs/dist/catalog.json`, `packages/lucide/src/generated/manifest.json`, and workspace `@judexlabs/miter-motion`.
 - `scripts/build-specs.ts` — zero-dependency spec validator & compiler (`node scripts/build-specs.ts [--check]`).
 - `scripts/build-lucide.ts` — deterministic Lucide recipe compiler, hash-drift guard, and static `icon` rule gate (`node scripts/build-lucide.ts [--check]`).
+- `examples/` — 7 curated flagship showcase SVGs (`meta.json` + SVG sources across all 4 profiles) and deterministic compiled manifest `examples/dist/manifest.json` (generated; never hand-edit).
+- `scripts/build-examples.ts` — deterministic example validator & compiler (`node scripts/build-examples.ts [--check] [--require-chrome]`).
 - `scripts/verify-release-tag.ts` — zero-dependency release tag, manifest, and changelog verifier used by `.github/workflows/release.yml`.
 
 ## Public Hygiene & Security Boundaries
 
 - **Strictly self-contained:** never add relative `file:../` dependencies, sibling workspace overrides, or references to private repositories or internal domains.
 - **No secrets or machine paths:** never commit API keys, tokens, `.env*` files (except `.env.example`), pairing configs, or local absolute filesystem paths.
-- **No generated-artifact drift:** never hand-edit `specs/dist/catalog.json`, `plugins/miter/skills/svg-craft/**`, `packages/lucide/src/generated/**`, or `packages/lucide/svg/**`; edit `specs/rules/**` (`pnpm specs:build`) or `packages/lucide/recipes/*.json` (`pnpm icons:build`).
+- **No generated-artifact drift:** never hand-edit `specs/dist/catalog.json`, `plugins/miter/skills/svg-craft/**`, `packages/lucide/src/generated/**`, `packages/lucide/svg/**`, or `examples/dist/manifest.json`; edit `specs/rules/**` (`pnpm specs:build`), `packages/lucide/recipes/*.json` (`pnpm icons:build`), or `examples/*/meta.json` & SVGs (`pnpm examples:build`).
 - **Keep modules concise:** follow `@judexlabs/remand-lint/oxlint/all` (`max-exports-per-module <= 6`, modules `< 500` lines), import test helpers from `'vite-plus/test'`, and use zero test doubles (`vi.fn`, `vi.spyOn`, `vi.mock`).
 - **Pre-commit / pre-push review:** inspect `git status` and `git diff` (ensure `.superpowers/` and `docs/superpowers/` are never committed) before committing or pushing.
 
@@ -43,6 +45,8 @@ pnpm specs:build
 pnpm specs:check
 pnpm icons:build
 pnpm icons:check
+pnpm examples:build
+pnpm examples:check
 pnpm lint
 pnpm format
 pnpm test
@@ -63,7 +67,7 @@ pnpm site:preview
   - Build command: `pnpm site:build`
   - Deploy command: `pnpm --filter @judexlabs/miter-site exec wrangler deploy`
   - Custom domain: `miter.judexlabs.com`
-  - Watch paths: `apps/site/*`, `specs/dist/catalog.json`, `packages/cli/package.json`, `packages/motion/package.json`, `packages/motion/src/*`, `packages/lucide/package.json`, `packages/lucide/src/generated/manifest.json`, `pnpm-lock.yaml`
+  - Watch paths: `apps/site/*`, `specs/dist/catalog.json`, `examples/dist/manifest.json`, `packages/cli/package.json`, `packages/core/package.json`, `packages/core/src/*`, `packages/renderer/package.json`, `packages/renderer/src/*`, `packages/motion/package.json`, `packages/motion/src/*`, `packages/lucide/package.json`, `packages/lucide/src/generated/manifest.json`, `pnpm-lock.yaml`
 
 ### Release & npm Trusted Publishing (OIDC)
 

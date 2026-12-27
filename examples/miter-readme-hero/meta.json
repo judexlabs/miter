@@ -1,0 +1,27 @@
+{
+  "slug": "miter-readme-hero",
+  "order": 5,
+  "profile": "standalone",
+  "animated": true,
+  "dualTheme": true,
+  "title": {
+    "en": "Miter README Dual-Theme Hero",
+    "zh-cn": "Miter README 双主题 Hero 横幅"
+  },
+  "summary": {
+    "en": "The exact production hero banners embedded in Miter's own GitHub README via <picture> prefers-color-scheme pairing — zero var(--*) and zero external URLs.",
+    "zh-cn": "直接复用 Miter 自身 GitHub README 线上使用的双主题 Hero 横幅（通过 <picture> 切换明暗），零 var(--*)、零外部 URL，完全兼容 GitHub Camo。"
+  },
+  "craftNotes": {
+    "en": "Referenced directly from .github/assets/hero-{light,dark}.svg as a single source of truth. Explicit Paper Light and Obsidian Dark hex palettes guarantee predictable rendering inside <img> tags and Camo proxies.",
+    "zh-cn": "直接引用仓库 .github/assets/hero-{light,dark}.svg 单一真源。使用显式 Paper Light / Obsidian Dark 十六进制色板，确保在 <img> 与 Camo 代理下零失真。"
+  },
+  "highlightRules": [
+    "miter/core/standalone-camo-safe",
+    "miter/core/no-unsafe-embed",
+    "miter/diagram/viewbox-clipping",
+    "miter/motion/require-reduced-motion"
+  ],
+  "lightFile": "../../.github/assets/hero-light.svg",
+  "darkFile": "../../.github/assets/hero-dark.svg"
+}

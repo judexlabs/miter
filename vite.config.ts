@@ -7,6 +7,7 @@ const ignorePatterns = [
   'packages/lucide/src/generated/**',
   'packages/lucide/svg/**',
   'specs/dist/**',
+  'examples/dist/**',
   'apps/site/dist/**',
   'apps/site/.tanstack/**',
   'apps/site/.wrangler/**',
@@ -40,6 +41,7 @@ export default defineConfig({
           'packages/motion/src/types.ts',
           'packages/lucide/src/types.ts',
           'packages/lucide/src/index.ts',
+          'packages/renderer/src/browser.ts',
           'packages/cli/src/index.ts',
         ],
         rules: {

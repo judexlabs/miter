@@ -19,6 +19,13 @@ export interface MiterDictionary {
     readonly docsCta: string;
     readonly metaLine: string;
   };
+  readonly showcase: {
+    readonly heading: string;
+    readonly lead: string;
+    readonly browseCta: string;
+    readonly playgroundCta: string;
+    readonly badge: string;
+  };
   readonly protocol: {
     readonly heading: string;
     readonly leadBeforeCode: string;
@@ -140,6 +147,13 @@ export const MITER_DICTIONARY: Readonly<Record<Locale, MiterDictionary>> = {
       installCta: 'Install Miter',
       docsCta: 'Read Miter Docs',
       metaLine: `${SITE_CONFIG.cliVersion} · MIT · ${ruleCount} rules (${staticCount} static / ${renderedCount} rendered) · ${profileCount} profiles · ${autofixCount} autofixes · ${mcpToolCount} MCP tools`,
+    },
+    showcase: {
+      heading: 'Finished works verified by Miter.',
+      lead: 'Explore diagrams, theme-adaptive illustrations, and Camo-safe standalone embeds passing static AST checks and headless Chrome getBBox() verification with zero warnings.',
+      browseCta: 'Browse all 7 examples',
+      playgroundCta: 'Try live Playground',
+      badge: '0 errors · 0 warnings',
     },
     protocol: {
       heading: 'Compact CLI verdicts. Full rule explanations.',
@@ -282,6 +296,13 @@ export const MITER_DICTIONARY: Readonly<Record<Locale, MiterDictionary>> = {
       installCta: '安装 Miter',
       docsCta: '阅读 Miter 文档',
       metaLine: `${SITE_CONFIG.cliVersion} · MIT · ${ruleCount} 条规则（${staticCount} 静态 / ${renderedCount} 渲染） · ${profileCount} 种预设 · ${autofixCount} 项自动修复 · ${mcpToolCount} 个 MCP 工具`,
+    },
+    showcase: {
+      heading: '经过 Miter 验收的成品水准。',
+      lead: '预览通过静态 AST/CSS 检查与无头 Chrome getBBox() 几何验收的架构图、主题自适应插画与 Camo 安全独立大图。',
+      browseCta: '浏览全部 7 件成品',
+      playgroundCta: '体验实时工作台',
+      badge: '0 错误 · 0 警告',
     },
     protocol: {
       heading: '紧凑的 CLI 裁决，完整的规则指引。',

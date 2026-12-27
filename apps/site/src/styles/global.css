@@ -128,6 +128,44 @@
   --control-h-lg: 32px;
 }
 
+.miter-stage-light {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.52 0 0);
+  --primary: oklch(0.205 0 0);
+  --border: oklch(0.91 0 0);
+  --success: oklch(0.54 0.145 152);
+  --warning: oklch(0.66 0.155 75);
+  --destructive: oklch(0.53 0.195 25);
+  background-color: #fafaf9;
+  color: oklch(0.145 0 0);
+}
+
+.miter-stage-dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.965 0 0);
+  --card: oklch(0.185 0 0);
+  --muted: oklch(0.245 0 0);
+  --muted-foreground: oklch(0.68 0 0);
+  --primary: oklch(0.94 0 0);
+  --border: oklch(1 0 0 / 11%);
+  --success: oklch(0.7 0.145 152);
+  --warning: oklch(0.78 0.15 78);
+  --destructive: oklch(0.66 0.19 25);
+  background-color: #0c0d10;
+  color: oklch(0.965 0 0);
+}
+
+.miter-reduced-motion *,
+.miter-reduced-motion *::before,
+.miter-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

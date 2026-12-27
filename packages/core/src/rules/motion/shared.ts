@@ -1,4 +1,4 @@
-import * as cssTree from 'css-tree';
+import * as cssTree from '../../css-tree.js';
 import type { Atrule, CssNode, Declaration, Rule, Selector } from 'css-tree';
 import { type Element, isTag } from 'domhandler';
 import type { DiagnosticLocation } from '../../diagnostics.js';

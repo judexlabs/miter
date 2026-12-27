@@ -11,11 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
+import { Route as ExamplesRouteImport } from './routes/examples'
 import { Route as IconsRouteImport } from './routes/icons'
+import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsSplatRouteImport } from './routes/docs/$'
 import { Route as ZhCnIndexRouteImport } from './routes/zh-cn/index'
+import { Route as ZhCnExamplesRouteImport } from './routes/zh-cn/examples'
 import { Route as ZhCnIconsRouteImport } from './routes/zh-cn/icons'
+import { Route as ZhCnPlaygroundRouteImport } from './routes/zh-cn/playground'
 import { Route as ZhCnDocsIndexRouteImport } from './routes/zh-cn/docs/index'
 import { Route as ZhCnDocsSplatRouteImport } from './routes/zh-cn/docs/$'
 
@@ -29,9 +33,19 @@ const R404Route = R404RouteImport.update({
   path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamplesRoute = ExamplesRouteImport.update({
+  id: '/examples',
+  path: '/examples',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IconsRoute = IconsRouteImport.update({
   id: '/icons',
   path: '/icons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaygroundRoute = PlaygroundRouteImport.update({
+  id: '/playground',
+  path: '/playground',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsIndexRoute = DocsIndexRouteImport.update({
@@ -49,9 +63,19 @@ const ZhCnIndexRoute = ZhCnIndexRouteImport.update({
   path: '/zh-cn/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ZhCnExamplesRoute = ZhCnExamplesRouteImport.update({
+  id: '/zh-cn/examples',
+  path: '/zh-cn/examples',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ZhCnIconsRoute = ZhCnIconsRouteImport.update({
   id: '/zh-cn/icons',
   path: '/zh-cn/icons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZhCnPlaygroundRoute = ZhCnPlaygroundRouteImport.update({
+  id: '/zh-cn/playground',
+  path: '/zh-cn/playground',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ZhCnDocsIndexRoute = ZhCnDocsIndexRouteImport.update({
@@ -68,9 +92,13 @@ const ZhCnDocsSplatRoute = ZhCnDocsSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
+  '/examples': typeof ExamplesRoute
   '/icons': typeof IconsRoute
+  '/playground': typeof PlaygroundRoute
   '/docs/$': typeof DocsSplatRoute
+  '/zh-cn/examples': typeof ZhCnExamplesRoute
   '/zh-cn/icons': typeof ZhCnIconsRoute
+  '/zh-cn/playground': typeof ZhCnPlaygroundRoute
   '/docs/': typeof DocsIndexRoute
   '/zh-cn/': typeof ZhCnIndexRoute
   '/zh-cn/docs/$': typeof ZhCnDocsSplatRoute
@@ -79,9 +107,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
+  '/examples': typeof ExamplesRoute
   '/icons': typeof IconsRoute
+  '/playground': typeof PlaygroundRoute
   '/docs/$': typeof DocsSplatRoute
+  '/zh-cn/examples': typeof ZhCnExamplesRoute
   '/zh-cn/icons': typeof ZhCnIconsRoute
+  '/zh-cn/playground': typeof ZhCnPlaygroundRoute
   '/docs': typeof DocsIndexRoute
   '/zh-cn': typeof ZhCnIndexRoute
   '/zh-cn/docs/$': typeof ZhCnDocsSplatRoute
@@ -91,9 +123,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/404': typeof R404Route
+  '/examples': typeof ExamplesRoute
   '/icons': typeof IconsRoute
+  '/playground': typeof PlaygroundRoute
   '/docs/$': typeof DocsSplatRoute
+  '/zh-cn/examples': typeof ZhCnExamplesRoute
   '/zh-cn/icons': typeof ZhCnIconsRoute
+  '/zh-cn/playground': typeof ZhCnPlaygroundRoute
   '/docs/': typeof DocsIndexRoute
   '/zh-cn/': typeof ZhCnIndexRoute
   '/zh-cn/docs/$': typeof ZhCnDocsSplatRoute
@@ -104,9 +140,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/404'
+    | '/examples'
     | '/icons'
+    | '/playground'
     | '/docs/$'
+    | '/zh-cn/examples'
     | '/zh-cn/icons'
+    | '/zh-cn/playground'
     | '/docs/'
     | '/zh-cn/'
     | '/zh-cn/docs/$'
@@ -115,9 +155,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/404'
+    | '/examples'
     | '/icons'
+    | '/playground'
     | '/docs/$'
+    | '/zh-cn/examples'
     | '/zh-cn/icons'
+    | '/zh-cn/playground'
     | '/docs'
     | '/zh-cn'
     | '/zh-cn/docs/$'
@@ -126,9 +170,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/404'
+    | '/examples'
     | '/icons'
+    | '/playground'
     | '/docs/$'
+    | '/zh-cn/examples'
     | '/zh-cn/icons'
+    | '/zh-cn/playground'
     | '/docs/'
     | '/zh-cn/'
     | '/zh-cn/docs/$'
@@ -138,9 +186,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R404Route: typeof R404Route
+  ExamplesRoute: typeof ExamplesRoute
   IconsRoute: typeof IconsRoute
+  PlaygroundRoute: typeof PlaygroundRoute
   DocsSplatRoute: typeof DocsSplatRoute
+  ZhCnExamplesRoute: typeof ZhCnExamplesRoute
   ZhCnIconsRoute: typeof ZhCnIconsRoute
+  ZhCnPlaygroundRoute: typeof ZhCnPlaygroundRoute
   DocsIndexRoute: typeof DocsIndexRoute
   ZhCnIndexRoute: typeof ZhCnIndexRoute
   ZhCnDocsSplatRoute: typeof ZhCnDocsSplatRoute
@@ -163,11 +215,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/examples': {
+      id: '/examples'
+      path: '/examples'
+      fullPath: '/examples'
+      preLoaderRoute: typeof ExamplesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/icons': {
       id: '/icons'
       path: '/icons'
       fullPath: '/icons'
       preLoaderRoute: typeof IconsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playground': {
+      id: '/playground'
+      path: '/playground'
+      fullPath: '/playground'
+      preLoaderRoute: typeof PlaygroundRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/': {
@@ -191,11 +257,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZhCnIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/zh-cn/examples': {
+      id: '/zh-cn/examples'
+      path: '/zh-cn/examples'
+      fullPath: '/zh-cn/examples'
+      preLoaderRoute: typeof ZhCnExamplesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/zh-cn/icons': {
       id: '/zh-cn/icons'
       path: '/zh-cn/icons'
       fullPath: '/zh-cn/icons'
       preLoaderRoute: typeof ZhCnIconsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zh-cn/playground': {
+      id: '/zh-cn/playground'
+      path: '/zh-cn/playground'
+      fullPath: '/zh-cn/playground'
+      preLoaderRoute: typeof ZhCnPlaygroundRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/zh-cn/docs/': {
@@ -218,9 +298,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R404Route: R404Route,
+  ExamplesRoute: ExamplesRoute,
   IconsRoute: IconsRoute,
+  PlaygroundRoute: PlaygroundRoute,
   DocsSplatRoute: DocsSplatRoute,
+  ZhCnExamplesRoute: ZhCnExamplesRoute,
   ZhCnIconsRoute: ZhCnIconsRoute,
+  ZhCnPlaygroundRoute: ZhCnPlaygroundRoute,
   DocsIndexRoute: DocsIndexRoute,
   ZhCnIndexRoute: ZhCnIndexRoute,
   ZhCnDocsSplatRoute: ZhCnDocsSplatRoute,

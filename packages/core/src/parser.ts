@@ -1,4 +1,4 @@
-import * as cssTree from 'css-tree';
+import * as cssTree from './css-tree.js';
 import type { CssNode } from 'css-tree';
 import { DomHandler, type Document, type Element, isCDATA, isTag, isText } from 'domhandler';
 import { Parser, Tokenizer } from 'htmlparser2';

@@ -182,6 +182,7 @@ export function IconsPage({ locale }: IconsPageProps) {
 
       <IconDetailDialog
         icon={selectedIcon}
+        locale={locale}
         dict={dict}
         onOpenChange={(open) => {
           if (!open) {

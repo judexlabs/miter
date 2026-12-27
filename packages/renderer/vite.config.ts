@@ -4,6 +4,7 @@ export default defineConfig({
   pack: {
     entry: [
       'src/index.ts',
+      'src/browser.ts',
       'src/types.ts',
       'src/chrome-discovery.ts',
       'src/cdp-client.ts',

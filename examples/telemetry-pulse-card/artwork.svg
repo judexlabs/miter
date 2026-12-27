@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" fill="none" data-miter-profile="illustration" role="img" aria-labelledby="tpc-title tpc-desc">
+  <title id="tpc-title">Verification Telemetry Pulse Card</title>
+  <desc id="tpc-desc">Layered UI scene illustration depicting a clean SVG audit scorecard, animated trend stroke, area wash gradient, and staggered verification status indicators.</desc>
+  <defs>
+    <linearGradient id="tpc-area-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--success)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="var(--success)" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="tpc-card-clip">
+      <rect x="48" y="36" width="544" height="328" rx="16" />
+    </clipPath>
+  </defs>
+  <style>
+    .tpc-line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: tpc-draw 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .tpc-area {
+      opacity: 0;
+      animation: tpc-fade 0.8s ease-out 0.35s forwards;
+    }
+    .tpc-ring {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: tpc-draw 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+    .tpc-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tpc-scale-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .tpc-dot-1 { animation-delay: 0.35s; }
+    .tpc-dot-2 { animation-delay: 0.5s; }
+    .tpc-dot-3 { animation-delay: 0.65s; }
+    .tpc-dot-4 { animation-delay: 0.8s; }
+    @keyframes tpc-draw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes tpc-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes tpc-scale-in {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tpc-line,
+      .tpc-area,
+      .tpc-ring,
+      .tpc-dot,
+      .tpc-dot-1,
+      .tpc-dot-2,
+      .tpc-dot-3,
+      .tpc-dot-4 {
+        animation: none;
+        stroke-dashoffset: 0;
+        transform: none;
+        opacity: 1;
+      }
+    }
+    .miter-reduced-motion .tpc-line,
+    .miter-reduced-motion .tpc-area,
+    .miter-reduced-motion .tpc-ring,
+    .miter-reduced-motion .tpc-dot,
+    .miter-reduced-motion .tpc-dot-1,
+    .miter-reduced-motion .tpc-dot-2,
+    .miter-reduced-motion .tpc-dot-3,
+    .miter-reduced-motion .tpc-dot-4 {
+      animation: none !important;
+      stroke-dashoffset: 0;
+      transform: none;
+      opacity: 1;
+    }
+  </style>
+
+  <!-- Layered offset depth card -->
+  <rect x="60" y="48" width="544" height="328" rx="16" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+
+  <!-- Primary card -->
+  <g clip-path="url(#tpc-card-clip)">
+    <rect x="48" y="36" width="544" height="328" rx="16" fill="var(--card)" />
+
+    <!-- Header bar -->
+    <text x="80" y="76" fill="var(--foreground)" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">Geometry Pass Profile</text>
+    <text x="80" y="96" fill="var(--muted-foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">Static AST + Chrome getBBox() probe</text>
+
+    <!-- Pass rate ring -->
+    <g transform="translate(520, 78)">
+      <circle cx="0" cy="0" r="24" stroke="var(--border)" stroke-width="4" />
+      <circle class="tpc-ring" pathLength="1" cx="0" cy="0" r="24" stroke="var(--success)" stroke-width="4" stroke-linecap="round" transform="rotate(-90)" />
+      <text x="0" y="4" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">20/20</text>
+    </g>
+
+    <line x1="80" y1="120" x2="560" y2="120" stroke="var(--border)" stroke-width="1" />
+
+    <!-- Horizontal guide grid -->
+    <line x1="80" y1="156" x2="560" y2="156" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 5" />
+    <line x1="80" y1="196" x2="560" y2="196" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 5" />
+    <line x1="80" y1="236" x2="560" y2="236" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 5" />
+    <line x1="80" y1="276" x2="560" y2="276" stroke="var(--border)" stroke-width="1" />
+
+    <!-- Area wash & trend line -->
+    <path class="tpc-area" d="M 80 248 L 160 226 L 240 232 L 320 190 L 400 178 L 480 156 L 560 144 V 276 H 80 Z" fill="url(#tpc-area-grad)" />
+    <path class="tpc-line" pathLength="1" d="M 80 248 L 160 226 L 240 232 L 320 190 L 400 178 L 480 156 L 560 144" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Staggered milestone markers -->
+    <circle class="tpc-dot tpc-dot-1" cx="160" cy="226" r="5" fill="var(--card)" stroke="var(--foreground)" stroke-width="2" />
+    <circle class="tpc-dot tpc-dot-2" cx="320" cy="190" r="5" fill="var(--card)" stroke="var(--foreground)" stroke-width="2" />
+    <circle class="tpc-dot tpc-dot-3" cx="480" cy="156" r="5" fill="var(--card)" stroke="var(--foreground)" stroke-width="2" />
+    <circle class="tpc-dot tpc-dot-4" cx="560" cy="144" r="5.5" fill="var(--success)" stroke="var(--card)" stroke-width="2" />
+
+    <!-- Bottom check pill grid -->
+    <rect x="80" y="300" width="110" height="36" rx="8" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+    <circle cx="98" cy="318" r="4" fill="var(--success)" />
+    <text x="110" y="322" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">Static AST</text>
+
+    <rect x="204" y="300" width="110" height="36" rx="8" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+    <circle cx="222" cy="318" r="4" fill="var(--success)" />
+    <text x="234" y="322" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">Motion CSS</text>
+
+    <rect x="328" y="300" width="110" height="36" rx="8" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+    <circle cx="346" cy="318" r="4" fill="var(--success)" />
+    <text x="358" y="322" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">ViewBox</text>
+
+    <rect x="452" y="300" width="108" height="36" rx="8" fill="var(--muted)" stroke="var(--border)" stroke-width="1" />
+    <circle cx="470" cy="318" r="4" fill="var(--success)" />
+    <text x="482" y="322" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">Padding</text>
+
+    <!-- Framing stroke -->
+    <rect x="48" y="36" width="544" height="328" rx="16" stroke="var(--border)" stroke-width="1.25" />
+  </g>
+</svg>

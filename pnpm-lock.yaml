@@ -212,9 +212,15 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: ^5.3.1
         version: 5.3.1
+      '@judexlabs/miter-core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@judexlabs/miter-motion':
         specifier: workspace:*
         version: link:../../packages/motion
+      '@judexlabs/miter-renderer':
+        specifier: workspace:*
+        version: link:../../packages/renderer
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))

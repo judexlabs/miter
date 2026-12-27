@@ -1,5 +1,5 @@
-import path from 'node:path';
 import { type Element, isTag } from 'domhandler';
+import { matchesPosixGlob } from './glob.js';
 import type { ParsedSvg } from './parser.js';
 import type { MiterConfig, MiterProfile, ProfileSource } from './types.js';
 
@@ -96,7 +96,7 @@ export function resolveProfile(
   if (options?.config) {
     const normalizedFile = normalizeMatchPath(parsed.file);
     for (const [glob, profile] of Object.entries(options.config.profiles)) {
-      if (path.posix.matchesGlob(normalizedFile, normalizeMatchPath(glob))) {
+      if (matchesPosixGlob(normalizedFile, normalizeMatchPath(glob))) {
         return { profile, source: 'config' };
       }
     }

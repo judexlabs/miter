@@ -1,4 +1,4 @@
-import * as cssTree from 'css-tree';
+import * as cssTree from '../css-tree.js';
 import type { Selector } from 'css-tree';
 import { type Element, isCDATA, isTag } from 'domhandler';
 import type { ParsedStyleBlock } from '../parser.js';
@@ -124,7 +124,7 @@ export function fixRequireTransformBox(ctx: StaticRuleContext): string | null {
 }
 
 function stripStatePseudos(selector: Selector): string {
-  const cloned = cssTree.clone(selector) as Selector;
+  const cloned = cssTree.parse(cssTree.generate(selector), { context: 'selector' }) as Selector;
   const statePseudos = collectStatePseudos(cloned);
   if (statePseudos.size === 0) {
     return cssTree.generate(cloned).trim();

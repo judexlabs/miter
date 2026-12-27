@@ -1,4 +1,4 @@
-import * as cssTree from 'css-tree';
+import * as cssTree from '../../css-tree.js';
 import type { CssNode, Declaration } from 'css-tree';
 import type { Diagnostic, DiagnosticLocation } from '../../diagnostics.js';
 import {

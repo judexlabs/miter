@@ -1,0 +1,26 @@
+{
+  "slug": "precision-drafting-grid",
+  "order": 3,
+  "profile": "illustration",
+  "animated": true,
+  "dualTheme": false,
+  "title": {
+    "en": "Bezier Calibration Board",
+    "zh-cn": "贝塞尔曲线校准制图板"
+  },
+  "summary": {
+    "en": "A layered inline geometric illustration demonstrating theme-safe var(--*) gradients, unique <defs> ID prefixes, pathLength='1' draw-on curves, and transform-box rotation.",
+    "zh-cn": "分层内联几何插画，展示基于 var(--*) 的主题自适应渐变、唯一 <defs> ID 前缀、pathLength='1' 描边绘制及 transform-box 旋转动画。"
+  },
+  "craftNotes": {
+    "en": "Zero hardcoded #hex colors, zero expensive <filter> blur nodes, and strictly compositor-safe transform/opacity/stroke-dashoffset animations with a static prefers-reduced-motion fallback.",
+    "zh-cn": "零硬编码 #hex 颜色、零高开销 <filter> 节点，动效严格限制在合成层属性并附带完整的 prefers-reduced-motion 静态降级。"
+  },
+  "highlightRules": [
+    "miter/core/no-hardcoded-color",
+    "miter/core/defs-id-collision",
+    "miter/motion/require-transform-box",
+    "miter/motion/no-layout-property-animation"
+  ],
+  "sourceFile": "artwork.svg"
+}

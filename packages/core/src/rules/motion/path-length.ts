@@ -1,4 +1,5 @@
-import * as cssTree from 'css-tree';
+import type { Declaration } from 'css-tree';
+import * as cssTree from '../../css-tree.js';
 import { type Element, isTag } from 'domhandler';
 import type { Diagnostic } from '../../diagnostics.js';
 import { createDiagnostic, getElementLocation } from '../helpers.js';
@@ -180,7 +181,7 @@ function checkRequirePathLengthOne(ctx: StaticRuleContext): Diagnostic[] {
   };
 
   const evaluateCssMotion = (
-    declarations: cssTree.Declaration[],
+    declarations: Declaration[],
     targets: Element[],
     source: 'style-tag' | 'inline-style',
   ): void => {

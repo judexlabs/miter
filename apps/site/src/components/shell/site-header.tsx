@@ -40,8 +40,12 @@ export function SiteHeader({ locale, pathname, onOpenSearch }: SiteHeaderProps) 
   const docsDict = getDocsDictionary(locale);
   const cleanPath = stripLocalePrefix(pathname);
   const docsHref = toDocsPath('', locale);
+  const examplesHref = toSitePath('/examples', locale);
+  const playgroundHref = toSitePath('/playground', locale);
   const iconsHref = toSitePath('/icons', locale);
   const isDocsActive = cleanPath === '/docs' || cleanPath.startsWith('/docs/');
+  const isExamplesActive = cleanPath === '/examples';
+  const isPlaygroundActive = cleanPath === '/playground';
   const isIconsActive = cleanPath === '/icons';
   const isLandingPage = cleanPath === '/';
   const githubHref = SITE_CONFIG.repoUrl;
@@ -99,6 +103,32 @@ export function SiteHeader({ locale, pathname, onOpenSearch }: SiteHeaderProps) 
                 locale={locale}
                 hrefOverrides={hrefOverrides}
               />
+
+              <a
+                href={examplesHref}
+                aria-current={isExamplesActive ? 'page' : undefined}
+                className={cn(
+                  buttonVariants({ variant: 'ghost', size: 'sm' }),
+                  isExamplesActive
+                    ? 'text-foreground'
+                    : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {dict.nav.examples}
+              </a>
+
+              <a
+                href={playgroundHref}
+                aria-current={isPlaygroundActive ? 'page' : undefined}
+                className={cn(
+                  buttonVariants({ variant: 'ghost', size: 'sm' }),
+                  isPlaygroundActive
+                    ? 'text-foreground'
+                    : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {dict.nav.playground}
+              </a>
 
               <a
                 href={iconsHref}
@@ -211,6 +241,28 @@ export function SiteHeader({ locale, pathname, onOpenSearch }: SiteHeaderProps) 
                     <Separator className="my-1" />
 
                     <div className="flex flex-col gap-0.5">
+                      <a
+                        href={examplesHref}
+                        aria-current={isExamplesActive ? 'page' : undefined}
+                        onClick={() => {
+                          setMenuOpen(false);
+                        }}
+                        className="rounded-md px-2.5 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      >
+                        {dict.nav.examples}
+                      </a>
+
+                      <a
+                        href={playgroundHref}
+                        aria-current={isPlaygroundActive ? 'page' : undefined}
+                        onClick={() => {
+                          setMenuOpen(false);
+                        }}
+                        className="rounded-md px-2.5 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      >
+                        {dict.nav.playground}
+                      </a>
+
                       <a
                         href={iconsHref}
                         aria-current={isIconsActive ? 'page' : undefined}

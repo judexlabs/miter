@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" fill="none" data-miter-profile="standalone" role="img" aria-labelledby="rsb-l-title rsb-l-desc">
+  <title id="rsb-l-title">Release Quality Scorecard — Paper Light</title>
+  <desc id="rsb-l-desc">Camo-safe standalone SVG release scorecard using explicit Paper Light hex colors showing Core Static, Motion Safety, Chrome Geometry, and Camo Isolation checks passing cleanly.</desc>
+  <defs>
+    <clipPath id="rsb-light-clip">
+      <rect x="0.5" y="0.5" width="879" height="319" rx="16" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rsb-light-clip)">
+    <rect x="0.5" y="0.5" width="879" height="319" rx="16" fill="#FAF9F6" stroke="#E3E2DD" stroke-width="1" />
+
+    <!-- Header bar -->
+    <text x="36" y="34" fill="#696E7B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.2">RELEASE QUALITY GATE · PAPER LIGHT</text>
+    <text x="844" y="34" fill="#696E7B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="end">STANDALONE · CAMO-SAFE</text>
+    <line x1="36" y1="50" x2="844" y2="50" stroke="#E3E2DD" stroke-width="1" />
+
+    <!-- Left summary panel -->
+    <rect x="36" y="72" width="248" height="196" rx="12" fill="#F3F1EC" stroke="#E3E2DD" stroke-width="1" />
+
+    <circle cx="160" cy="146" r="46" stroke="#E3E2DD" stroke-width="7" />
+    <circle cx="160" cy="146" r="46" stroke="#1D7A4E" stroke-width="7" stroke-linecap="round" />
+    <text x="160" y="144" fill="#14151A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">100%</text>
+    <text x="160" y="164" fill="#1D7A4E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" text-anchor="middle">0 ERRORS</text>
+
+    <text x="160" y="224" fill="#14151A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">Ready to Ship</text>
+    <text x="160" y="246" fill="#4F5360" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="middle">20 rules · 0 warnings</text>
+
+    <!-- Right matrix panel -->
+    <rect x="312" y="72" width="532" height="196" rx="12" fill="#F3F1EC" stroke="#E3E2DD" stroke-width="1" />
+
+    <!-- Row 1 -->
+    <text x="336" y="110" fill="#14151A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Core Static Invariants</text>
+    <text x="820" y="110" fill="#1D7A4E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" text-anchor="end">10 / 10</text>
+    <rect x="524" y="100" width="224" height="10" rx="5" fill="#E3E2DD" />
+    <rect x="524" y="100" width="224" height="10" rx="5" fill="#14151A" />
+
+    <!-- Row 2 -->
+    <text x="336" y="152" fill="#14151A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Motion &amp; Reduced-Motion</text>
+    <text x="820" y="152" fill="#1D7A4E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" text-anchor="end">5 / 5</text>
+    <rect x="524" y="142" width="224" height="10" rx="5" fill="#E3E2DD" />
+    <rect x="524" y="142" width="224" height="10" rx="5" fill="#14151A" />
+
+    <!-- Row 3 -->
+    <text x="336" y="194" fill="#14151A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Chrome getBBox() Geometry</text>
+    <text x="820" y="194" fill="#1D7A4E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" text-anchor="end">5 / 5</text>
+    <rect x="524" y="184" width="224" height="10" rx="5" fill="#E3E2DD" />
+    <rect x="524" y="184" width="224" height="10" rx="5" fill="#1D7A4E" />
+
+    <!-- Row 4 -->
+    <text x="336" y="236" fill="#14151A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Camo / &lt;img&gt; Isolation</text>
+    <text x="820" y="236" fill="#D93829" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" text-anchor="end">PASS</text>
+    <rect x="524" y="226" width="224" height="10" rx="5" fill="#E3E2DD" />
+    <rect x="524" y="226" width="224" height="10" rx="5" fill="#D93829" />
+
+    <!-- Footer -->
+    <text x="36" y="294" fill="#696E7B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">EXPLICIT #HEX · ZERO var(--*) · ZERO &lt;foreignObject&gt;</text>
+    <text x="844" y="294" fill="#696E7B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">MIT · NODE 24+ · CHROME CDP</text>
+
+    <!-- Outer border -->
+    <rect x="0.5" y="0.5" width="879" height="319" rx="16" stroke="#E3E2DD" stroke-width="1" />
+  </g>
+</svg>

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" fill="none" data-miter-profile="diagram" role="img" aria-labelledby="evp-title evp-desc">
+  <title id="evp-title">Miter Dual-Layer Verification Pipeline</title>
+  <desc id="evp-desc">Architecture diagram showing a Source SVG flowing through Static AST/CSS Checks, Chrome CDP getBBox() Probing, and a Verdict stage with a deterministic --fix feedback loop.</desc>
+  <defs>
+    <marker id="evp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="var(--foreground)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    </marker>
+    <marker id="evp-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="var(--muted-foreground)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    </marker>
+    <pattern id="evp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="var(--border)" />
+    </pattern>
+  </defs>
+  <style>
+    .evp-pulse {
+      stroke-dasharray: 0.14 0.86;
+      stroke-dashoffset: 1;
+      animation: evp-travel 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .evp-pulse-2 {
+      animation-delay: 0.45s;
+    }
+    .evp-pulse-3 {
+      animation-delay: 0.9s;
+    }
+    .evp-pulse-return {
+      stroke-dasharray: 0.08 0.92;
+      stroke-dashoffset: 1;
+      animation: evp-travel 4s linear infinite;
+    }
+    .evp-reticle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: evp-breathe 3.6s ease-in-out infinite;
+    }
+    @keyframes evp-travel {
+      from { stroke-dashoffset: 1; opacity: 0.2; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      to { stroke-dashoffset: 0; opacity: 0.2; }
+    }
+    @keyframes evp-breathe {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .evp-pulse,
+      .evp-pulse-2,
+      .evp-pulse-3,
+      .evp-pulse-return,
+      .evp-reticle {
+        animation: none;
+        stroke-dashoffset: 0;
+        opacity: 0.9;
+      }
+    }
+    .miter-reduced-motion .evp-pulse,
+    .miter-reduced-motion .evp-pulse-2,
+    .miter-reduced-motion .evp-pulse-3,
+    .miter-reduced-motion .evp-pulse-return,
+    .miter-reduced-motion .evp-reticle {
+      animation: none !important;
+      stroke-dashoffset: 0;
+      opacity: 0.9;
+    }
+  </style>
+
+  <!-- Canvas frame & subtle dot drafting backdrop -->
+  <rect x="16" y="16" width="848" height="388" rx="16" fill="var(--card)" stroke="var(--border)" stroke-width="1" vector-effect="non-scaling-stroke" data-miter-role="bg" />
+  <rect x="16" y="64" width="848" height="272" fill="url(#evp-grid)" opacity="0.55" data-miter-role="bg" />
+
+  <!-- Top header bar -->
+  <text x="40" y="45" fill="var(--foreground)" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">MITER VERIFICATION PIPELINE</text>
+  <text x="840" y="45" fill="var(--muted-foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" text-anchor="end">viewBox="0 0 880 420" · 20 rules · 4 profiles</text>
+  <line x1="16" y1="64" x2="864" y2="64" stroke="var(--border)" stroke-width="1" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+  <line x1="16" y1="336" x2="864" y2="336" stroke="var(--border)" stroke-width="1" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+
+  <!-- Connectors (drawn behind nodes & backdrops) -->
+  <path d="M 208 176 H 256" stroke="var(--border)" stroke-width="1.5" vector-effect="non-scaling-stroke" marker-end="url(#evp-arrow)" data-miter-role="edge" />
+  <path class="evp-pulse" d="M 208 176 H 256" pathLength="1" stroke="var(--foreground)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+
+  <path d="M 424 176 H 472" stroke="var(--border)" stroke-width="1.5" vector-effect="non-scaling-stroke" marker-end="url(#evp-arrow)" data-miter-role="edge" />
+  <path class="evp-pulse evp-pulse-2" d="M 424 176 H 472" pathLength="1" stroke="var(--foreground)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+
+  <path d="M 640 176 H 688" stroke="var(--border)" stroke-width="1.5" vector-effect="non-scaling-stroke" marker-end="url(#evp-arrow)" data-miter-role="edge" />
+  <path class="evp-pulse evp-pulse-3" d="M 640 176 H 688" pathLength="1" stroke="var(--success)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+
+  <!-- Deterministic autofix return path -->
+  <path d="M 760 256 V 296 H 128 V 256" fill="none" stroke="var(--muted-foreground)" stroke-width="1.25" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" marker-end="url(#evp-arrow-muted)" data-miter-role="edge" />
+  <path class="evp-pulse-return" d="M 760 256 V 296 H 128 V 256" pathLength="1" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+
+  <!-- Opaque label backdrop on return edge -->
+  <rect x="304" y="280" width="272" height="32" rx="16" fill="var(--card)" stroke="var(--border)" stroke-width="1" vector-effect="non-scaling-stroke" data-miter-role="backdrop" />
+  <text x="440" y="300" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" text-anchor="middle">Deterministic --fix · 6 safe rules</text>
+
+  <!-- Stage 01: Source SVG -->
+  <g data-miter-role="node">
+    <rect x="48" y="96" width="160" height="160" rx="12" fill="var(--background)" stroke="var(--border)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+    <text x="64" y="122" fill="var(--muted-foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600">01 · INPUT</text>
+    <text x="64" y="144" fill="var(--foreground)" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Source SVG</text>
+    <rect x="64" y="160" width="128" height="48" rx="6" fill="var(--muted)" stroke="var(--border)" stroke-width="1" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+    <line x1="76" y1="176" x2="148" y2="176" stroke="var(--foreground)" stroke-width="2" stroke-linecap="round" opacity="0.7" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+    <line x1="76" y1="186" x2="168" y2="186" stroke="var(--muted-foreground)" stroke-width="2" stroke-linecap="round" opacity="0.5" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+    <line x1="76" y1="196" x2="128" y2="196" stroke="var(--muted-foreground)" stroke-width="2" stroke-linecap="round" opacity="0.5" vector-effect="non-scaling-stroke" data-miter-role="decor" />
+    <text x="64" y="232" fill="var(--muted-foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">profile: auto | flag</text>
+  </g>
+
+  <!-- Stage 02: Static AST & CSS -->
+  <g data-miter-role="node">
+    <rect x="256" y="96" width="168" height="160" rx="12" fill="var(--background)" stroke="var(--border)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+    <text x="272" y="122" fill="var(--muted-foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600">02 · STATIC LAYER</text>
+    <text x="272" y="144" fill="var(--foreground)" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">AST / CSS Engine</text>
+    <text x="272" y="172" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">10 core invariants</text>
+    <text x="272" y="190" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">5 motion rules</text>
+    <text x="272" y="208" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">1 stroke rule</text>
+    <text x="272" y="232" fill="var(--muted-foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">zero-browser · &lt;5ms</text>
+  </g>
+
+  <!-- Stage 03: Chrome CDP Probe -->
+  <g data-miter-role="node">
+    <rect x="472" y="96" width="168" height="160" rx="12" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+    <text x="488" y="122" fill="var(--muted-foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600">03 · RENDERED LAYER</text>
+    <text x="488" y="144" fill="var(--foreground)" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Chrome CDP Probe</text>
+    <g class="evp-reticle" data-miter-role="decor">
+      <rect x="492" y="160" width="128" height="48" rx="4" fill="var(--muted)" stroke="var(--warning)" stroke-width="1.25" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" />
+      <line x1="486" y1="184" x2="498" y2="184" stroke="var(--warning)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <line x1="614" y1="184" x2="626" y2="184" stroke="var(--warning)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <rect x="514" y="172" width="84" height="24" rx="4" fill="var(--card)" stroke="var(--foreground)" stroke-width="1" vector-effect="non-scaling-stroke" />
+      <circle cx="556" cy="184" r="3" fill="var(--warning)" />
+    </g>
+    <text x="488" y="232" fill="var(--muted-foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">getBBox() · 4 rules</text>
+  </g>
+
+  <!-- Stage 04: Verdict -->
+  <g data-miter-role="node">
+    <rect x="688" y="96" width="144" height="160" rx="12" fill="var(--background)" stroke="var(--success)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+    <text x="704" y="122" fill="var(--success)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600">04 · VERDICT</text>
+    <text x="704" y="144" fill="var(--foreground)" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Ship Clean</text>
+    <text x="704" y="174" fill="var(--success)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">0 · PASS</text>
+    <text x="704" y="194" fill="var(--warning)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">1 · FAIL</text>
+    <text x="704" y="214" fill="var(--destructive)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">2 · FATAL</text>
+    <text x="704" y="234" fill="var(--muted-foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">JSON · SARIF</text>
+  </g>
+
+  <!-- Bottom metadata footer -->
+  <text x="40" y="374" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">ZERO PLAYWRIGHT</text>
+  <text x="168" y="374" fill="var(--muted-foreground)" font-family="Inter, system-ui, sans-serif" font-size="11.5">Node 24 native WebSocket CDP</text>
+
+  <text x="408" y="374" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">AIR-GAPPED</text>
+  <text x="496" y="374" fill="var(--muted-foreground)" font-family="Inter, system-ui, sans-serif" font-size="11.5">Outbound URLs blocked</text>
+
+  <text x="688" y="374" fill="var(--foreground)" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">MCP + CLI</text>
+  <text x="764" y="374" fill="var(--muted-foreground)" font-family="Inter, system-ui, sans-serif" font-size="11.5">7 stdio tools</text>
+</svg>

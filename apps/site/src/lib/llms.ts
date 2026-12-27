@@ -93,6 +93,8 @@ export function buildLlmsIndex(records: readonly LlmsDocRecord[]): string {
       '## Portal & Pages',
       '',
       `- [Miter](${SITE_CONFIG.siteUrl}/): Precision SVG & motion linter, Chrome getBBox() geometry inspector, safe autofixer, and MCP server.`,
+      `- [Curated SVG Showcase](${SITE_CONFIG.siteUrl}/examples): 7 finished SVGs across diagram, illustration, standalone, and icon profiles verified with 0 errors and 0 warnings.`,
+      `- [Live SVG Playground](${SITE_CONFIG.siteUrl}/playground): Full-width browser workbench running all 20 real Miter rules (16 static/motion + 4 live DOM getBBox() checks) and autofix inside a script-free sandbox.`,
       `- [Animated SVG Icons](${SITE_CONFIG.siteUrl}/icons): Interactive gallery of 32 curated pure-SVG Lucide icons (@judexlabs/miter-lucide) and live @judexlabs/miter-motion playground.`,
       `- [Documentation](${SITE_CONFIG.docsUrl}): Bilingual documentation covering installation, scenario profiles, CLI output formats, SVG motion, safe autofixes, all 20 rules, MCP tools, and CI.`,
       `- [Privacy Policy](${SITE_CONFIG.privacyUrl}): Judex Labs privacy policy and local-first processing guarantees.`,

@@ -117,15 +117,19 @@ function extractProtocolSection(html: string): string {
 }
 
 describe('built artifacts, sitemap, headers, and Pagefind', () => {
-  it('emits exactly 31 HTML files (15 EN + 15 ZH-CN + flat 404.html) and required static endpoints', () => {
-    expect(EXPECTED_PER_LOCALE).toBe(15);
-    expect(EXPECTED_CANONICAL).toBe(30);
-    expect(EXPECTED_HTML).toBe(31);
+  it('emits exactly 35 HTML files (17 EN + 17 ZH-CN + flat 404.html) and required static endpoints', () => {
+    expect(EXPECTED_PER_LOCALE).toBe(17);
+    expect(EXPECTED_CANONICAL).toBe(34);
+    expect(EXPECTED_HTML).toBe(35);
     expect(fs.existsSync(path.join(DIST_DIR, '404'))).toBe(false);
 
     const requiredFiles = [
       'index.html',
       'zh-cn/index.html',
+      'examples/index.html',
+      'zh-cn/examples/index.html',
+      'playground/index.html',
+      'zh-cn/playground/index.html',
       'icons/index.html',
       'zh-cn/icons/index.html',
       '404.html',
@@ -165,7 +169,7 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
     expect(robots).not.toContain('sitemap-index.xml');
   });
 
-  it('emits 30 slashless miter.judexlabs.com sitemap.xml entries with hreflang alternates and zero /404', () => {
+  it('emits 34 slashless miter.judexlabs.com sitemap.xml entries with hreflang alternates and zero /404', () => {
     const xml = readDistFile('sitemap.xml');
 
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
@@ -197,7 +201,7 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
     }
   });
 
-  it('indexes 15 en and 15 zh-cn pages in Pagefind with pagefind.js and zero pruned UI assets', () => {
+  it('indexes 17 en and 17 zh-cn pages in Pagefind with pagefind.js and zero pruned UI assets', () => {
     const pagefindDir = path.join(DIST_DIR, 'pagefind');
 
     expect(fs.existsSync(path.join(pagefindDir, 'pagefind.js'))).toBe(true);
@@ -247,6 +251,16 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
       expect(html, `${rel} missing prefers-reduced-motion`).toContain('prefers-reduced-motion');
     }
   });
+  it('renders curated showcase examples on /examples and /zh-cn/examples', () => {
+    for (const rel of ['examples/index.html', 'zh-cn/examples/index.html'] as const) {
+      const html = readDistFile(rel);
+      expect(html, `${rel} missing edge-verify-pipeline`).toContain('MITER VERIFICATION PIPELINE');
+      expect(html, `${rel} missing release-scorecard-banner`).toContain('RELEASE QUALITY GATE');
+      expect(html, `${rel} missing playground link`).toContain(
+        'playground?example=edge-verify-pipeline',
+      );
+    }
+  });
 });
 
 describe('llms.txt and llms-full.txt corpora', () => {
@@ -259,6 +273,8 @@ describe('llms.txt and llms-full.txt corpora', () => {
     expect(llmsIndex).toContain(MITER_SITE_DATA.cliVersion);
     expect(llmsIndex).toContain('https://miter.judexlabs.com/llms-full.txt');
     expect(llmsIndex).toContain('https://miter.judexlabs.com/');
+    expect(llmsIndex).toContain('https://miter.judexlabs.com/examples');
+    expect(llmsIndex).toContain('https://miter.judexlabs.com/playground');
     expect(llmsIndex).toContain('https://miter.judexlabs.com/docs');
     expect(llmsIndex).toContain('https://judexlabs.com/privacy');
     expect(llmsIndex).toContain('https://judexlabs.com/');

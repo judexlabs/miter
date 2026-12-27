@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { getExampleBySlug } from '@/data/examples';
 import {
   MITER_EXIT_CODES,
   MITER_PILLARS,
@@ -19,7 +20,7 @@ import {
 } from '@/data/miter-install';
 import { getMiterDictionary } from '@/i18n/dictionaries/miter';
 import type { Locale } from '@/i18n/locales';
-import { toDocsPath } from '@/i18n/urls';
+import { toDocsPath, toSitePath } from '@/i18n/urls';
 import { cn } from '@/lib/utils';
 
 export interface MiterPageProps {
@@ -92,6 +93,13 @@ const VERDICT_SECTIONS = splitVerdictSample(MITER_VERDICT_SAMPLE);
 export function MiterPage({ locale }: MiterPageProps) {
   const dict = getMiterDictionary(locale);
   const docsHref = toDocsPath('', locale);
+  const examplesHref = toSitePath('/examples', locale);
+  const playgroundHref = toSitePath('/playground', locale);
+  const previewExamples = [
+    getExampleBySlug('edge-verify-pipeline'),
+    getExampleBySlug('precision-drafting-grid'),
+    getExampleBySlug('release-scorecard-banner'),
+  ].filter((item) => item !== undefined);
 
   const docsLinks = [
     { label: dict.install.docsLinks.overview, href: docsHref },
@@ -133,6 +141,89 @@ export function MiterPage({ locale }: MiterPageProps) {
             <p className="mt-6 font-mono text-xs leading-relaxed text-muted-foreground tabular-nums">
               {dict.hero.metaLine}
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="showcase-preview"
+        aria-labelledby="showcase-preview-heading"
+        className="scroll-mt-20 border-t border-border bg-background"
+      >
+        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <h2
+                id="showcase-preview-heading"
+                className="text-2xl font-semibold tracking-[-0.02em] text-foreground text-balance sm:text-3xl"
+              >
+                {dict.showcase.heading}
+              </h2>
+              <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted-foreground text-pretty">
+                {dict.showcase.lead}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={playgroundHref}
+                className={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
+              >
+                {dict.showcase.playgroundCta}
+              </a>
+              <a
+                href={examplesHref}
+                className={cn(buttonVariants({ variant: 'default', size: 'sm' }))}
+              >
+                <span>{dict.showcase.browseCta}</span>
+                <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {previewExamples.map((example) => (
+              <a
+                key={example.slug}
+                href={`${playgroundHref}?example=${encodeURIComponent(example.slug)}`}
+                className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-border bg-muted/35 p-3">
+                  {example.dualTheme && example.darkSvg ? (
+                    <>
+                      <span
+                        className="block w-full dark:hidden [&_svg]:h-auto [&_svg]:w-full"
+                        dangerouslySetInnerHTML={{ __html: example.svg }}
+                      />
+                      <span
+                        className="hidden w-full dark:block [&_svg]:h-auto [&_svg]:w-full"
+                        dangerouslySetInnerHTML={{ __html: example.darkSvg }}
+                      />
+                    </>
+                  ) : (
+                    <span
+                      className="block max-h-full w-full [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"
+                      dangerouslySetInnerHTML={{ __html: example.svg }}
+                    />
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col gap-2 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge variant="outline" className="font-mono text-[0.6875rem]">
+                      {example.profile}
+                    </Badge>
+                    <span className="font-mono text-[0.6875rem] text-muted-foreground tabular-nums">
+                      {dict.showcase.badge}
+                    </span>
+                  </div>
+                  <div className="text-sm font-semibold text-foreground group-hover:underline">
+                    {example.title[locale]}
+                  </div>
+                  <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                    {example.summary[locale]}
+                  </p>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>

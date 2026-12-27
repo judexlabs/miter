@@ -1,0 +1,26 @@
+{
+  "slug": "telemetry-pulse-card",
+  "order": 4,
+  "profile": "illustration",
+  "animated": true,
+  "dualTheme": false,
+  "title": {
+    "en": "Verification Trend Card",
+    "zh-cn": "校验趋势 UI 插画卡片"
+  },
+  "summary": {
+    "en": "An inline product UI scene pairing a path-drawn sparkline, radial 20/20 pass ring, translucent gradient wash, and staggered milestone markers.",
+    "zh-cn": "内联产品 UI 场景插画，融合路径描边趋势线、20/20 环形指示、主题自适应渐变面积填充以及交错入场的节点标记。"
+  },
+  "craftNotes": {
+    "en": "Demonstrates accessible role='img' + <title>/<desc> semantics, crisp text padding inside pill tiles, and coordinated stagger delays strictly on compositor-safe properties.",
+    "zh-cn": "演示完整的 role='img' + <title>/<desc> 无障碍语义、胶囊标签内的充足留白，以及仅作用于合成层属性的错峰入场编排。"
+  },
+  "highlightRules": [
+    "miter/core/require-a11y-semantics",
+    "miter/diagram/text-bbox-overflow",
+    "miter/motion/require-path-length-one",
+    "miter/motion/require-reduced-motion"
+  ],
+  "sourceFile": "artwork.svg"
+}

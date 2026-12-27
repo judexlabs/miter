@@ -1,0 +1,26 @@
+{
+  "slug": "edge-verify-pipeline",
+  "order": 1,
+  "profile": "diagram",
+  "animated": true,
+  "dualTheme": false,
+  "title": {
+    "en": "Dual-Layer Verification Pipeline",
+    "zh-cn": "双层校验流水线架构图"
+  },
+  "summary": {
+    "en": "An 8px-grid engineering diagram mapping Miter's static AST/CSS pass, headless Chrome getBBox() probe, exit codes, and deterministic --fix return loop.",
+    "zh-cn": "基于 8px 网格对齐的工程架构图，完整呈现 Miter 静态 AST/CSS 层、无头 Chrome getBBox() 几何探测、退出码语义以及确定性 --fix 回环。"
+  },
+  "craftNotes": {
+    "en": "Uses Rubric OKLCH CSS variables for seamless light/dark adaptation, vector-effect='non-scaling-stroke', an opaque data-miter-role='backdrop' pill preventing edge-over-text crossings, and pathLength='1' flow pulses gated by prefers-reduced-motion.",
+    "zh-cn": "全部配色使用 Rubric OKLCH CSS 变量自动适配浅深主题，开启 non-scaling-stroke，通过 data-miter-role='backdrop' 不透明底衬避免连线穿字，并以 pathLength='1' 和 prefers-reduced-motion 守护脉冲动效。"
+  },
+  "highlightRules": [
+    "miter/diagram/edge-crosses-text",
+    "miter/diagram/non-scaling-stroke",
+    "miter/motion/require-path-length-one",
+    "miter/motion/require-reduced-motion"
+  ],
+  "sourceFile": "artwork.svg"
+}

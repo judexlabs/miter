@@ -1,0 +1,27 @@
+{
+  "slug": "release-scorecard-banner",
+  "order": 6,
+  "profile": "standalone",
+  "animated": false,
+  "dualTheme": true,
+  "title": {
+    "en": "Release Quality Scorecard Banner",
+    "zh-cn": "发布质量记分卡独立横幅"
+  },
+  "summary": {
+    "en": "A paired Paper Light & Obsidian Dark static embed built for GitHub READMEs, release notes, and social cards with explicit #hex palettes and zero CSS variables.",
+    "zh-cn": "专为 GitHub README、Release 说明与社交分享打造的 Paper Light / Obsidian Dark 双主题静态横幅，显式十六进制色板且零 CSS 变量。"
+  },
+  "craftNotes": {
+    "en": "Enforces standalone Camo safety: explicit #hex fills, zero var(--*), zero <foreignObject>, zero scripts or external references, and text-bbox-overflow verified in Chrome.",
+    "zh-cn": "严格遵循 standalone Camo 安全不变量：显式 #hex、零 var(--*)、零 <foreignObject>、零脚本或外链，并经 Chrome 实测文字留白无溢框。"
+  },
+  "highlightRules": [
+    "miter/core/standalone-camo-safe",
+    "miter/core/no-foreign-object-export",
+    "miter/diagram/text-bbox-overflow",
+    "miter/core/coordinate-precision"
+  ],
+  "lightFile": "light.svg",
+  "darkFile": "dark.svg"
+}

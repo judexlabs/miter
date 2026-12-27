@@ -1,0 +1,26 @@
+{
+  "slug": "choreographed-icon-suite",
+  "order": 7,
+  "profile": "icon",
+  "animated": true,
+  "dualTheme": false,
+  "title": {
+    "en": "Choreographed UI Icon Suite",
+    "zh-cn": "物理枢轴动效图标套件"
+  },
+  "summary": {
+    "en": "Six representative multi-part icons from @judexlabs/miter-lucide covering swing, draw, nudge, rotate, pop, and semantic motion archetypes. Opens bell in Playground.",
+    "zh-cn": "精选自 @judexlabs/miter-lucide 的 6 个多部件动效图标，覆盖摆动、描边、微移、旋转、轻弹与语义 6 大动效原型。在 Playground 中默认载入 bell。"
+  },
+  "craftNotes": {
+    "en": "Each icon uses currentColor, stays under the 16-primitive budget, anchors physical pivots via transform-box: fill-box, and passes multi-frame Chrome filmstrip clipping checks.",
+    "zh-cn": "每个图标均采用 currentColor、严控在 16 个图元预算内，通过 transform-box: fill-box 锁定物理旋转枢轴，并通过 Chrome 多帧防裁切校验。"
+  },
+  "highlightRules": [
+    "miter/core/no-hardcoded-color",
+    "miter/core/node-budget",
+    "miter/motion/require-transform-box",
+    "miter/motion/no-unbounded-infinite-loop"
+  ],
+  "lucideIcons": ["bell", "pen-line", "send", "compass", "sparkles", "volume-2"]
+}

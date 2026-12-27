@@ -1,8 +1,8 @@
-import { RotateCcwIcon } from 'lucide-react';
+import { ArrowUpRightIcon, RotateCcwIcon } from 'lucide-react';
 import { useState } from 'react';
 import { CopyButton } from '@/components/shell/copy-button';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -13,9 +13,13 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { SiteLucideIcon } from '@/data/lucide-icons';
 import type { IconsDictionary } from '@/i18n/dictionaries/icons';
+import type { Locale } from '@/i18n/locales';
+import { toSitePath } from '@/i18n/urls';
+import { cn } from '@/lib/utils';
 
 export interface IconDetailDialogProps {
   readonly icon: SiteLucideIcon | null;
+  readonly locale: Locale;
   readonly dict: IconsDictionary;
   readonly onOpenChange: (open: boolean) => void;
 }
@@ -24,7 +28,7 @@ function toCamelCase(name: string): string {
   return name.replace(/-([a-z0-9])/g, (_, ch: string) => ch.toUpperCase());
 }
 
-export function IconDetailDialog({ icon, dict, onOpenChange }: IconDetailDialogProps) {
+export function IconDetailDialog({ icon, locale, dict, onOpenChange }: IconDetailDialogProps) {
   const [replayCount, setReplayCount] = useState(1);
 
   if (!icon) {
@@ -37,7 +41,7 @@ export function IconDetailDialog({ icon, dict, onOpenChange }: IconDetailDialogP
 
   return (
     <Dialog open onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="w-[calc(100%-2rem)] overflow-hidden sm:max-w-2xl">
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-2">
             <DialogTitle className="font-mono text-base">{icon.name}</DialogTitle>
@@ -64,17 +68,26 @@ export function IconDetailDialog({ icon, dict, onOpenChange }: IconDetailDialogP
                 className="miter-trigger flex size-24 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-xs [&_svg]:size-16"
                 dangerouslySetInnerHTML={{ __html: icon.svg }}
               />
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setReplayCount((n) => n + 1);
-                }}
-              >
-                <RotateCcwIcon className="size-3.5" aria-hidden="true" />
-                <span>{dict.dialog.replay}</span>
-              </Button>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setReplayCount((n) => n + 1);
+                  }}
+                >
+                  <RotateCcwIcon className="size-3.5" aria-hidden="true" />
+                  <span>{dict.dialog.replay}</span>
+                </Button>
+                <a
+                  href={`${toSitePath('/playground', locale)}?icon=${encodeURIComponent(icon.name)}`}
+                  className={cn(buttonVariants({ variant: 'default', size: 'sm' }))}
+                >
+                  <span>{dict.dialog.openInPlayground}</span>
+                  <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
             <div className="space-y-2">

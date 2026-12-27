@@ -23,6 +23,7 @@ export interface IconsDictionary {
     readonly copySvg: string;
     readonly copyImport: string;
     readonly copyRecipe: string;
+    readonly openInPlayground: string;
     readonly replay: string;
     readonly hashLabel: string;
     readonly partsLabel: string;
@@ -77,6 +78,7 @@ export const ICONS_DICTIONARY: Readonly<Record<Locale, IconsDictionary>> = {
       copySvg: 'Copy SVG',
       copyImport: 'Copy import',
       copyRecipe: 'Copy recipe JSON',
+      openInPlayground: 'Open in Playground',
       replay: 'Replay',
       hashLabel: 'Geometry hash',
       partsLabel: 'Semantic parts',
@@ -130,6 +132,7 @@ export const ICONS_DICTIONARY: Readonly<Record<Locale, IconsDictionary>> = {
       copySvg: '复制 SVG',
       copyImport: '复制导入代码',
       copyRecipe: '复制配方 JSON',
+      openInPlayground: '在 Playground 中打开',
       replay: '重播',
       hashLabel: '几何指纹',
       partsLabel: '语义部件',

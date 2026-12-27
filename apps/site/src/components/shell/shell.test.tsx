@@ -213,6 +213,10 @@ describe('SiteHeader', () => {
 
       expect(container.querySelector('header')?.hasAttribute('data-pagefind-ignore')).toBe(true);
       expect(container.querySelectorAll('select')).toHaveLength(0);
+      expect(screen.getByRole('link', { name: 'Examples' }).getAttribute('href')).toBe('/examples');
+      expect(screen.getByRole('link', { name: 'Playground' }).getAttribute('href')).toBe(
+        '/playground',
+      );
       expect(screen.getByRole('link', { name: 'Docs' }).getAttribute('href')).toBe('/docs');
       expect(screen.getByRole('link', { name: 'Install' }).getAttribute('href')).toBe('#install');
 
@@ -226,6 +230,12 @@ describe('SiteHeader', () => {
       expect(mobileNav.getByRole('link', { name: /Miter/i }).getAttribute('href')).toBe('/');
       expect(mobileNav.getByRole('link', { name: /Miter/i }).getAttribute('aria-current')).toBe(
         'page',
+      );
+      expect(mobileNav.getByRole('link', { name: 'Examples' }).getAttribute('href')).toBe(
+        '/examples',
+      );
+      expect(mobileNav.getByRole('link', { name: 'Playground' }).getAttribute('href')).toBe(
+        '/playground',
       );
       expect(mobileNav.getByRole('link', { name: 'Docs' }).getAttribute('href')).toBe('/docs');
 
@@ -305,6 +315,12 @@ describe('DocsLayout, MiterPage & NotFoundView', () => {
 
     expect(container.textContent).toContain('miter check --rendered');
     expect(container.textContent).toContain('miter explain miter/diagram/text-bbox-overflow');
+    expect(screen.getByRole('link', { name: /浏览全部 7 件成品/i }).getAttribute('href')).toBe(
+      '/zh-cn/examples',
+    );
+    expect(screen.getByRole('link', { name: /体验实时工作台/i }).getAttribute('href')).toBe(
+      '/zh-cn/playground',
+    );
     expect(container.textContent).toContain('内联 UI 图标');
     expect(container.textContent).toContain('架构图与流程图');
     expect(container.textContent).not.toContain('Inline UI icons');

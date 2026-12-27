@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
 import { QuoteType, Tokenizer } from 'htmlparser2';
+import { sha256Hex } from './sha256.js';
 
 export interface TextEdit {
   start: number;
@@ -199,5 +199,5 @@ export function computeHash6(file: string, source: string): string {
     normalizedFile.length > 0 && normalizedFile !== '<inline>'
       ? normalizedFile
       : source.trim().replace(/\r\n/g, '\n').replace(/\s+/g, ' ');
-  return createHash('sha256').update(seed, 'utf8').digest('hex').slice(0, 6);
+  return sha256Hex(seed).slice(0, 6);
 }

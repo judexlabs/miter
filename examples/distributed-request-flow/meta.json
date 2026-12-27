@@ -1,0 +1,26 @@
+{
+  "slug": "distributed-request-flow",
+  "order": 2,
+  "profile": "diagram",
+  "animated": false,
+  "dualTheme": false,
+  "title": {
+    "en": "Edge Request Topology",
+    "zh-cn": "边缘请求拓扑架构图"
+  },
+  "summary": {
+    "en": "A production documentation diagram illustrating TLS routing, KV caching, stateless compute workers, SQLite storage, and async queues with crisp zone framing.",
+    "zh-cn": "面向工程文档的生产级拓扑图，清晰呈现 TLS 路由、KV 缓存命中/回源分支、无状态计算 Worker、SQLite 存储与异步事件队列。"
+  },
+  "craftNotes": {
+    "en": "Verified against all 4 rendered geometry rules: zero node collisions, generous label padding inside every container, zone backdrops marked data-miter-role='bg', and opaque pill backdrops isolating every edge label.",
+    "zh-cn": "通过全部 4 项渲染几何规则校验：零节点碰撞、每个容器预留充足标签内边距、区域底板标记 data-miter-role='bg'，每条连线标签均配有不透明底衬。"
+  },
+  "highlightRules": [
+    "miter/diagram/element-collision",
+    "miter/diagram/text-bbox-overflow",
+    "miter/diagram/edge-crosses-text",
+    "miter/diagram/viewbox-clipping"
+  ],
+  "sourceFile": "artwork.svg"
+}
