@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "x",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "8330ce3c7b600c81",
+  "parts": {
+    "slash-a": {
+      "index": 0,
+      "tag": "path",
+      "description": "Top-right to bottom-left stroke"
+    },
+    "slash-b": {
+      "index": 1,
+      "tag": "path",
+      "description": "Top-left to bottom-right stroke"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/x",
+    "archetype": "draw",
+    "description": "Staggered cross-stroke draw reveal.",
+    "trigger": "hover",
+    "durationMs": 300,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "slash-a",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "draw": 0,
+            "opacity": 0.4
+          },
+          {
+            "at": 0.2,
+            "draw": 0.12,
+            "opacity": 1
+          },
+          {
+            "at": 1,
+            "draw": 1,
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "part": "slash-b",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "delayMs": 75,
+        "keyframes": [
+          {
+            "at": 0,
+            "draw": 0,
+            "opacity": 0.4
+          },
+          {
+            "at": 0.2,
+            "draw": 0.12,
+            "opacity": 1
+          },
+          {
+            "at": 1,
+            "draw": 1,
+            "opacity": 1
+          }
+        ]
+      }
+    ]
+  }
+}

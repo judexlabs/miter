@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "star",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "0f860057360f1df8",
+  "parts": {
+    "star": {
+      "index": 0,
+      "tag": "path",
+      "description": "Five-point star"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/star",
+    "archetype": "pop",
+    "description": "Tactile pop paired with a tiny playful tilt.",
+    "trigger": "hover",
+    "durationMs": 420,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "star",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "scale": 1,
+            "rotate": 0
+          },
+          {
+            "at": 0.4,
+            "scale": 1.09,
+            "rotate": 10
+          },
+          {
+            "at": 0.75,
+            "scale": 0.98,
+            "rotate": -3
+          },
+          {
+            "at": 1,
+            "scale": 1,
+            "rotate": 0
+          }
+        ]
+      }
+    ]
+  }
+}

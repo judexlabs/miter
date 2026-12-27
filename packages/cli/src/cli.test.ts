@@ -377,4 +377,107 @@ describe('miter CLI (bundled dist/cli.js)', () => {
       expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
     },
   );
+
+  it('bundles @judexlabs/miter-motion inline with zero @judexlabs/miter-lucide coupling', () => {
+    const bundle = fs.readFileSync(CLI_ENTRY, 'utf8');
+    expect(bundle).not.toMatch(/from\s+["']@judexlabs\/miter-motion/);
+    expect(bundle).not.toContain('@judexlabs/miter-lucide');
+  });
+
+  it('animates an SVG with --preset, --recipe, and --out and reports missing --pack clearly', () => {
+    const dir = makeTempDir();
+    const input = path.join(dir, 'icon.svg');
+    const out = path.join(dir, 'icon-animated.svg');
+    fs.writeFileSync(input, CLEAN_ICON_SVG, 'utf8');
+
+    const presetRes = runCli(['animate', input, '--preset', 'shake', '--out', out, '--json']);
+    expect(presetRes.status).toBe(0);
+    const presetPayload = JSON.parse(presetRes.stdout) as {
+      scopeId: string;
+      fingerprint: string;
+      diagnostics: unknown[];
+      outPath: string;
+    };
+    expect(presetPayload.scopeId).toMatch(/^m-[0-9a-f]{6}$/);
+    expect(presetPayload.fingerprint).toMatch(/^[0-9a-f]{16}$/);
+    expect(presetPayload.diagnostics).toEqual([]);
+    expect(presetPayload.outPath).toBe(out);
+    expect(fs.readFileSync(out, 'utf8')).toContain('prefers-reduced-motion');
+
+    const recipePath = path.join(dir, 'custom.json');
+    fs.writeFileSync(
+      recipePath,
+      JSON.stringify({
+        version: 1,
+        id: 'test/custom',
+        archetype: 'pop',
+        durationMs: 280,
+        tracks: [
+          {
+            part: 'root',
+            target: { kind: 'root' },
+            keyframes: [
+              { at: 0, scale: 1 },
+              { at: 0.5, scale: 1.06 },
+              { at: 1, scale: 1 },
+            ],
+          },
+        ],
+      }),
+      'utf8',
+    );
+    const recipeRes = runCli(['animate', input, '--recipe', recipePath, '--json']);
+    expect(recipeRes.status).toBe(0);
+
+    const missingPack = runCli(['animate', '--pack', 'nonexistent-pack', '--icon', 'bell'], {
+      cwd: dir,
+    });
+    expect(missingPack.status).toBe(2);
+    expect(`${missingPack.stdout}${missingPack.stderr}`).toContain(
+      '@judexlabs/miter-nonexistent-pack',
+    );
+  });
+
+  it('fails verify-motion with MTR-ENV-001 when Chrome is unavailable', () => {
+    const dir = makeTempDir();
+    const file = path.join(dir, 'clean.svg');
+    fs.writeFileSync(file, CLEAN_ICON_SVG, 'utf8');
+
+    const res = runCli(['verify-motion', file, '--json'], {
+      env: { MITER_CHROME_PATH: '/nonexistent/chrome' },
+    });
+    expect(res.status).toBe(2);
+    expect(`${res.stdout}${res.stderr}`).toContain('MTR-ENV-001');
+  });
+
+  it.skipIf(!HAS_SYSTEM_CHROME)(
+    'verifies animated SVG frames and writes filmstrip PNG via verify-motion',
+    () => {
+      const dir = makeTempDir();
+      const input = path.join(dir, 'icon.svg');
+      const animated = path.join(dir, 'animated.svg');
+      const filmstrip = path.join(dir, 'filmstrip.png');
+      fs.writeFileSync(input, CLEAN_ICON_SVG, 'utf8');
+
+      const animRes = runCli(['animate', input, '--preset', 'pop', '--out', animated]);
+      expect(animRes.status).toBe(0);
+
+      const verifyRes = runCli(
+        ['verify-motion', animated, '--frames', '5', '--filmstrip-png', filmstrip, '--json'],
+        { env: { MITER_CHROME_PATH: SYSTEM_CHROME } },
+      );
+      expect(verifyRes.status).toBe(0);
+      const report = JSON.parse(verifyRes.stdout) as {
+        ok: boolean;
+        animationCount: number;
+        diagnostics: unknown[];
+        filmstripPath?: string;
+      };
+      expect(report.ok).toBe(true);
+      expect(report.animationCount).toBe(1);
+      expect(report.diagnostics).toEqual([]);
+      expect(report.filmstripPath).toBe(filmstrip);
+      expect(fs.readFileSync(filmstrip).subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+    },
+  );
 });

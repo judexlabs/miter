@@ -1,4 +1,6 @@
 import cliPackageJson from '../../../../packages/cli/package.json' with { type: 'json' };
+import lucidePackageJson from '../../../../packages/lucide/package.json' with { type: 'json' };
+import motionPackageJson from '../../../../packages/motion/package.json' with { type: 'json' };
 import rawCatalog from '../../../../specs/dist/catalog.json' with { type: 'json' };
 
 type MiterCategory = 'core' | 'motion' | 'diagram';
@@ -167,7 +169,15 @@ const PROFILES: readonly MiterProfileMeta[] = [
   },
 ] as const;
 
-const CLI_SUBCOMMANDS = ['check', 'fix', 'inspect', 'explain', 'mcp'] as const;
+const CLI_SUBCOMMANDS = [
+  'check',
+  'fix',
+  'inspect',
+  'explain',
+  'animate',
+  'verify-motion',
+  'mcp',
+] as const;
 
 const MCP_TOOLS: readonly MiterMcpTool[] = [
   {
@@ -193,6 +203,16 @@ const MCP_TOOLS: readonly MiterMcpTool[] = [
   {
     name: 'miter_list_rules',
     description: 'List Miter rules filtered optionally by profile, category, or layer.',
+  },
+  {
+    name: 'miter_animate',
+    description:
+      'Compile a pure-SVG animation into an SVG file, inline SVG string, or user-installed icon pack entry using a universal preset or MotionRecipe v1, then verify static icon compliance.',
+  },
+  {
+    name: 'miter_verify_motion',
+    description:
+      'Scrub an animated SVG across sampled Web Animations timestamps in local Chrome to detect missing animations, mid-motion viewBox clipping, and no-op keyframes, with optional filmstrip PNG capture.',
   },
 ] as const;
 
@@ -241,6 +261,8 @@ export function formatRuleSeverity(rule: MiterRule): string {
 
 export const MITER_SITE_DATA = {
   cliVersion: resolveCliVersion(),
+  motionVersion: motionPackageJson.version.trim(),
+  lucideVersion: lucidePackageJson.version.trim(),
   packageName: '@judexlabs/miter' as const,
   rules: RULES,
   profiles: PROFILES,

@@ -11,6 +11,7 @@ export default defineConfig({
       'src/session.ts',
       'src/geometry.ts',
       'src/inspect.ts',
+      'src/motion-verify.ts',
     ],
     format: ['esm'],
     target: 'es2023',

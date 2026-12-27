@@ -11,20 +11,24 @@
 ## Repository Layout
 
 - `packages/core` (`@judexlabs/miter-core`, `"private": true`) — zero-browser AST/CSS/path parsing, 20 rule implementations, safe `--fix`, and embedded compiled catalog.
-- `packages/renderer` (`@judexlabs/miter-renderer`, `"private": true`) — Node 24+ native WebSocket CDP driver for local Chrome/Chromium, real `getBBox()`/`getScreenCTM()`/`getPointAtLength()` geometry probes, and PNG capture.
-- `packages/cli` (`@judexlabs/miter`) — single published npm package bundling `core` and `renderer` (`miter` CLI + stdio MCP server).
+- `packages/renderer` (`@judexlabs/miter-renderer`, `"private": true`) — Node 24+ native WebSocket CDP driver for local Chrome/Chromium, real `getBBox()`/`getScreenCTM()`/`getPointAtLength()` geometry probes, multi-frame Web Animations verifier (`motion-verify.ts`), and PNG / filmstrip capture.
+- `packages/motion` (`@judexlabs/miter-motion`, public) — zero-dependency, runtime-neutral declarative `MotionRecipe` v1 protocol, analytic spring-to-CSS `linear(...)` solver, geometry fingerprinter, 10 universal presets, and pure-SVG animation compiler.
+- `packages/lucide` (`@judexlabs/miter-lucide`, public, `MIT AND ISC`) — standalone curated pure-SVG animated Lucide icon pack (32 verified icons across 7 archetypes), compiled from pinned `lucide-static` devDependency via `scripts/build-lucide.ts`.
+- `packages/cli` (`@judexlabs/miter`, public) — icon-pack-agnostic published npm package bundling `core`, `renderer`, and `motion` (`miter` CLI with 7 subcommands + 7-tool stdio MCP server; resolves optional `@judexlabs/miter-<pack>` packages dynamically via `--pack`).
 - `specs/rules/{core,motion,diagram}/*.md` — canonical rule source of truth (YAML frontmatter + ordered H2 sections).
 - `specs/fixtures/{core,motion,diagram}/<slug>/` — mandatory `pass*.svg` and `fail*.svg` fixtures for every active rule.
 - `specs/dist/catalog.json` — deterministic compiled rule catalog (generated; never hand-edit).
 - `plugins/miter/skills/svg-craft/` — generated `agentskills.io` Craft Skill compiled from `specs/` (never hand-edit).
-- `apps/site` (`@judexlabs/miter-site`, `"private": true`) — standalone bilingual product and documentation site for `miter.judexlabs.com` (Cloudflare Worker `judexlabs-miter`), reading same-repo `specs/dist/catalog.json` and `packages/cli/package.json`.
+- `plugins/miter/skills/icon-motion/` — AI choreography & multi-frame Chrome verification Craft Skill.
+- `apps/site` (`@judexlabs/miter-site`, `"private": true`) — standalone bilingual product, docs, and interactive `/icons` gallery site for `miter.judexlabs.com` (Cloudflare Worker `judexlabs-miter`), reading same-repo `specs/dist/catalog.json`, `packages/lucide/src/generated/manifest.json`, and workspace `@judexlabs/miter-motion`.
 - `scripts/build-specs.ts` — zero-dependency spec validator & compiler (`node scripts/build-specs.ts [--check]`).
+- `scripts/build-lucide.ts` — deterministic Lucide recipe compiler, hash-drift guard, and static `icon` rule gate (`node scripts/build-lucide.ts [--check]`).
 
 ## Public Hygiene & Security Boundaries
 
 - **Strictly self-contained:** never add relative `file:../` dependencies, sibling workspace overrides, or references to private repositories or internal domains.
 - **No secrets or machine paths:** never commit API keys, tokens, `.env*` files (except `.env.example`), pairing configs, or local absolute filesystem paths.
-- **No generated-artifact drift:** never hand-edit `specs/dist/catalog.json` or `plugins/miter/skills/svg-craft/**`; edit `specs/rules/**` and run `node scripts/build-specs.ts`.
+- **No generated-artifact drift:** never hand-edit `specs/dist/catalog.json`, `plugins/miter/skills/svg-craft/**`, `packages/lucide/src/generated/**`, or `packages/lucide/svg/**`; edit `specs/rules/**` (`pnpm specs:build`) or `packages/lucide/recipes/*.json` (`pnpm icons:build`).
 - **Keep modules concise:** follow `@judexlabs/remand-lint/oxlint/all` (`max-exports-per-module <= 6`, modules `< 500` lines), import test helpers from `'vite-plus/test'`, and use zero test doubles (`vi.fn`, `vi.spyOn`, `vi.mock`).
 - **Pre-commit / pre-push review:** inspect `git status` and `git diff` (ensure `.superpowers/` and `docs/superpowers/` are never committed) before committing or pushing.
 
@@ -36,6 +40,8 @@ Prerequisites: Node.js `>=24.0.0` and `pnpm@12.30.1`.
 pnpm install
 pnpm specs:build
 pnpm specs:check
+pnpm icons:build
+pnpm icons:check
 pnpm lint
 pnpm format
 pnpm test
@@ -56,4 +62,4 @@ pnpm site:preview
   - Build command: `pnpm site:build`
   - Deploy command: `pnpm --filter @judexlabs/miter-site exec wrangler deploy`
   - Custom domain: `miter.judexlabs.com`
-  - Watch paths: `apps/site/*`, `specs/dist/catalog.json`, `packages/cli/package.json`, `pnpm-lock.yaml`
+  - Watch paths: `apps/site/*`, `specs/dist/catalog.json`, `packages/cli/package.json`, `packages/motion/package.json`, `packages/motion/src/*`, `packages/lucide/package.json`, `packages/lucide/src/generated/manifest.json`, `pnpm-lock.yaml`

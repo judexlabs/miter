@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "plus",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "a896f1f1b2b99895",
+  "parts": {
+    "horizontal": {
+      "index": 0,
+      "tag": "path",
+      "description": "Horizontal crossbar"
+    },
+    "vertical": {
+      "index": 1,
+      "tag": "path",
+      "description": "Vertical bar"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/plus",
+    "archetype": "draw",
+    "description": "Staggered horizontal-then-vertical plus draw reveal.",
+    "trigger": "hover",
+    "durationMs": 300,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "horizontal",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "draw": 0,
+            "opacity": 0.4
+          },
+          {
+            "at": 0.2,
+            "draw": 0.1,
+            "opacity": 1
+          },
+          {
+            "at": 1,
+            "draw": 1,
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "part": "vertical",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "delayMs": 70,
+        "keyframes": [
+          {
+            "at": 0,
+            "draw": 0,
+            "opacity": 0.4
+          },
+          {
+            "at": 0.2,
+            "draw": 0.1,
+            "opacity": 1
+          },
+          {
+            "at": 1,
+            "draw": 1,
+            "opacity": 1
+          }
+        ]
+      }
+    ]
+  }
+}

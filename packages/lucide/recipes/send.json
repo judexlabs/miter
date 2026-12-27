@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "send",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "85ed33269c4db7ad",
+  "parts": {
+    "plane": {
+      "index": 0,
+      "tag": "path",
+      "description": "Paper airplane body"
+    },
+    "trail": {
+      "index": 1,
+      "tag": "path",
+      "description": "Inner fold line"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/send",
+    "archetype": "nudge",
+    "description": "Subtle up-right launch glide on the paper plane.",
+    "trigger": "hover",
+    "durationMs": 360,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "plane",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "translateY": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.45,
+            "translateX": 1.2,
+            "translateY": -1.2,
+            "scale": 0.95
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "translateY": 0,
+            "scale": 1
+          }
+        ]
+      },
+      {
+        "part": "trail",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "translateY": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.45,
+            "translateX": 1.2,
+            "translateY": -1.2,
+            "scale": 0.95
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "translateY": 0,
+            "scale": 1
+          }
+        ]
+      }
+    ]
+  }
+}

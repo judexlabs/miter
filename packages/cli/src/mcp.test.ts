@@ -78,11 +78,13 @@ describe('miter stdio MCP server (bundled dist/cli.js)', () => {
       const listed = await client.listTools();
       const names = listed.tools.map((tool) => tool.name).sort();
       expect(names).toEqual([
+        'miter_animate',
         'miter_check',
         'miter_explain_rule',
         'miter_fix',
         'miter_inspect',
         'miter_list_rules',
+        'miter_verify_motion',
       ]);
 
       const inlineCheck = await client.callTool({
@@ -218,6 +220,27 @@ describe('miter stdio MCP server (bundled dist/cli.js)', () => {
       };
       expect(listData.count).toBe(4);
       expect(listData.rules.every((r) => r.layer === 'rendered')).toBe(true);
+
+      const animated = await client.callTool({
+        name: 'miter_animate',
+        arguments: { svg: CLEAN_ICON_SVG, preset: 'shake', trigger: 'hover' },
+      });
+      expect(animated.isError).not.toBe(true);
+      const animData = animated.structuredContent as {
+        svg: string;
+        scopeId: string;
+        diagnostics: unknown[];
+      };
+      expect(animData.scopeId).toMatch(/^m-[0-9a-f]{6}$/);
+      expect(animData.diagnostics).toEqual([]);
+      expect(animData.svg).toContain('prefers-reduced-motion');
+
+      const verifyFail = await client.callTool({
+        name: 'miter_verify_motion',
+        arguments: { svg: animData.svg },
+      });
+      expect(verifyFail.isError).toBe(true);
+      expect(getText(verifyFail)).toContain('MTR-ENV-001');
     } finally {
       await client.close();
     }
@@ -258,6 +281,35 @@ describe('miter stdio MCP server (bundled dist/cli.js)', () => {
         };
         expect(checkData.environment?.chromeAvailable).toBe(true);
         expect(checkData.summary.errors).toBe(0);
+
+        const animRes = await client.callTool({
+          name: 'miter_animate',
+          arguments: { svg: CLEAN_ICON_SVG, preset: 'pop' },
+        });
+        expect(animRes.isError).not.toBe(true);
+        const animData = animRes.structuredContent as { svg: string };
+
+        const verifyRes = await client.callTool({
+          name: 'miter_verify_motion',
+          arguments: { svg: animData.svg, frames: 4, renderFilmstrip: true },
+        });
+        expect(verifyRes.isError).not.toBe(true);
+        const verifyData = verifyRes.structuredContent as {
+          ok: boolean;
+          animationCount: number;
+          diagnostics: unknown[];
+        };
+        expect(verifyData.ok).toBe(true);
+        expect(verifyData.animationCount).toBe(1);
+        expect(verifyData.diagnostics).toEqual([]);
+        const blocks = (verifyRes.content ?? []) as Array<{
+          type: string;
+          mimeType?: string;
+          data?: string;
+        }>;
+        const imageBlock = blocks.find((block) => block.type === 'image');
+        expect(imageBlock?.mimeType).toBe('image/png');
+        expect((imageBlock?.data ?? '').length).toBeGreaterThan(100);
       } finally {
         await client.close();
       }

@@ -1,14 +1,15 @@
 ---
 title: MCP 与 Agent 技能
-description: 将 Miter 的 5 个 stdio MCP 工具、热复用 Chrome 会话池、svg-craft 创作技能与 miter 验证技能接入编码 Agent。
+description: 将 Miter 的 7 个 stdio MCP 工具、热复用 Chrome 会话池、svg-craft 创作技能、icon-motion 动效技能与 miter 验证技能接入编码 Agent。
 ---
 
-Miter 随 5 工具 stdio MCP 服务（`miter mcp`）一并提供两个互补的 `agentskills.io` 技能：
+Miter 随 7 工具 stdio MCP 服务（`miter mcp`）一并提供三个互补的 `agentskills.io` 技能：
 
 - `svg-craft`（创作工艺技能）：由 `scripts/build-specs.ts` 从 `specs/rules/**` 确定性编译生成，帮助 Agent 在首轮生成即遵循几何、动效与 Camo 安全不变量。
+- `icon-motion`（图标动效编排技能）：引导 Agent 检查图元 `getBBox()`、编写 `MotionRecipe` v1、调用 `miter_animate` 编译并通过 `miter_verify_motion` 审查多帧拼图 PNG。
 - `miter`（工具验证技能）：引导 Agent 走通闭环流程：选择预设、运行 `miter_check`、预览安全修复 `miter_fix`、使用 `miter_inspect` 查看渲染包围盒、解释规则并重新校验。
 
-## 5 个 MCP 工具
+## 7 个 MCP 工具
 
 | 工具 | 参数 | 行为 |
 | --- | --- | --- |
@@ -17,6 +18,8 @@ Miter 随 5 工具 stdio MCP 服务（`miter mcp`）一并提供两个互补的 
 | `miter_inspect` | `path` 或 `svg`、`profile?`、`configPath?` | 启动或复用热 Chrome 会话，返回 `schemaVersion: 1`、`viewBox`、`elements`、`defsIds` 与 `resolvedFonts`。 |
 | `miter_explain_rule` | `ruleId` | 返回编译后的 `Summary`、`Why`、`Implement & Fix`、`Do NOT` 与 `Standards` 元数据。 |
 | `miter_list_rules` | `profile?`、`category?`（`core` \| `motion` \| `diagram`）、`layer?`（`static` \| `rendered`） | 列出匹配筛选条件的激活规则。 |
+| `miter_animate` | `path`/`svg` 或 `pack`+`icon`、`preset?`、`recipe?`、`trigger?`、`write?` | 使用通用预设、`MotionRecipe` v1 或用户已安装的 `@judexlabs/miter-<pack>` 编译纯 SVG 动效并执行静态图标合规校验。 |
+| `miter_verify_motion` | `path` 或 `svg`、`frames?`、`tolerance?`、`renderFilmstrip?`、`filmstripOut?` | 在本地 Chrome 中拨动 CSS Web Animations 采样时间戳，检测缺动画/越界裁切/空转，并可选返回或保存多帧拼图 PNG。 |
 
 调用 `miter_check`、`miter_fix` 与 `miter_inspect` 时，必须且只能提供 `path` 或内联 `svg` 之一。
 

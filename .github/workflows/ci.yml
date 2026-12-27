@@ -37,6 +37,12 @@ jobs:
       - name: Verify spec compilation (zero drift)
         run: node scripts/build-specs.ts --check
 
+      - name: Build core and motion packages
+        run: pnpm --filter @judexlabs/miter-core build && pnpm --filter @judexlabs/miter-motion build
+
+      - name: Verify Lucide icon pack compilation (zero drift)
+        run: node scripts/build-lucide.ts --check
+
       - name: Build packages
         run: pnpm build
 
@@ -46,8 +52,11 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      - name: Dry-run package tarball
-        run: pnpm --filter @judexlabs/miter pack --dry-run
+      - name: Dry-run package tarballs
+        run: |
+          pnpm --filter @judexlabs/miter-motion pack --dry-run
+          pnpm --filter @judexlabs/miter-lucide pack --dry-run
+          pnpm --filter @judexlabs/miter pack --dry-run
 
   site:
     runs-on: ubuntu-latest

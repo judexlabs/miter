@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "sparkles",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "760a3649c5903ec7",
+  "parts": {
+    "main-star": {
+      "index": 0,
+      "tag": "path",
+      "description": "Primary four-point sparkle"
+    },
+    "plus-v": {
+      "index": 1,
+      "tag": "path",
+      "description": "Upper-right vertical glint"
+    },
+    "plus-h": {
+      "index": 2,
+      "tag": "path",
+      "description": "Upper-right horizontal glint"
+    },
+    "dot": {
+      "index": 3,
+      "tag": "circle",
+      "description": "Lower-left accent dot"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/sparkles",
+    "archetype": "pop",
+    "description": "Main sparkle pops while satellite glints twinkle in stagger.",
+    "trigger": "hover",
+    "durationMs": 460,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "main-star",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "scale": 1,
+            "rotate": 0
+          },
+          {
+            "at": 0.45,
+            "scale": 1.06,
+            "rotate": 6
+          },
+          {
+            "at": 1,
+            "scale": 1,
+            "rotate": 0
+          }
+        ]
+      },
+      {
+        "part": "plus-v",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "origin": "center",
+        "delayMs": 70,
+        "keyframes": [
+          {
+            "at": 0,
+            "opacity": 1,
+            "scale": 1
+          },
+          {
+            "at": 0.45,
+            "opacity": 0.35,
+            "scale": 0.7
+          },
+          {
+            "at": 1,
+            "opacity": 1,
+            "scale": 1
+          }
+        ]
+      },
+      {
+        "part": "plus-h",
+        "target": {
+          "kind": "index",
+          "index": 2,
+          "tag": "path"
+        },
+        "origin": "center",
+        "delayMs": 70,
+        "keyframes": [
+          {
+            "at": 0,
+            "opacity": 1,
+            "scale": 1
+          },
+          {
+            "at": 0.45,
+            "opacity": 0.35,
+            "scale": 0.7
+          },
+          {
+            "at": 1,
+            "opacity": 1,
+            "scale": 1
+          }
+        ]
+      },
+      {
+        "part": "dot",
+        "target": {
+          "kind": "index",
+          "index": 3,
+          "tag": "circle"
+        },
+        "origin": "center",
+        "delayMs": 130,
+        "keyframes": [
+          {
+            "at": 0,
+            "opacity": 1,
+            "scale": 1
+          },
+          {
+            "at": 0.45,
+            "opacity": 0.35,
+            "scale": 1.25
+          },
+          {
+            "at": 1,
+            "opacity": 1,
+            "scale": 1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "loader-circle",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "cd2ca3687d1f27ac",
+  "parts": {
+    "spinner": {
+      "index": 0,
+      "tag": "path",
+      "description": "Circular spinner arc"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/loader-circle",
+    "archetype": "ambient",
+    "description": "Ambient continuous spinner arc rotated on canvas center.",
+    "trigger": "ambient",
+    "durationMs": 900,
+    "ease": "linear",
+    "iterations": "infinite",
+    "tracks": [
+      {
+        "part": "spinner",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 360
+          }
+        ]
+      }
+    ]
+  }
+}

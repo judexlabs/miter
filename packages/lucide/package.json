@@ -1,0 +1,222 @@
+{
+  "name": "@judexlabs/miter-lucide",
+  "version": "0.1.0",
+  "description": "Curated, Miter-verified pure-SVG animated Lucide icons powered by @judexlabs/miter-motion.",
+  "keywords": [
+    "animated-icons",
+    "icons",
+    "lucide",
+    "miter",
+    "motion",
+    "svg"
+  ],
+  "homepage": "https://miter.judexlabs.com/icons",
+  "bugs": {
+    "url": "https://github.com/judexlabs/miter/issues"
+  },
+  "license": "MIT AND ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/judexlabs/miter.git",
+    "directory": "packages/lucide"
+  },
+  "files": [
+    "dist",
+    "svg",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./arrow-right": {
+      "types": "./dist/generated/icons/arrow-right.d.ts",
+      "import": "./dist/generated/icons/arrow-right.js"
+    },
+    "./arrow-up-right": {
+      "types": "./dist/generated/icons/arrow-up-right.d.ts",
+      "import": "./dist/generated/icons/arrow-up-right.js"
+    },
+    "./bell": {
+      "types": "./dist/generated/icons/bell.d.ts",
+      "import": "./dist/generated/icons/bell.js"
+    },
+    "./check": {
+      "types": "./dist/generated/icons/check.d.ts",
+      "import": "./dist/generated/icons/check.js"
+    },
+    "./check-check": {
+      "types": "./dist/generated/icons/check-check.d.ts",
+      "import": "./dist/generated/icons/check-check.js"
+    },
+    "./chevron-down": {
+      "types": "./dist/generated/icons/chevron-down.d.ts",
+      "import": "./dist/generated/icons/chevron-down.js"
+    },
+    "./compass": {
+      "types": "./dist/generated/icons/compass.d.ts",
+      "import": "./dist/generated/icons/compass.js"
+    },
+    "./copy": {
+      "types": "./dist/generated/icons/copy.d.ts",
+      "import": "./dist/generated/icons/copy.js"
+    },
+    "./download": {
+      "types": "./dist/generated/icons/download.d.ts",
+      "import": "./dist/generated/icons/download.js"
+    },
+    "./external-link": {
+      "types": "./dist/generated/icons/external-link.d.ts",
+      "import": "./dist/generated/icons/external-link.js"
+    },
+    "./eye": {
+      "types": "./dist/generated/icons/eye.d.ts",
+      "import": "./dist/generated/icons/eye.js"
+    },
+    "./folder-open": {
+      "types": "./dist/generated/icons/folder-open.d.ts",
+      "import": "./dist/generated/icons/folder-open.js"
+    },
+    "./heart": {
+      "types": "./dist/generated/icons/heart.d.ts",
+      "import": "./dist/generated/icons/heart.js"
+    },
+    "./loader-circle": {
+      "types": "./dist/generated/icons/loader-circle.d.ts",
+      "import": "./dist/generated/icons/loader-circle.js"
+    },
+    "./lock": {
+      "types": "./dist/generated/icons/lock.d.ts",
+      "import": "./dist/generated/icons/lock.js"
+    },
+    "./lock-open": {
+      "types": "./dist/generated/icons/lock-open.d.ts",
+      "import": "./dist/generated/icons/lock-open.js"
+    },
+    "./mail": {
+      "types": "./dist/generated/icons/mail.d.ts",
+      "import": "./dist/generated/icons/mail.js"
+    },
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json",
+    "./pen-line": {
+      "types": "./dist/generated/icons/pen-line.d.ts",
+      "import": "./dist/generated/icons/pen-line.js"
+    },
+    "./plus": {
+      "types": "./dist/generated/icons/plus.d.ts",
+      "import": "./dist/generated/icons/plus.js"
+    },
+    "./refresh-cw": {
+      "types": "./dist/generated/icons/refresh-cw.d.ts",
+      "import": "./dist/generated/icons/refresh-cw.js"
+    },
+    "./search": {
+      "types": "./dist/generated/icons/search.d.ts",
+      "import": "./dist/generated/icons/search.js"
+    },
+    "./send": {
+      "types": "./dist/generated/icons/send.d.ts",
+      "import": "./dist/generated/icons/send.js"
+    },
+    "./settings": {
+      "types": "./dist/generated/icons/settings.d.ts",
+      "import": "./dist/generated/icons/settings.js"
+    },
+    "./sliders-horizontal": {
+      "types": "./dist/generated/icons/sliders-horizontal.d.ts",
+      "import": "./dist/generated/icons/sliders-horizontal.js"
+    },
+    "./sparkles": {
+      "types": "./dist/generated/icons/sparkles.d.ts",
+      "import": "./dist/generated/icons/sparkles.js"
+    },
+    "./star": {
+      "types": "./dist/generated/icons/star.d.ts",
+      "import": "./dist/generated/icons/star.js"
+    },
+    "./sun": {
+      "types": "./dist/generated/icons/sun.d.ts",
+      "import": "./dist/generated/icons/sun.js"
+    },
+    "./svg/arrow-right.svg": "./svg/arrow-right.svg",
+    "./svg/arrow-up-right.svg": "./svg/arrow-up-right.svg",
+    "./svg/bell.svg": "./svg/bell.svg",
+    "./svg/check-check.svg": "./svg/check-check.svg",
+    "./svg/check.svg": "./svg/check.svg",
+    "./svg/chevron-down.svg": "./svg/chevron-down.svg",
+    "./svg/compass.svg": "./svg/compass.svg",
+    "./svg/copy.svg": "./svg/copy.svg",
+    "./svg/download.svg": "./svg/download.svg",
+    "./svg/external-link.svg": "./svg/external-link.svg",
+    "./svg/eye.svg": "./svg/eye.svg",
+    "./svg/folder-open.svg": "./svg/folder-open.svg",
+    "./svg/heart.svg": "./svg/heart.svg",
+    "./svg/loader-circle.svg": "./svg/loader-circle.svg",
+    "./svg/lock-open.svg": "./svg/lock-open.svg",
+    "./svg/lock.svg": "./svg/lock.svg",
+    "./svg/mail.svg": "./svg/mail.svg",
+    "./svg/pen-line.svg": "./svg/pen-line.svg",
+    "./svg/plus.svg": "./svg/plus.svg",
+    "./svg/refresh-cw.svg": "./svg/refresh-cw.svg",
+    "./svg/search.svg": "./svg/search.svg",
+    "./svg/send.svg": "./svg/send.svg",
+    "./svg/settings.svg": "./svg/settings.svg",
+    "./svg/sliders-horizontal.svg": "./svg/sliders-horizontal.svg",
+    "./svg/sparkles.svg": "./svg/sparkles.svg",
+    "./svg/star.svg": "./svg/star.svg",
+    "./svg/sun.svg": "./svg/sun.svg",
+    "./svg/thumbs-up.svg": "./svg/thumbs-up.svg",
+    "./svg/trash.svg": "./svg/trash.svg",
+    "./svg/upload.svg": "./svg/upload.svg",
+    "./svg/volume-2.svg": "./svg/volume-2.svg",
+    "./svg/x.svg": "./svg/x.svg",
+    "./thumbs-up": {
+      "types": "./dist/generated/icons/thumbs-up.d.ts",
+      "import": "./dist/generated/icons/thumbs-up.js"
+    },
+    "./trash": {
+      "types": "./dist/generated/icons/trash.d.ts",
+      "import": "./dist/generated/icons/trash.js"
+    },
+    "./trash-2": {
+      "types": "./dist/generated/icons/trash.d.ts",
+      "import": "./dist/generated/icons/trash.js"
+    },
+    "./upload": {
+      "types": "./dist/generated/icons/upload.d.ts",
+      "import": "./dist/generated/icons/upload.js"
+    },
+    "./volume-2": {
+      "types": "./dist/generated/icons/volume-2.d.ts",
+      "import": "./dist/generated/icons/volume-2.js"
+    },
+    "./x": {
+      "types": "./dist/generated/icons/x.d.ts",
+      "import": "./dist/generated/icons/x.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@judexlabs/miter-motion": "workspace:^"
+  },
+  "devDependencies": {
+    "lucide-static": "1.96.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

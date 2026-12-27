@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import packageJson from '../package.json' with { type: 'json' };
+import { runAnimate } from './commands/animate.js';
 import { runCheck } from './commands/check.js';
 import { runExplain } from './commands/explain.js';
 import { runFix } from './commands/fix.js';
 import { runInspect } from './commands/inspect.js';
+import { runVerifyMotion } from './commands/verify-motion.js';
 import { runMcpServer } from './mcp/server.js';
 
 const USAGE = [
@@ -13,6 +15,8 @@ const USAGE = [
   '  miter check <paths...> [options]',
   '  miter fix <paths...> [options]',
   '  miter inspect <file> [options]',
+  '  miter animate [file] [options]',
+  '  miter verify-motion <file> [options]',
   '  miter explain <rule-id>',
   '  miter mcp',
 ].join('\n');
@@ -41,6 +45,12 @@ async function main(): Promise<void> {
       return;
     case 'inspect':
       process.exitCode = await runInspect(rest);
+      return;
+    case 'animate':
+      process.exitCode = await runAnimate(rest);
+      return;
+    case 'verify-motion':
+      process.exitCode = await runVerifyMotion(rest);
       return;
     case 'explain':
       process.exitCode = runExplain(rest);

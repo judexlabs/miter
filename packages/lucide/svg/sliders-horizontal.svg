@@ -1,0 +1,98 @@
+<svg
+  class="lucide lucide-sliders-horizontal"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ focusable="false" aria-hidden="true" data-miter-scope="m-d045e9">
+<style data-miter-motion="">
+  svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-top"] { transform-box: fill-box; transform-origin: center; }
+  svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-mid"] { transform-box: fill-box; transform-origin: center; }
+  svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-bottom"] { transform-box: fill-box; transform-origin: center; }
+  @keyframes m-d045e9-knob-top-0 {
+    0% { transform: translate(0px, 0px); }
+    45% { transform: translate(-1.4px, 0px); }
+    100% { transform: translate(0px, 0px); }
+  }
+  @keyframes m-d045e9-knob-mid-1 {
+    0% { transform: translate(0px, 0px); }
+    45% { transform: translate(1.6px, 0px); }
+    100% { transform: translate(0px, 0px); }
+  }
+  @keyframes m-d045e9-knob-bottom-2 {
+    0% { transform: translate(0px, 0px); }
+    45% { transform: translate(-1.3px, 0px); }
+    100% { transform: translate(0px, 0px); }
+  }
+  svg[data-miter-scope="m-d045e9"]:hover [data-miter-part="knob-top"],
+  svg[data-miter-scope="m-d045e9"]:focus-visible [data-miter-part="knob-top"],
+  svg[data-miter-scope="m-d045e9"][data-state="active"] [data-miter-part="knob-top"],
+  .miter-trigger:hover svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-top"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-top"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-top"] {
+    transform-box: fill-box;
+    animation: m-d045e9-knob-top-0 420ms linear(0, 0.052, 0.168, 0.305, 0.44, 0.56, 0.663, 0.747, 0.813, 0.864, 0.903, 0.931, 0.952, 0.967, 0.978, 0.986, 0.991, 0.994, 0.997, 0.998, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-d045e9"]:hover [data-miter-part="knob-mid"],
+  svg[data-miter-scope="m-d045e9"]:focus-visible [data-miter-part="knob-mid"],
+  svg[data-miter-scope="m-d045e9"][data-state="active"] [data-miter-part="knob-mid"],
+  .miter-trigger:hover svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-mid"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-mid"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-mid"] {
+    transform-box: fill-box;
+    animation: m-d045e9-knob-mid-1 420ms linear(0, 0.052, 0.168, 0.305, 0.44, 0.56, 0.663, 0.747, 0.813, 0.864, 0.903, 0.931, 0.952, 0.967, 0.978, 0.986, 0.991, 0.994, 0.997, 0.998, 1) 50ms 1 both;
+  }
+  svg[data-miter-scope="m-d045e9"]:hover [data-miter-part="knob-bottom"],
+  svg[data-miter-scope="m-d045e9"]:focus-visible [data-miter-part="knob-bottom"],
+  svg[data-miter-scope="m-d045e9"][data-state="active"] [data-miter-part="knob-bottom"],
+  .miter-trigger:hover svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-bottom"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-bottom"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-bottom"] {
+    transform-box: fill-box;
+    animation: m-d045e9-knob-bottom-2 420ms linear(0, 0.052, 0.168, 0.305, 0.44, 0.56, 0.663, 0.747, 0.813, 0.864, 0.903, 0.931, 0.952, 0.967, 0.978, 0.986, 0.991, 0.994, 0.997, 0.998, 1) 90ms 1 both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-top"],
+    svg[data-miter-scope="m-d045e9"]:hover [data-miter-part="knob-top"],
+    svg[data-miter-scope="m-d045e9"]:focus-visible [data-miter-part="knob-top"],
+    svg[data-miter-scope="m-d045e9"][data-state="active"] [data-miter-part="knob-top"],
+    .miter-trigger:hover svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-top"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-top"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-top"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-mid"],
+    svg[data-miter-scope="m-d045e9"]:hover [data-miter-part="knob-mid"],
+    svg[data-miter-scope="m-d045e9"]:focus-visible [data-miter-part="knob-mid"],
+    svg[data-miter-scope="m-d045e9"][data-state="active"] [data-miter-part="knob-mid"],
+    .miter-trigger:hover svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-mid"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-mid"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-mid"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-bottom"],
+    svg[data-miter-scope="m-d045e9"]:hover [data-miter-part="knob-bottom"],
+    svg[data-miter-scope="m-d045e9"]:focus-visible [data-miter-part="knob-bottom"],
+    svg[data-miter-scope="m-d045e9"][data-state="active"] [data-miter-part="knob-bottom"],
+    .miter-trigger:hover svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-bottom"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-bottom"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-d045e9"] [data-miter-part="knob-bottom"] {
+      animation: none; transition: none;
+    }
+  }
+</style>
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4"  data-miter-part="knob-top"/>
+  <path d="M16 17v4"  data-miter-part="knob-bottom"/>
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4"  data-miter-part="knob-mid"/>
+  <path d="M8 12H3" />
+</svg>

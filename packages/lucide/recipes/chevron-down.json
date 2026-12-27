@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "chevron-down",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "68f64a852310e468",
+  "parts": {
+    "chevron": {
+      "index": 0,
+      "tag": "path",
+      "description": "Downward chevron"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/chevron-down",
+    "archetype": "nudge",
+    "description": "Crisp downward nudge with soft rebound.",
+    "trigger": "hover",
+    "durationMs": 320,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "chevron",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.45,
+            "translateY": 1.9
+          },
+          {
+            "at": 0.8,
+            "translateY": -0.3
+          },
+          {
+            "at": 1,
+            "translateY": 0
+          }
+        ]
+      }
+    ]
+  }
+}

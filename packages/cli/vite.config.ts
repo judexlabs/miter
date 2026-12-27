@@ -39,7 +39,7 @@ export default defineConfig({
     clean: true,
     fixedExtension: false,
     deps: {
-      alwaysBundle: [/^@judexlabs\/miter-(core|renderer)(\/.*)?$/],
+      alwaysBundle: [/^@judexlabs\/miter-(core|renderer|motion)(\/.*)?$/],
     },
     hooks: {
       'build:done'() {

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "thumbs-up",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "b5151f4e231b8eb7",
+  "parts": {
+    "hand": {
+      "index": 0,
+      "tag": "path",
+      "description": "Thumb and hand silhouette"
+    },
+    "cuff": {
+      "index": 1,
+      "tag": "path",
+      "description": "Vertical cuff divider"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/thumbs-up",
+    "archetype": "pop",
+    "description": "Energetic upward wrist tilt and settle.",
+    "trigger": "hover",
+    "durationMs": 420,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "hand",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "origin": {
+          "x": 0.2,
+          "y": 0.85
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.4,
+            "rotate": -8,
+            "translateY": -0.9
+          },
+          {
+            "at": 0.75,
+            "rotate": 3,
+            "translateY": 0.2
+          },
+          {
+            "at": 1,
+            "rotate": 0,
+            "translateY": 0
+          }
+        ]
+      }
+    ]
+  }
+}

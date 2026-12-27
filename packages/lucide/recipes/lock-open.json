@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "lock-open",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "3b3df9d5490580a4",
+  "parts": {
+    "body": {
+      "index": 0,
+      "tag": "rect",
+      "description": "Padlock body"
+    },
+    "shackle": {
+      "index": 1,
+      "tag": "path",
+      "description": "Unlocked shackle arch"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/lock-open",
+    "archetype": "swing",
+    "description": "Unlocked shackle springs upward with a slight pivot tilt.",
+    "trigger": "hover",
+    "durationMs": 440,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "shackle",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "origin": {
+          "x": 0.1,
+          "y": 1
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.45,
+            "translateY": -1.2,
+            "rotate": -8
+          },
+          {
+            "at": 1,
+            "translateY": 0,
+            "rotate": 0
+          }
+        ]
+      },
+      {
+        "part": "body",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "rect"
+        },
+        "origin": "center",
+        "delayMs": 30,
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.45,
+            "rotate": 2
+          },
+          {
+            "at": 1,
+            "rotate": 0
+          }
+        ]
+      }
+    ]
+  }
+}

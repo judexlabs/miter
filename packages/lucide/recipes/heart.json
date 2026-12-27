@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "heart",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "982423a6c1985ec0",
+  "parts": {
+    "heart": {
+      "index": 0,
+      "tag": "path",
+      "description": "Heart outline"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/heart",
+    "archetype": "pop",
+    "description": "Subtle tactile double-beat heart pulse.",
+    "trigger": "hover",
+    "durationMs": 480,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "heart",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.25,
+            "scale": 1.1
+          },
+          {
+            "at": 0.5,
+            "scale": 0.96
+          },
+          {
+            "at": 0.72,
+            "scale": 1.06
+          },
+          {
+            "at": 1,
+            "scale": 1
+          }
+        ]
+      }
+    ]
+  }
+}

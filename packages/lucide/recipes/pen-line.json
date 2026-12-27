@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "pen-line",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "05f7c748b6e76110",
+  "parts": {
+    "line": {
+      "index": 0,
+      "tag": "path",
+      "description": "Baseline writing stroke"
+    },
+    "pen": {
+      "index": 1,
+      "tag": "path",
+      "description": "Diagonal pen body"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/pen-line",
+    "archetype": "draw",
+    "description": "Pen nib gestures while the baseline stroke draws in.",
+    "trigger": "hover",
+    "durationMs": 440,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "line",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "delayMs": 40,
+        "keyframes": [
+          {
+            "at": 0,
+            "draw": 0,
+            "opacity": 0.4
+          },
+          {
+            "at": 0.2,
+            "draw": 0.12,
+            "opacity": 1
+          },
+          {
+            "at": 1,
+            "draw": 1,
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "part": "pen",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "origin": {
+          "x": 0.12,
+          "y": 0.88
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "translateY": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.35,
+            "translateX": 0.9,
+            "translateY": -0.6,
+            "rotate": -4
+          },
+          {
+            "at": 0.7,
+            "translateX": -0.25,
+            "translateY": 0.15,
+            "rotate": 2
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "translateY": 0,
+            "rotate": 0
+          }
+        ]
+      }
+    ]
+  }
+}

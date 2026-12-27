@@ -112,10 +112,11 @@ describe('plugin and documentation contracts', () => {
     expect(lines.length).toBeLessThanOrEqual(12);
   });
 
-  it('ensures both svg-craft and miter skills satisfy agentskills.io frontmatter and <= 250 lines', () => {
+  it('ensures svg-craft, miter, and icon-motion skills satisfy agentskills.io frontmatter and <= 250 lines', () => {
     const skills = [
       { name: 'svg-craft', relPath: 'plugins/miter/skills/svg-craft/SKILL.md' },
       { name: 'miter', relPath: 'plugins/miter/skills/miter/SKILL.md' },
+      { name: 'icon-motion', relPath: 'plugins/miter/skills/icon-motion/SKILL.md' },
     ];
 
     for (const skill of skills) {
@@ -177,6 +178,10 @@ describe('plugin and documentation contracts', () => {
       'package.json',
       'packages/core/package.json',
       'packages/renderer/package.json',
+      'packages/motion/package.json',
+      'packages/motion/README.md',
+      'packages/lucide/package.json',
+      'packages/lucide/README.md',
       'packages/cli/package.json',
       'packages/cli/README.md',
       '.github/workflows/ci.yml',

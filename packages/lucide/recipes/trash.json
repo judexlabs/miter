@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "trash",
+  "aliases": ["trash-2"],
+  "lucideVersion": "1.96.0",
+  "geometryHash": "7369e213164c3a1f",
+  "parts": {
+    "slat-left": {
+      "index": 0,
+      "tag": "path",
+      "description": "Left inner vertical rib"
+    },
+    "slat-right": {
+      "index": 1,
+      "tag": "path",
+      "description": "Right inner vertical rib"
+    },
+    "bin": {
+      "index": 2,
+      "tag": "path",
+      "description": "Trash container body"
+    },
+    "lid": {
+      "index": 3,
+      "tag": "path",
+      "description": "Top lid rim"
+    },
+    "handle": {
+      "index": 4,
+      "tag": "path",
+      "description": "Top lid handle"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/trash",
+    "archetype": "swing",
+    "description": "Lid lifts and hinges open while the bin body stays grounded.",
+    "trigger": "hover",
+    "durationMs": 440,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "lid",
+        "target": {
+          "kind": "index",
+          "index": 3,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 4.5,
+          "y": 6,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.45,
+            "translateY": -0.7,
+            "rotate": -7
+          },
+          {
+            "at": 1,
+            "translateY": 0,
+            "rotate": 0
+          }
+        ]
+      },
+      {
+        "part": "handle",
+        "target": {
+          "kind": "index",
+          "index": 4,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 4.5,
+          "y": 6,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.45,
+            "translateY": -0.7,
+            "rotate": -7
+          },
+          {
+            "at": 1,
+            "translateY": 0,
+            "rotate": 0
+          }
+        ]
+      },
+      {
+        "part": "bin",
+        "target": {
+          "kind": "index",
+          "index": 2,
+          "tag": "path"
+        },
+        "origin": "bottom",
+        "keyframes": [
+          {
+            "at": 0,
+            "scaleY": 1
+          },
+          {
+            "at": 0.45,
+            "scaleY": 0.97
+          },
+          {
+            "at": 1,
+            "scaleY": 1
+          }
+        ]
+      }
+    ]
+  }
+}

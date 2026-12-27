@@ -134,7 +134,7 @@ describe('MDX components', () => {
     expect(container.textContent).toContain('16');
     expect(container.textContent).toContain('4');
     expect(container.textContent).toContain('6');
-    expect(container.textContent).toContain('5');
+    expect(container.textContent).toContain('7');
   });
 
   it('renders RuleIndexTable with 20 rows, localized headers, anchors, and explicit profileSeverities divergence', () => {

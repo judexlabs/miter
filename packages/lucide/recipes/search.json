@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "search",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "3b68c532c76b2e70",
+  "parts": {
+    "handle": {
+      "index": 0,
+      "tag": "path",
+      "description": "Magnifier handle"
+    },
+    "lens": {
+      "index": 1,
+      "tag": "circle",
+      "description": "Magnifier lens circle"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/search",
+    "archetype": "semantic",
+    "description": "Subtle scanning sweep of the magnifying glass.",
+    "trigger": "hover",
+    "durationMs": 460,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "lens",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "circle"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "translateY": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.35,
+            "translateX": -0.7,
+            "translateY": -0.5,
+            "rotate": -4
+          },
+          {
+            "at": 0.7,
+            "translateX": 0.5,
+            "translateY": 0.35,
+            "rotate": 3
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "translateY": 0,
+            "rotate": 0
+          }
+        ]
+      },
+      {
+        "part": "handle",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "translateY": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.35,
+            "translateX": -0.7,
+            "translateY": -0.5,
+            "rotate": -4
+          },
+          {
+            "at": 0.7,
+            "translateX": 0.5,
+            "translateY": 0.35,
+            "rotate": 3
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "translateY": 0,
+            "rotate": 0
+          }
+        ]
+      }
+    ]
+  }
+}

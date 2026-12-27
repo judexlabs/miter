@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "copy",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "bd3eaec814d7c212",
+  "parts": {
+    "front": {
+      "index": 0,
+      "tag": "rect",
+      "description": "Front sheet rectangle"
+    },
+    "back": {
+      "index": 1,
+      "tag": "path",
+      "description": "Back sheet outline"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/copy",
+    "archetype": "pop",
+    "description": "Front and back sheets gently fan apart to signal duplication.",
+    "trigger": "hover",
+    "durationMs": 360,
+    "ease": "snappy",
+    "tracks": [
+      {
+        "part": "front",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "rect"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.45,
+            "translateX": 0.8,
+            "translateY": 0.8
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "translateY": 0
+          }
+        ]
+      },
+      {
+        "part": "back",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.45,
+            "translateX": -0.5,
+            "translateY": -0.5
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "translateY": 0
+          }
+        ]
+      }
+    ]
+  }
+}

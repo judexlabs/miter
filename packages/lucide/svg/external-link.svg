@@ -1,0 +1,92 @@
+<svg
+  class="lucide lucide-external-link"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ focusable="false" aria-hidden="true" data-miter-scope="m-0ad59f">
+<style data-miter-motion="">
+  svg[data-miter-scope="m-0ad59f"] [data-miter-part="head"] { transform-box: fill-box; transform-origin: center; }
+  svg[data-miter-scope="m-0ad59f"] [data-miter-part="shaft"] { transform-box: fill-box; transform-origin: center; }
+  svg[data-miter-scope="m-0ad59f"] [data-miter-part="frame"] { transform-box: fill-box; transform-origin: center; }
+  @keyframes m-0ad59f-head-0 {
+    0% { transform: translate(0px, 0px); }
+    45% { transform: translate(1.3px, -1.3px); }
+    100% { transform: translate(0px, 0px); }
+  }
+  @keyframes m-0ad59f-shaft-1 {
+    0% { transform: translate(0px, 0px); }
+    45% { transform: translate(1px, -1px); }
+    100% { transform: translate(0px, 0px); }
+  }
+  @keyframes m-0ad59f-frame-2 {
+    0% { transform: scale(1); }
+    45% { transform: scale(0.97); }
+    100% { transform: scale(1); }
+  }
+  svg[data-miter-scope="m-0ad59f"]:hover [data-miter-part="head"],
+  svg[data-miter-scope="m-0ad59f"]:focus-visible [data-miter-part="head"],
+  svg[data-miter-scope="m-0ad59f"][data-state="active"] [data-miter-part="head"],
+  .miter-trigger:hover svg[data-miter-scope="m-0ad59f"] [data-miter-part="head"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-0ad59f"] [data-miter-part="head"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-0ad59f"] [data-miter-part="head"] {
+    transform-box: fill-box;
+    animation: m-0ad59f-head-0 340ms linear(0, 0.052, 0.168, 0.305, 0.44, 0.56, 0.663, 0.747, 0.813, 0.864, 0.903, 0.931, 0.952, 0.967, 0.978, 0.986, 0.991, 0.994, 0.997, 0.998, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-0ad59f"]:hover [data-miter-part="shaft"],
+  svg[data-miter-scope="m-0ad59f"]:focus-visible [data-miter-part="shaft"],
+  svg[data-miter-scope="m-0ad59f"][data-state="active"] [data-miter-part="shaft"],
+  .miter-trigger:hover svg[data-miter-scope="m-0ad59f"] [data-miter-part="shaft"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-0ad59f"] [data-miter-part="shaft"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-0ad59f"] [data-miter-part="shaft"] {
+    transform-box: fill-box;
+    animation: m-0ad59f-shaft-1 340ms linear(0, 0.052, 0.168, 0.305, 0.44, 0.56, 0.663, 0.747, 0.813, 0.864, 0.903, 0.931, 0.952, 0.967, 0.978, 0.986, 0.991, 0.994, 0.997, 0.998, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-0ad59f"]:hover [data-miter-part="frame"],
+  svg[data-miter-scope="m-0ad59f"]:focus-visible [data-miter-part="frame"],
+  svg[data-miter-scope="m-0ad59f"][data-state="active"] [data-miter-part="frame"],
+  .miter-trigger:hover svg[data-miter-scope="m-0ad59f"] [data-miter-part="frame"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-0ad59f"] [data-miter-part="frame"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-0ad59f"] [data-miter-part="frame"] {
+    transform-box: fill-box;
+    animation: m-0ad59f-frame-2 340ms linear(0, 0.052, 0.168, 0.305, 0.44, 0.56, 0.663, 0.747, 0.813, 0.864, 0.903, 0.931, 0.952, 0.967, 0.978, 0.986, 0.991, 0.994, 0.997, 0.998, 1) 0ms 1 both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg[data-miter-scope="m-0ad59f"] [data-miter-part="head"],
+    svg[data-miter-scope="m-0ad59f"]:hover [data-miter-part="head"],
+    svg[data-miter-scope="m-0ad59f"]:focus-visible [data-miter-part="head"],
+    svg[data-miter-scope="m-0ad59f"][data-state="active"] [data-miter-part="head"],
+    .miter-trigger:hover svg[data-miter-scope="m-0ad59f"] [data-miter-part="head"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-0ad59f"] [data-miter-part="head"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-0ad59f"] [data-miter-part="head"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-0ad59f"] [data-miter-part="shaft"],
+    svg[data-miter-scope="m-0ad59f"]:hover [data-miter-part="shaft"],
+    svg[data-miter-scope="m-0ad59f"]:focus-visible [data-miter-part="shaft"],
+    svg[data-miter-scope="m-0ad59f"][data-state="active"] [data-miter-part="shaft"],
+    .miter-trigger:hover svg[data-miter-scope="m-0ad59f"] [data-miter-part="shaft"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-0ad59f"] [data-miter-part="shaft"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-0ad59f"] [data-miter-part="shaft"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-0ad59f"] [data-miter-part="frame"],
+    svg[data-miter-scope="m-0ad59f"]:hover [data-miter-part="frame"],
+    svg[data-miter-scope="m-0ad59f"]:focus-visible [data-miter-part="frame"],
+    svg[data-miter-scope="m-0ad59f"][data-state="active"] [data-miter-part="frame"],
+    .miter-trigger:hover svg[data-miter-scope="m-0ad59f"] [data-miter-part="frame"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-0ad59f"] [data-miter-part="frame"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-0ad59f"] [data-miter-part="frame"] {
+      animation: none; transition: none;
+    }
+  }
+</style>
+  <path d="M15 3h6v6"  data-miter-part="head"/>
+  <path d="M10 14 21 3"  data-miter-part="shaft"/>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"  data-miter-part="frame"/>
+</svg>

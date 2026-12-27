@@ -49,6 +49,7 @@
   },
   "devDependencies": {
     "@judexlabs/miter-core": "workspace:*",
+    "@judexlabs/miter-motion": "workspace:*",
     "@judexlabs/miter-renderer": "workspace:*"
   },
   "engines": {

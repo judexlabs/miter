@@ -52,6 +52,10 @@ const SIDEBAR_GROUPS: readonly SidebarGroup[] = [
         slug: 'autofix-and-inspect',
         label: { en: 'Safe Autofix & Inspect', 'zh-cn': '安全修复与几何检查' },
       },
+      {
+        slug: 'icon-motion',
+        label: { en: 'SVG Motion & Icon Packs', 'zh-cn': 'SVG 动效与图标包' },
+      },
     ],
   },
   {

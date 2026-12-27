@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "download",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "e4f2b6a0a8218c9c",
+  "parts": {
+    "stem": {
+      "index": 0,
+      "tag": "path",
+      "description": "Vertical arrow stem"
+    },
+    "tray": {
+      "index": 1,
+      "tag": "path",
+      "description": "Bottom receiving tray"
+    },
+    "head": {
+      "index": 2,
+      "tag": "path",
+      "description": "Downward arrowhead"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/download",
+    "archetype": "nudge",
+    "description": "Arrow dips downward toward the tray with a subtle catch settle.",
+    "trigger": "hover",
+    "durationMs": 380,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "stem",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.45,
+            "translateY": 1.6
+          },
+          {
+            "at": 1,
+            "translateY": 0
+          }
+        ]
+      },
+      {
+        "part": "head",
+        "target": {
+          "kind": "index",
+          "index": 2,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.45,
+            "translateY": 1.6
+          },
+          {
+            "at": 1,
+            "translateY": 0
+          }
+        ]
+      },
+      {
+        "part": "tray",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "delayMs": 60,
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.5,
+            "translateY": 0.4
+          },
+          {
+            "at": 1,
+            "translateY": 0
+          }
+        ]
+      }
+    ]
+  }
+}

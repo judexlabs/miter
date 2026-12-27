@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "bell",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "7aa02721f073df29",
+  "parts": {
+    "clapper": {
+      "index": 0,
+      "tag": "path",
+      "description": "Bottom bell clapper arc"
+    },
+    "dome": {
+      "index": 1,
+      "tag": "path",
+      "description": "Main bell body dome"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/bell",
+    "archetype": "swing",
+    "description": "Anchored bell dome swing with delayed clapper follow-through.",
+    "trigger": "hover",
+    "durationMs": 520,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "dome",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "origin": {
+          "x": 0.5,
+          "y": 0.08
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.25,
+            "rotate": -10
+          },
+          {
+            "at": 0.55,
+            "rotate": 8
+          },
+          {
+            "at": 0.8,
+            "rotate": -3
+          },
+          {
+            "at": 1,
+            "rotate": 0
+          }
+        ]
+      },
+      {
+        "part": "clapper",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "origin": {
+          "x": 0.5,
+          "y": 0
+        },
+        "delayMs": 45,
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.3,
+            "translateX": -1.1,
+            "rotate": -8
+          },
+          {
+            "at": 0.6,
+            "translateX": 0.9,
+            "rotate": 6
+          },
+          {
+            "at": 0.85,
+            "translateX": -0.3,
+            "rotate": -2
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "rotate": 0
+          }
+        ]
+      }
+    ]
+  }
+}

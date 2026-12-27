@@ -1,4 +1,4 @@
-# Installing Miter (`@judexlabs/miter` + `miter` / `svg-craft` Skills)
+# Installing Miter (`@judexlabs/miter` + `miter` / `svg-craft` / `icon-motion` Skills)
 
 Universal one-line prompt for any coding agent:
 
@@ -36,16 +36,16 @@ codex plugin add miter@miter
 
 ### Other Harnesses (Cursor, Windsurf, OpenCode, Gemini CLI, etc.)
 
-1. Install both skills (`svg-craft` for authoring and `miter` for verification/inspection):
+1. Install all three skills (`svg-craft` for authoring, `icon-motion` for icon animation choreography and multi-frame verification, and `miter` for verification/inspection):
 
    ```bash
-   npx -y skills add https://github.com/judexlabs/miter/tree/release/plugins/miter --skill svg-craft --skill miter
+   npx -y skills add https://github.com/judexlabs/miter/tree/release/plugins/miter --skill svg-craft --skill miter --skill icon-motion
    ```
 
    If your `skills` CLI version does not support `tree/` subpaths, use the full-depth fallback:
 
    ```bash
-   npx -y skills add judexlabs/miter --full-depth --skill svg-craft --skill miter
+   npx -y skills add judexlabs/miter --full-depth --skill svg-craft --skill miter --skill icon-motion
    ```
 
 2. Register the Miter stdio MCP server in your harness `mcpServers` config:
@@ -110,3 +110,5 @@ Confirm all 20 rules (`10` core, `5` motion, `5` diagram) are returned, and run 
 ```xml
 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16" stroke="currentColor" stroke-width="2"/></svg>
 ```
+
+You can also test icon choreography with `miter_animate` and Chrome multi-frame verification (`MTR-MOTION-001`–`003` plus optional filmstrip PNG output) with `miter_verify_motion`.

@@ -1,0 +1,42 @@
+<svg
+  class="lucide lucide-settings"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ focusable="false" aria-hidden="true" data-miter-scope="m-133336">
+<style data-miter-motion="">
+  svg[data-miter-scope="m-133336"] [data-miter-part="gear"] { transform-box: view-box; transform-origin: 12px 12px; }
+  @keyframes m-133336-gear-0 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(90deg); }
+  }
+  svg[data-miter-scope="m-133336"]:hover [data-miter-part="gear"],
+  svg[data-miter-scope="m-133336"]:focus-visible [data-miter-part="gear"],
+  svg[data-miter-scope="m-133336"][data-state="active"] [data-miter-part="gear"],
+  .miter-trigger:hover svg[data-miter-scope="m-133336"] [data-miter-part="gear"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-133336"] [data-miter-part="gear"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-133336"] [data-miter-part="gear"] {
+    transform-box: view-box;
+    animation: m-133336-gear-0 520ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg[data-miter-scope="m-133336"] [data-miter-part="gear"],
+    svg[data-miter-scope="m-133336"]:hover [data-miter-part="gear"],
+    svg[data-miter-scope="m-133336"]:focus-visible [data-miter-part="gear"],
+    svg[data-miter-scope="m-133336"][data-state="active"] [data-miter-part="gear"],
+    .miter-trigger:hover svg[data-miter-scope="m-133336"] [data-miter-part="gear"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-133336"] [data-miter-part="gear"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-133336"] [data-miter-part="gear"] {
+      animation: none; transition: none;
+    }
+  }
+</style>
+  <path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.92 2.34 2.34 0 0 1 2.33 4.03 2.34 2.34 0 0 0 0 3.83 2.34 2.34 0 0 1-2.33 4.03 2.34 2.34 0 0 0-3.32 1.92 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.03 2.34 2.34 0 0 0 0-3.83A2.34 2.34 0 0 1 6.35 6.05a2.34 2.34 0 0 0 3.32-1.91"  data-miter-part="gear"/>
+  <circle cx="12" cy="12" r="3" />
+</svg>

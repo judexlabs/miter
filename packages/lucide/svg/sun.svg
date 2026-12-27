@@ -1,0 +1,234 @@
+<svg
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ focusable="false" aria-hidden="true" data-miter-scope="m-764ca4">
+<style data-miter-motion="">
+  svg[data-miter-scope="m-764ca4"] [data-miter-part="core"] { transform-box: fill-box; transform-origin: center; }
+  svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-n"] { transform-box: view-box; transform-origin: 12px 12px; }
+  svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-s"] { transform-box: view-box; transform-origin: 12px 12px; }
+  svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-nw"] { transform-box: view-box; transform-origin: 12px 12px; }
+  svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-se"] { transform-box: view-box; transform-origin: 12px 12px; }
+  svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-w"] { transform-box: view-box; transform-origin: 12px 12px; }
+  svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-e"] { transform-box: view-box; transform-origin: 12px 12px; }
+  svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-sw"] { transform-box: view-box; transform-origin: 12px 12px; }
+  svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-ne"] { transform-box: view-box; transform-origin: 12px 12px; }
+  @keyframes m-764ca4-core-0 {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  @keyframes m-764ca4-ray-n-1 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(45deg); }
+  }
+  @keyframes m-764ca4-ray-s-2 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(45deg); }
+  }
+  @keyframes m-764ca4-ray-nw-3 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(45deg); }
+  }
+  @keyframes m-764ca4-ray-se-4 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(45deg); }
+  }
+  @keyframes m-764ca4-ray-w-5 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(45deg); }
+  }
+  @keyframes m-764ca4-ray-e-6 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(45deg); }
+  }
+  @keyframes m-764ca4-ray-sw-7 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(45deg); }
+  }
+  @keyframes m-764ca4-ray-ne-8 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(45deg); }
+  }
+  svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="core"],
+  svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="core"],
+  svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="core"],
+  .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="core"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="core"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="core"] {
+    transform-box: fill-box;
+    animation: m-764ca4-core-0 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-n"],
+  svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-n"],
+  svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-n"],
+  .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-n"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-n"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-n"] {
+    transform-box: view-box;
+    animation: m-764ca4-ray-n-1 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-s"],
+  svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-s"],
+  svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-s"],
+  .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-s"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-s"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-s"] {
+    transform-box: view-box;
+    animation: m-764ca4-ray-s-2 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-nw"],
+  svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-nw"],
+  svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-nw"],
+  .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-nw"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-nw"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-nw"] {
+    transform-box: view-box;
+    animation: m-764ca4-ray-nw-3 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-se"],
+  svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-se"],
+  svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-se"],
+  .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-se"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-se"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-se"] {
+    transform-box: view-box;
+    animation: m-764ca4-ray-se-4 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-w"],
+  svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-w"],
+  svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-w"],
+  .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-w"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-w"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-w"] {
+    transform-box: view-box;
+    animation: m-764ca4-ray-w-5 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-e"],
+  svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-e"],
+  svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-e"],
+  .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-e"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-e"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-e"] {
+    transform-box: view-box;
+    animation: m-764ca4-ray-e-6 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-sw"],
+  svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-sw"],
+  svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-sw"],
+  .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-sw"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-sw"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-sw"] {
+    transform-box: view-box;
+    animation: m-764ca4-ray-sw-7 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-ne"],
+  svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-ne"],
+  svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-ne"],
+  .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-ne"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-ne"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-ne"] {
+    transform-box: view-box;
+    animation: m-764ca4-ray-ne-8 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg[data-miter-scope="m-764ca4"] [data-miter-part="core"],
+    svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="core"],
+    svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="core"],
+    svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="core"],
+    .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="core"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="core"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="core"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-n"],
+    svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-n"],
+    svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-n"],
+    svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-n"],
+    .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-n"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-n"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-n"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-s"],
+    svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-s"],
+    svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-s"],
+    svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-s"],
+    .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-s"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-s"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-s"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-nw"],
+    svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-nw"],
+    svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-nw"],
+    svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-nw"],
+    .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-nw"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-nw"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-nw"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-se"],
+    svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-se"],
+    svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-se"],
+    svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-se"],
+    .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-se"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-se"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-se"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-w"],
+    svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-w"],
+    svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-w"],
+    svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-w"],
+    .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-w"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-w"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-w"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-e"],
+    svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-e"],
+    svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-e"],
+    svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-e"],
+    .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-e"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-e"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-e"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-sw"],
+    svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-sw"],
+    svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-sw"],
+    svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-sw"],
+    .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-sw"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-sw"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-sw"] {
+      animation: none; transition: none;
+    }
+    svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-ne"],
+    svg[data-miter-scope="m-764ca4"]:hover [data-miter-part="ray-ne"],
+    svg[data-miter-scope="m-764ca4"]:focus-visible [data-miter-part="ray-ne"],
+    svg[data-miter-scope="m-764ca4"][data-state="active"] [data-miter-part="ray-ne"],
+    .miter-trigger:hover svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-ne"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-ne"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-764ca4"] [data-miter-part="ray-ne"] {
+      animation: none; transition: none;
+    }
+  }
+</style>
+  <circle cx="12" cy="12" r="4"  data-miter-part="core"/>
+  <path d="M12 2v2"  data-miter-part="ray-n"/>
+  <path d="M12 20v2"  data-miter-part="ray-s"/>
+  <path d="m4.93 4.93 1.41 1.41"  data-miter-part="ray-nw"/>
+  <path d="m17.66 17.66 1.41 1.41"  data-miter-part="ray-se"/>
+  <path d="M2 12h2"  data-miter-part="ray-w"/>
+  <path d="M20 12h2"  data-miter-part="ray-e"/>
+  <path d="m6.34 17.66-1.41 1.41"  data-miter-part="ray-sw"/>
+  <path d="m19.07 4.93-1.41 1.41"  data-miter-part="ray-ne"/>
+</svg>

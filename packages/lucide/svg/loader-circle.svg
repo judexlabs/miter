@@ -1,0 +1,31 @@
+<svg
+  class="lucide lucide-loader-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ focusable="false" aria-hidden="true" data-motion="ambient" data-miter-scope="m-bbdc7b">
+<style data-miter-motion="">
+  svg[data-miter-scope="m-bbdc7b"] [data-miter-part="spinner"] { transform-box: view-box; transform-origin: 12px 12px; }
+  @keyframes m-bbdc7b-spinner-0 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  svg[data-miter-scope="m-bbdc7b"][data-motion="ambient"] [data-miter-part="spinner"] {
+    transform-box: view-box;
+    animation: m-bbdc7b-spinner-0 900ms linear 0ms infinite none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg[data-miter-scope="m-bbdc7b"] [data-miter-part="spinner"],
+    svg[data-miter-scope="m-bbdc7b"][data-motion="ambient"] [data-miter-part="spinner"] {
+      animation: none; transition: none;
+    }
+  }
+</style>
+  <path d="M21 12a9 9 0 1 1-6.22-8.56"  data-miter-part="spinner"/>
+</svg>

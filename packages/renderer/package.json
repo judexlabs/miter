@@ -33,6 +33,10 @@
       "types": "./dist/inspect.d.ts",
       "import": "./dist/inspect.js"
     },
+    "./motion-verify": {
+      "types": "./dist/motion-verify.d.ts",
+      "import": "./dist/motion-verify.js"
+    },
     "./package.json": "./package.json",
     "./session": {
       "types": "./dist/session.d.ts",

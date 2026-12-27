@@ -1,0 +1,43 @@
+<svg
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ focusable="false" aria-hidden="true" data-miter-scope="m-e51bdd">
+<style data-miter-motion="">
+  svg[data-miter-scope="m-e51bdd"] [data-miter-part="chevron"] { transform-box: fill-box; transform-origin: center; }
+  @keyframes m-e51bdd-chevron-0 {
+    0% { transform: translate(0px, 0px); }
+    45% { transform: translate(0px, 1.9px); }
+    80% { transform: translate(0px, -0.3px); }
+    100% { transform: translate(0px, 0px); }
+  }
+  svg[data-miter-scope="m-e51bdd"]:hover [data-miter-part="chevron"],
+  svg[data-miter-scope="m-e51bdd"]:focus-visible [data-miter-part="chevron"],
+  svg[data-miter-scope="m-e51bdd"][data-state="active"] [data-miter-part="chevron"],
+  .miter-trigger:hover svg[data-miter-scope="m-e51bdd"] [data-miter-part="chevron"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-e51bdd"] [data-miter-part="chevron"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-e51bdd"] [data-miter-part="chevron"] {
+    transform-box: fill-box;
+    animation: m-e51bdd-chevron-0 320ms linear(0, 0.065, 0.207, 0.371, 0.528, 0.663, 0.771, 0.852, 0.911, 0.951, 0.977, 0.993, 1.002, 1.006, 1.008, 1.007, 1.007, 1.005, 1.004, 1.003, 1) 0ms 1 both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg[data-miter-scope="m-e51bdd"] [data-miter-part="chevron"],
+    svg[data-miter-scope="m-e51bdd"]:hover [data-miter-part="chevron"],
+    svg[data-miter-scope="m-e51bdd"]:focus-visible [data-miter-part="chevron"],
+    svg[data-miter-scope="m-e51bdd"][data-state="active"] [data-miter-part="chevron"],
+    .miter-trigger:hover svg[data-miter-scope="m-e51bdd"] [data-miter-part="chevron"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-e51bdd"] [data-miter-part="chevron"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-e51bdd"] [data-miter-part="chevron"] {
+      animation: none; transition: none;
+    }
+  }
+</style>
+  <path d="m6 9 6 6 6-6"  data-miter-part="chevron"/>
+</svg>

@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "arrow-up-right",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "58b23e03895b14e5",
+  "parts": {
+    "head": {
+      "index": 0,
+      "tag": "path",
+      "description": "Top-right corner arrowhead"
+    },
+    "shaft": {
+      "index": 1,
+      "tag": "path",
+      "description": "Diagonal arrow shaft"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/arrow-up-right",
+    "archetype": "nudge",
+    "description": "Diagonal up-right nudge with staggered head follow-through.",
+    "trigger": "hover",
+    "durationMs": 320,
+    "ease": "snappy",
+    "tracks": [
+      {
+        "part": "shaft",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.45,
+            "translateX": 1,
+            "translateY": -1
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "translateY": 0
+          }
+        ]
+      },
+      {
+        "part": "head",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "delayMs": 25,
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.45,
+            "translateX": 1.6,
+            "translateY": -1.6
+          },
+          {
+            "at": 1,
+            "translateX": 0,
+            "translateY": 0
+          }
+        ]
+      }
+    ]
+  }
+}

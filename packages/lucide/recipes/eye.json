@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "eye",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "8f373ab00301131c",
+  "parts": {
+    "lid": {
+      "index": 0,
+      "tag": "path",
+      "description": "Eye outer contour"
+    },
+    "pupil": {
+      "index": 1,
+      "tag": "circle",
+      "description": "Iris and pupil circle"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/eye",
+    "archetype": "semantic",
+    "description": "Smooth single eye blink compressing both lid and pupil.",
+    "trigger": "hover",
+    "durationMs": 360,
+    "ease": "ease-in-out",
+    "tracks": [
+      {
+        "part": "lid",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "scaleY": 1
+          },
+          {
+            "at": 0.45,
+            "scaleY": 0.16
+          },
+          {
+            "at": 1,
+            "scaleY": 1
+          }
+        ]
+      },
+      {
+        "part": "pupil",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "circle"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "scaleY": 1,
+            "scaleX": 1
+          },
+          {
+            "at": 0.45,
+            "scaleY": 0.14,
+            "scaleX": 1.08
+          },
+          {
+            "at": 1,
+            "scaleY": 1,
+            "scaleX": 1
+          }
+        ]
+      }
+    ]
+  }
+}

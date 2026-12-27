@@ -87,13 +87,14 @@ export function buildLlmsIndex(records: readonly LlmsDocRecord[]): string {
 
   const sections: string[] = [
     '# Miter',
-    `> Official documentation and product portal for Miter (${SITE_CONFIG.cliVersion}) — precision SVG & motion linter, local Chrome getBBox() geometry inspector, safe autofixer, and 5-tool stdio MCP server (${SITE_CONFIG.packageName}).`,
+    `> Official documentation and product portal for Miter (${SITE_CONFIG.cliVersion}) — precision SVG & motion linter, pure-SVG motion compiler, local Chrome getBBox() geometry inspector, safe autofixer, and 7-tool stdio MCP server (${SITE_CONFIG.packageName}).`,
     `For the complete single-file plain-text documentation corpus, see [llms-full.txt](${SITE_CONFIG.siteUrl}/llms-full.txt).`,
     [
       '## Portal & Pages',
       '',
       `- [Miter](${SITE_CONFIG.siteUrl}/): Precision SVG & motion linter, Chrome getBBox() geometry inspector, safe autofixer, and MCP server.`,
-      `- [Documentation](${SITE_CONFIG.docsUrl}): Bilingual documentation covering installation, scenario profiles, CLI output formats, safe autofixes, all 20 rules, MCP tools, and CI.`,
+      `- [Animated SVG Icons](${SITE_CONFIG.siteUrl}/icons): Interactive gallery of 32 curated pure-SVG Lucide icons (@judexlabs/miter-lucide) and live @judexlabs/miter-motion playground.`,
+      `- [Documentation](${SITE_CONFIG.docsUrl}): Bilingual documentation covering installation, scenario profiles, CLI output formats, SVG motion, safe autofixes, all 20 rules, MCP tools, and CI.`,
       `- [Privacy Policy](${SITE_CONFIG.privacyUrl}): Judex Labs privacy policy and local-first processing guarantees.`,
       `- [Judex Labs](${SITE_CONFIG.orgHomeUrl}/): Organization portal across the Judex Labs engineering pipeline.`,
       `- [Remand](${SITE_CONFIG.remandUrl}): Standalone agent-first static verification gate, Tree-sitter guards, and unidirectional ratchets.`,

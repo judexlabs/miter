@@ -40,7 +40,9 @@ export function SiteHeader({ locale, pathname, onOpenSearch }: SiteHeaderProps) 
   const docsDict = getDocsDictionary(locale);
   const cleanPath = stripLocalePrefix(pathname);
   const docsHref = toDocsPath('', locale);
+  const iconsHref = toSitePath('/icons', locale);
   const isDocsActive = cleanPath === '/docs' || cleanPath.startsWith('/docs/');
+  const isIconsActive = cleanPath === '/icons';
   const isLandingPage = cleanPath === '/';
   const githubHref = SITE_CONFIG.repoUrl;
   const hrefOverrides = {
@@ -97,6 +99,17 @@ export function SiteHeader({ locale, pathname, onOpenSearch }: SiteHeaderProps) 
                 locale={locale}
                 hrefOverrides={hrefOverrides}
               />
+
+              <a
+                href={iconsHref}
+                aria-current={isIconsActive ? 'page' : undefined}
+                className={cn(
+                  buttonVariants({ variant: 'ghost', size: 'sm' }),
+                  isIconsActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {dict.nav.icons}
+              </a>
 
               <a
                 href={docsHref}
@@ -198,6 +211,17 @@ export function SiteHeader({ locale, pathname, onOpenSearch }: SiteHeaderProps) 
                     <Separator className="my-1" />
 
                     <div className="flex flex-col gap-0.5">
+                      <a
+                        href={iconsHref}
+                        aria-current={isIconsActive ? 'page' : undefined}
+                        onClick={() => {
+                          setMenuOpen(false);
+                        }}
+                        className="rounded-md px-2.5 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      >
+                        {dict.nav.icons}
+                      </a>
+
                       <a
                         href={docsHref}
                         aria-current={isDocsActive ? 'page' : undefined}

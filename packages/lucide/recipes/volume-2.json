@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "volume-2",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "8ddbb31d59758845",
+  "parts": {
+    "speaker": {
+      "index": 0,
+      "tag": "path",
+      "description": "Speaker cone"
+    },
+    "wave-inner": {
+      "index": 1,
+      "tag": "path",
+      "description": "Inner sound wave arc"
+    },
+    "wave-outer": {
+      "index": 2,
+      "tag": "path",
+      "description": "Outer sound wave arc"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/volume-2",
+    "archetype": "semantic",
+    "description": "Speaker cone pulses while sound waves ripple outward in stagger.",
+    "trigger": "hover",
+    "durationMs": 420,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "speaker",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.4,
+            "scale": 1.05
+          },
+          {
+            "at": 1,
+            "scale": 1
+          }
+        ]
+      },
+      {
+        "part": "wave-inner",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "opacity": 0.25,
+            "translateX": -0.4
+          },
+          {
+            "at": 0.5,
+            "opacity": 1,
+            "translateX": 0.5
+          },
+          {
+            "at": 1,
+            "opacity": 1,
+            "translateX": 0
+          }
+        ]
+      },
+      {
+        "part": "wave-outer",
+        "target": {
+          "kind": "index",
+          "index": 2,
+          "tag": "path"
+        },
+        "delayMs": 85,
+        "keyframes": [
+          {
+            "at": 0,
+            "opacity": 0.2,
+            "translateX": -0.4
+          },
+          {
+            "at": 0.5,
+            "opacity": 1,
+            "translateX": 0.6
+          },
+          {
+            "at": 1,
+            "opacity": 1,
+            "translateX": 0
+          }
+        ]
+      }
+    ]
+  }
+}

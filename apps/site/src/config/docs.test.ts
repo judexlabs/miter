@@ -12,7 +12,7 @@ import {
 import { SITE_CONFIG } from './site.ts';
 
 describe('docs sidebar and slugs', () => {
-  it('defines 4 sidebar groups with 12 exact product-local slugs', () => {
+  it('defines 4 sidebar groups with 13 exact product-local slugs', () => {
     expect(getSidebarGroups()).toHaveLength(4);
     expect(ALL_DOC_SLUGS).toEqual([
       '',
@@ -21,6 +21,7 @@ describe('docs sidebar and slugs', () => {
       'profiles-and-config',
       'cli-and-formats',
       'autofix-and-inspect',
+      'icon-motion',
       'rules',
       'rules/core',
       'rules/motion',
@@ -28,7 +29,7 @@ describe('docs sidebar and slugs', () => {
       'mcp-and-skills',
       'ci-and-troubleshooting',
     ]);
-    expect(new Set(ALL_DOC_SLUGS).size).toBe(12);
+    expect(new Set(ALL_DOC_SLUGS).size).toBe(13);
 
     for (const slug of ALL_DOC_SLUGS) {
       expect(slug.startsWith('/')).toBe(false);
@@ -59,12 +60,12 @@ describe('docs sidebar and slugs', () => {
 });
 
 describe('routes and URL helpers', () => {
-  it('produces 13 EN, 13 ZH, 26 canonical, and 27 prerender routes ending in /404', () => {
-    expect(STATIC_PAGE_PATHS).toEqual(['/']);
-    expect(EN_CANONICAL_ROUTES).toHaveLength(13);
-    expect(ZH_CANONICAL_ROUTES).toHaveLength(13);
-    expect(ALL_CANONICAL_ROUTES).toHaveLength(26);
-    expect(ALL_PRERENDER_ROUTES).toHaveLength(27);
+  it('produces 15 EN, 15 ZH, 30 canonical, and 31 prerender routes ending in /404', () => {
+    expect(STATIC_PAGE_PATHS).toEqual(['/', '/icons']);
+    expect(EN_CANONICAL_ROUTES).toHaveLength(15);
+    expect(ZH_CANONICAL_ROUTES).toHaveLength(15);
+    expect(ALL_CANONICAL_ROUTES).toHaveLength(30);
+    expect(ALL_PRERENDER_ROUTES).toHaveLength(31);
     expect(ALL_PRERENDER_ROUTES.at(-1)).toBe('/404');
   });
 

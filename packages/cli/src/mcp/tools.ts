@@ -6,6 +6,7 @@ import { fixSvg } from '@judexlabs/miter-core/fixer';
 import { formatCompact, formatJson } from '@judexlabs/miter-core/formatters';
 import { parseSvg } from '@judexlabs/miter-core/parser';
 import type { MiterConfig, MiterProfile, SvgInput } from '@judexlabs/miter-core/types';
+import { PRESET_NAMES, type PresetName } from '@judexlabs/miter-motion';
 import { discoverChrome } from '@judexlabs/miter-renderer/chrome-discovery';
 import { inspectSvg } from '@judexlabs/miter-renderer/inspect';
 import { ChromeUnavailableError } from '@judexlabs/miter-renderer/session';
@@ -14,9 +15,12 @@ import { z } from 'zod';
 import { type AuditMode, formatRuleExplanation, runAudit } from '../audit.js';
 import { resolveDisplayPath, writeFileAtomically } from '../targets.js';
 import type { WarmSessionManager } from './session-manager.js';
+import { handleMiterAnimate, handleMiterVerifyMotion } from './motion-handlers.js';
 
 const ProfileSchema = z.enum(['icon', 'illustration', 'diagram', 'standalone']);
 const ModeSchema = z.enum(['auto', 'static', 'rendered']);
+const TriggerSchema = z.enum(['hover', 'active', 'mount', 'ambient']);
+const PresetSchema = z.enum(PRESET_NAMES as [PresetName, ...PresetName[]]);
 
 function errorResult(message: string) {
   return {
@@ -360,5 +364,41 @@ export function registerMiterTools(server: McpServer, sessionManager: WarmSessio
         },
       };
     },
+  );
+
+  server.registerTool(
+    'miter_animate',
+    {
+      description:
+        'Compile a pure-SVG animation into an SVG file, inline SVG string, or user-installed icon pack entry using a universal preset or MotionRecipe v1, then verify static icon compliance.',
+      inputSchema: {
+        path: z.string().min(1).optional(),
+        svg: z.string().optional(),
+        preset: PresetSchema.optional(),
+        recipe: z.record(z.string(), z.unknown()).optional(),
+        pack: z.string().min(1).optional(),
+        icon: z.string().min(1).optional(),
+        trigger: TriggerSchema.optional(),
+        write: z.boolean().default(false),
+      },
+    },
+    async (args) => handleMiterAnimate(args, resolveSvgSource),
+  );
+
+  server.registerTool(
+    'miter_verify_motion',
+    {
+      description:
+        'Scrub an animated SVG across sampled Web Animations timestamps in local Chrome to detect missing animations, mid-motion viewBox clipping, and no-op keyframes, with optional filmstrip PNG capture.',
+      inputSchema: {
+        path: z.string().min(1).optional(),
+        svg: z.string().optional(),
+        frames: z.number().int().min(2).max(12).optional(),
+        tolerance: z.number().min(0).optional(),
+        renderFilmstrip: z.boolean().optional(),
+        filmstripOut: z.string().min(1).optional(),
+      },
+    },
+    async (args) => handleMiterVerifyMotion(args, resolveSvgSource, sessionManager),
   );
 }

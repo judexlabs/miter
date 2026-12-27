@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "check",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "2291f2129261ba18",
+  "parts": {
+    "stroke": {
+      "index": 0,
+      "tag": "path",
+      "description": "Checkmark stroke"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/check",
+    "archetype": "draw",
+    "description": "Normalized pathLength=\"1\" checkmark stroke draw reveal.",
+    "trigger": "hover",
+    "durationMs": 360,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "stroke",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "draw": 0,
+            "opacity": 0.4
+          },
+          {
+            "at": 0.15,
+            "draw": 0.08,
+            "opacity": 1
+          },
+          {
+            "at": 1,
+            "draw": 1,
+            "opacity": 1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -6,6 +6,7 @@ export interface CommonDictionary {
   readonly nav: {
     readonly primaryAria: string;
     readonly products: string;
+    readonly icons: string;
     readonly docs: string;
     readonly remand: string;
     readonly inquest: string;
@@ -63,6 +64,7 @@ export const COMMON_DICTIONARY: Readonly<Record<Locale, CommonDictionary>> = {
     nav: {
       primaryAria: 'Primary navigation',
       products: 'Products',
+      icons: 'Icons',
       docs: 'Docs',
       remand: 'Remand',
       inquest: 'Inquest',
@@ -118,6 +120,7 @@ export const COMMON_DICTIONARY: Readonly<Record<Locale, CommonDictionary>> = {
     nav: {
       primaryAria: '主导航',
       products: '产品',
+      icons: '动效图标',
       docs: '文档',
       remand: 'Remand',
       inquest: 'Inquest',

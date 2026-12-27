@@ -1,0 +1,54 @@
+{
+  "name": "@judexlabs/miter-motion",
+  "version": "0.1.0",
+  "description": "Zero-dependency declarative MotionRecipe protocol, spring-to-CSS solver, SVG fingerprinter, and pure-SVG animation compiler for Miter.",
+  "keywords": [
+    "animation",
+    "icons",
+    "miter",
+    "motion",
+    "spring",
+    "svg"
+  ],
+  "homepage": "https://miter.judexlabs.com",
+  "bugs": {
+    "url": "https://github.com/judexlabs/miter/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/judexlabs/miter.git",
+    "directory": "packages/motion"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@judexlabs/miter-core": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

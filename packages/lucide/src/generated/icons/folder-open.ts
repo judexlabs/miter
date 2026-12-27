@@ -1,0 +1,20 @@
+import { animateSvg } from '@judexlabs/miter-motion';
+import type { LucideIconEntry } from '../../types.js';
+
+const RAW_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.690.9l0.81 1.2a2 2 0 0 0 1.670.9H18a2 2 0 0 1 2 2v2\" />\n</svg>";
+const RECIPE = {"version":1,"id":"lucide/folder-open","archetype":"swing","description":"Subtle hinge lean and lift around the folder base.","trigger":"hover","durationMs":400,"ease":"tactile","tracks":[{"part":"folder","target":{"kind":"index","index":0,"tag":"path"},"origin":{"x":0.5,"y":0.85},"keyframes":[{"at":0,"rotate":0,"scale":1},{"at":0.4,"rotate":-4,"scale":1.03},{"at":0.75,"rotate":2,"scale":1.01},{"at":1,"rotate":0,"scale":1}]}]} as const;
+
+export const folderOpen: LucideIconEntry = {
+  name: "folder-open",
+  aliases: [],
+  svg: "<svg\n  class=\"lucide lucide-folder-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n focusable=\"false\" aria-hidden=\"true\" data-miter-scope=\"m-356384\">\n<style data-miter-motion=\"\">\n  svg[data-miter-scope=\"m-356384\"] [data-miter-part=\"folder\"] { transform-box: fill-box; transform-origin: 50% 85%; }\n  @keyframes m-356384-folder-0 {\n    0% { transform: rotate(0deg) scale(1); }\n    40% { transform: rotate(-4deg) scale(1.03); }\n    75% { transform: rotate(2deg) scale(1.01); }\n    100% { transform: rotate(0deg) scale(1); }\n  }\n  svg[data-miter-scope=\"m-356384\"]:hover [data-miter-part=\"folder\"],\n  svg[data-miter-scope=\"m-356384\"]:focus-visible [data-miter-part=\"folder\"],\n  svg[data-miter-scope=\"m-356384\"][data-state=\"active\"] [data-miter-part=\"folder\"],\n  .miter-trigger:hover svg[data-miter-scope=\"m-356384\"] [data-miter-part=\"folder\"],\n  .miter-trigger:focus-visible svg[data-miter-scope=\"m-356384\"] [data-miter-part=\"folder\"],\n  .miter-trigger[data-state=\"active\"] svg[data-miter-scope=\"m-356384\"] [data-miter-part=\"folder\"] {\n    transform-box: fill-box;\n    animation: m-356384-folder-0 400ms linear(0, 0.065, 0.207, 0.371, 0.528, 0.663, 0.771, 0.852, 0.911, 0.951, 0.977, 0.993, 1.002, 1.006, 1.008, 1.007, 1.007, 1.005, 1.004, 1.003, 1) 0ms 1 both;\n  }\n  @media (prefers-reduced-motion: reduce) {\n    svg[data-miter-scope=\"m-356384\"] [data-miter-part=\"folder\"],\n    svg[data-miter-scope=\"m-356384\"]:hover [data-miter-part=\"folder\"],\n    svg[data-miter-scope=\"m-356384\"]:focus-visible [data-miter-part=\"folder\"],\n    svg[data-miter-scope=\"m-356384\"][data-state=\"active\"] [data-miter-part=\"folder\"],\n    .miter-trigger:hover svg[data-miter-scope=\"m-356384\"] [data-miter-part=\"folder\"],\n    .miter-trigger:focus-visible svg[data-miter-scope=\"m-356384\"] [data-miter-part=\"folder\"],\n    .miter-trigger[data-state=\"active\"] svg[data-miter-scope=\"m-356384\"] [data-miter-part=\"folder\"] {\n      animation: none; transition: none;\n    }\n  }\n</style>\n  <path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.690.9l0.81 1.2a2 2 0 0 0 1.670.9H18a2 2 0 0 1 2 2v2\"  data-miter-part=\"folder\"/>\n</svg>",
+  recipe: RECIPE,
+  nodes: [["path",{"d":"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.690.9l0.81 1.2a2 2 0 0 0 1.670.9H18a2 2 0 0 1 2 2v2"}]],
+  parts: {"folder":{"index":0,"tag":"path","description":"Open folder silhouette"}},
+  geometryHash: "d2114125f6abd28c",
+  animate(options) {
+    return animateSvg(RAW_SVG, RECIPE, { normalizePrecision: true, ...options });
+  },
+};
+
+export const icon: LucideIconEntry = folderOpen;

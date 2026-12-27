@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "refresh-cw",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "0e4720728134f805",
+  "parts": {
+    "arc-top": {
+      "index": 0,
+      "tag": "path",
+      "description": "Upper clockwise arc"
+    },
+    "head-top": {
+      "index": 1,
+      "tag": "path",
+      "description": "Upper arrowhead"
+    },
+    "arc-bottom": {
+      "index": 2,
+      "tag": "path",
+      "description": "Lower clockwise arc"
+    },
+    "head-bottom": {
+      "index": 3,
+      "tag": "path",
+      "description": "Lower arrowhead"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/refresh-cw",
+    "archetype": "rotate",
+    "description": "Precision 180-degree clockwise refresh spin around canvas center.",
+    "trigger": "hover",
+    "durationMs": 480,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "arc-top",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 180
+          }
+        ]
+      },
+      {
+        "part": "head-top",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 180
+          }
+        ]
+      },
+      {
+        "part": "arc-bottom",
+        "target": {
+          "kind": "index",
+          "index": 2,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 180
+          }
+        ]
+      },
+      {
+        "part": "head-bottom",
+        "target": {
+          "kind": "index",
+          "index": 3,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 180
+          }
+        ]
+      }
+    ]
+  }
+}

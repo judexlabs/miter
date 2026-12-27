@@ -1,9 +1,9 @@
 ---
 title: CLI 与输出格式
-description: 完整参考全部 5 个 Miter CLI 子命令、标志、退出码、Compact 输出、JSON v1 与 SARIF 2.1.0 报告格式。
+description: 完整参考全部 7 个 Miter CLI 子命令、标志、退出码、Compact 输出、JSON v1 与 SARIF 2.1.0 报告格式。
 ---
 
-`miter` 可执行文件（`@judexlabs/miter`）提供 5 个子命令，以及 `-h`/`--help` 与 `-v`/`--version`。
+`miter` 可执行文件（`@judexlabs/miter`）提供 7 个子命令，以及 `-h`/`--help` 与 `-v`/`--version`。
 
 ## 子命令
 
@@ -11,6 +11,8 @@ description: 完整参考全部 5 个 Miter CLI 子命令、标志、退出码�
 miter check <paths...> [options]
 miter fix <paths...> [options]
 miter inspect <file> [options]
+miter animate [file] [options]
+miter verify-motion <file> [options]
 miter explain <rule-id>
 miter mcp
 ```
@@ -18,8 +20,10 @@ miter mcp
 - `check`：审计一个或多个 SVG 文件、glob 或目录，不修改磁盘。
 - `fix`：执行 6 项安全确定性自动修复，除非传入 `--dry-run` 否则原子写回磁盘，并立即对结果重新审计。若渲染检查被 `MTR-ENV-001` 阻塞，则跳过写入磁盘。
 - `inspect`：启动本地 Chrome/Chromium，打印归一化 `viewBox` 用户单位下的几何信息、`<defs>` ID 与实际解析字体，并可选保存 PNG 截图。
+- `animate`：使用通用预设、`MotionRecipe` v1 JSON 或用户已安装的 `@judexlabs/miter-<pack>` 图标包（`--pack` + `--icon`）编译纯 SVG 动效并检查静态合规。
+- `verify-motion`：在本地 Chrome 中拨动 CSS Web Animations 采样帧，检测缺动画（`MTR-MOTION-001`）、中途裁切（`MTR-MOTION-002`）与空转动画（`MTR-MOTION-003`），支持 `--filmstrip-png`。
 - `explain`：打印编译后的规则目录条目（`Summary`、`Why`、`Implement & Fix`、`Do NOT` 与 `Standards`）。
-- `mcp`：启动 5 工具 stdio MCP 服务。
+- `mcp`：启动 7 工具 stdio MCP 服务。
 
 ## 命令行标志
 

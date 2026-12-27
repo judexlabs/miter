@@ -212,6 +212,9 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: ^5.3.1
         version: 5.3.1
+      '@judexlabs/miter-motion':
+        specifier: workspace:*
+        version: link:../../packages/motion
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -346,6 +349,9 @@ importers:
       '@judexlabs/miter-core':
         specifier: workspace:*
         version: link:../core
+      '@judexlabs/miter-motion':
+        specifier: workspace:*
+        version: link:../motion
       '@judexlabs/miter-renderer':
         specifier: workspace:*
         version: link:../renderer
@@ -371,6 +377,22 @@ importers:
       '@types/css-tree':
         specifier: ^3.2.0
         version: 3.2.0
+
+  packages/lucide:
+    dependencies:
+      '@judexlabs/miter-motion':
+        specifier: workspace:^
+        version: link:../motion
+    devDependencies:
+      lucide-static:
+        specifier: 1.96.0
+        version: 1.96.0
+
+  packages/motion:
+    devDependencies:
+      '@judexlabs/miter-core':
+        specifier: workspace:*
+        version: link:../core
 
   packages/renderer:
     dependencies:
@@ -3512,6 +3534,9 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+
+  lucide-static@1.96.0:
+    resolution: {integrity: sha512-xjj8LLed8VFbH0iG45D7SCUkA/kZbGWP0vCwsufIeZE2TaGMJ4b8yKMY6dguauvTaNpliK1ofjAfiIuHY0USzQ==}
 
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
@@ -7569,6 +7594,8 @@ snapshots:
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.4
+
+  lucide-static@1.96.0: {}
 
   lz-string@1.5.0: {}
 

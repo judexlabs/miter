@@ -1,0 +1,43 @@
+<svg
+  class="lucide lucide-folder-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ focusable="false" aria-hidden="true" data-miter-scope="m-356384">
+<style data-miter-motion="">
+  svg[data-miter-scope="m-356384"] [data-miter-part="folder"] { transform-box: fill-box; transform-origin: 50% 85%; }
+  @keyframes m-356384-folder-0 {
+    0% { transform: rotate(0deg) scale(1); }
+    40% { transform: rotate(-4deg) scale(1.03); }
+    75% { transform: rotate(2deg) scale(1.01); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  svg[data-miter-scope="m-356384"]:hover [data-miter-part="folder"],
+  svg[data-miter-scope="m-356384"]:focus-visible [data-miter-part="folder"],
+  svg[data-miter-scope="m-356384"][data-state="active"] [data-miter-part="folder"],
+  .miter-trigger:hover svg[data-miter-scope="m-356384"] [data-miter-part="folder"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-356384"] [data-miter-part="folder"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-356384"] [data-miter-part="folder"] {
+    transform-box: fill-box;
+    animation: m-356384-folder-0 400ms linear(0, 0.065, 0.207, 0.371, 0.528, 0.663, 0.771, 0.852, 0.911, 0.951, 0.977, 0.993, 1.002, 1.006, 1.008, 1.007, 1.007, 1.005, 1.004, 1.003, 1) 0ms 1 both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg[data-miter-scope="m-356384"] [data-miter-part="folder"],
+    svg[data-miter-scope="m-356384"]:hover [data-miter-part="folder"],
+    svg[data-miter-scope="m-356384"]:focus-visible [data-miter-part="folder"],
+    svg[data-miter-scope="m-356384"][data-state="active"] [data-miter-part="folder"],
+    .miter-trigger:hover svg[data-miter-scope="m-356384"] [data-miter-part="folder"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-356384"] [data-miter-part="folder"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-356384"] [data-miter-part="folder"] {
+      animation: none; transition: none;
+    }
+  }
+</style>
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.690.9l0.81 1.2a2 2 0 0 0 1.670.9H18a2 2 0 0 1 2 2v2"  data-miter-part="folder"/>
+</svg>

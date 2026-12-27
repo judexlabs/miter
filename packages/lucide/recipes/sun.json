@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "sun",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "7a478d438e7a1704",
+  "parts": {
+    "core": {
+      "index": 0,
+      "tag": "circle",
+      "description": "Sun disc center"
+    },
+    "ray-n": {
+      "index": 1,
+      "tag": "path",
+      "description": "North ray"
+    },
+    "ray-s": {
+      "index": 2,
+      "tag": "path",
+      "description": "South ray"
+    },
+    "ray-nw": {
+      "index": 3,
+      "tag": "path",
+      "description": "North-west ray"
+    },
+    "ray-se": {
+      "index": 4,
+      "tag": "path",
+      "description": "South-east ray"
+    },
+    "ray-w": {
+      "index": 5,
+      "tag": "path",
+      "description": "West ray"
+    },
+    "ray-e": {
+      "index": 6,
+      "tag": "path",
+      "description": "East ray"
+    },
+    "ray-sw": {
+      "index": 7,
+      "tag": "path",
+      "description": "South-west ray"
+    },
+    "ray-ne": {
+      "index": 8,
+      "tag": "path",
+      "description": "North-east ray"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/sun",
+    "archetype": "rotate",
+    "description": "Sun rays rotate 45 degrees around center while the core gently breathes.",
+    "trigger": "hover",
+    "durationMs": 480,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "core",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "circle"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.5,
+            "scale": 1.08
+          },
+          {
+            "at": 1,
+            "scale": 1
+          }
+        ]
+      },
+      {
+        "part": "ray-n",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 45
+          }
+        ]
+      },
+      {
+        "part": "ray-s",
+        "target": {
+          "kind": "index",
+          "index": 2,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 45
+          }
+        ]
+      },
+      {
+        "part": "ray-nw",
+        "target": {
+          "kind": "index",
+          "index": 3,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 45
+          }
+        ]
+      },
+      {
+        "part": "ray-se",
+        "target": {
+          "kind": "index",
+          "index": 4,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 45
+          }
+        ]
+      },
+      {
+        "part": "ray-w",
+        "target": {
+          "kind": "index",
+          "index": 5,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 45
+          }
+        ]
+      },
+      {
+        "part": "ray-e",
+        "target": {
+          "kind": "index",
+          "index": 6,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 45
+          }
+        ]
+      },
+      {
+        "part": "ray-sw",
+        "target": {
+          "kind": "index",
+          "index": 7,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 45
+          }
+        ]
+      },
+      {
+        "part": "ray-ne",
+        "target": {
+          "kind": "index",
+          "index": 8,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 45
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -34,3 +34,16 @@ The documentation site bundles the following open-source variable typefaces via
   (https://github.com/rsms/inter) — SIL Open Font License 1.1.
 - **JetBrains Mono** — Copyright 2020 The JetBrains Mono Project Authors
   (https://github.com/JetBrains/JetBrainsMono) — SIL Open Font License 1.1.
+
+## Curated Lucide Icons (ISC / MIT)
+
+The `@judexlabs/miter-lucide` package builds compiled animated SVG icons from
+upstream **Lucide Icons** (`lucide-static`):
+
+- **Lucide Icons** — Copyright (c) 2026 Lucide Icons and Contributors
+  (https://lucide.dev) — ISC License.
+- **Feather Icons (subset derived by Lucide)** — Copyright (c) 2013-present
+  Cole Bemis — MIT License.
+
+Full ISC and MIT license texts for upstream Lucide geometry are preserved in
+`packages/lucide/LICENSE`.

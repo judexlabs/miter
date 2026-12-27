@@ -117,15 +117,17 @@ function extractProtocolSection(html: string): string {
 }
 
 describe('built artifacts, sitemap, headers, and Pagefind', () => {
-  it('emits exactly 27 HTML files (13 EN + 13 ZH-CN + flat 404.html) and required static endpoints', () => {
-    expect(EXPECTED_PER_LOCALE).toBe(13);
-    expect(EXPECTED_CANONICAL).toBe(26);
-    expect(EXPECTED_HTML).toBe(27);
+  it('emits exactly 31 HTML files (15 EN + 15 ZH-CN + flat 404.html) and required static endpoints', () => {
+    expect(EXPECTED_PER_LOCALE).toBe(15);
+    expect(EXPECTED_CANONICAL).toBe(30);
+    expect(EXPECTED_HTML).toBe(31);
     expect(fs.existsSync(path.join(DIST_DIR, '404'))).toBe(false);
 
     const requiredFiles = [
       'index.html',
       'zh-cn/index.html',
+      'icons/index.html',
+      'zh-cn/icons/index.html',
       '404.html',
       'llms.txt',
       'llms-full.txt',
@@ -163,7 +165,7 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
     expect(robots).not.toContain('sitemap-index.xml');
   });
 
-  it('emits 26 slashless miter.judexlabs.com sitemap.xml entries with hreflang alternates and zero /404', () => {
+  it('emits 30 slashless miter.judexlabs.com sitemap.xml entries with hreflang alternates and zero /404', () => {
     const xml = readDistFile('sitemap.xml');
 
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
@@ -195,7 +197,7 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
     }
   });
 
-  it('indexes 13 en and 13 zh-cn pages in Pagefind with pagefind.js and zero pruned UI assets', () => {
+  it('indexes 15 en and 15 zh-cn pages in Pagefind with pagefind.js and zero pruned UI assets', () => {
     const pagefindDir = path.join(DIST_DIR, 'pagefind');
 
     expect(fs.existsSync(path.join(pagefindDir, 'pagefind.js'))).toBe(true);
@@ -237,10 +239,18 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
       );
     }
   });
+  it('renders curated animated Lucide SVGs on both /icons and /zh-cn/icons', () => {
+    for (const rel of ['icons/index.html', 'zh-cn/icons/index.html'] as const) {
+      const html = readDistFile(rel);
+      expect(html, `${rel} missing bell icon`).toContain('data-miter-scope=');
+      expect(html, `${rel} missing loader-circle`).toContain('loader-circle');
+      expect(html, `${rel} missing prefers-reduced-motion`).toContain('prefers-reduced-motion');
+    }
+  });
 });
 
 describe('llms.txt and llms-full.txt corpora', () => {
-  it('expands all custom MDX tags and includes all 20 rule IDs, 5 MCP tools, and clean /docs/rules/ links', () => {
+  it('expands all custom MDX tags and includes all 20 rule IDs, 7 MCP tools, and clean /docs/rules/ links', () => {
     const llmsIndex = readDistFile('llms.txt');
     const llmsFull = readDistFile('llms-full.txt');
     const combined = `${llmsIndex}\n${llmsFull}`;
@@ -275,7 +285,7 @@ describe('llms.txt and llms-full.txt corpora', () => {
       expect(llmsFull, `llms-full.txt missing rule ${rule.id}`).toContain(rule.id);
     }
 
-    expect(MITER_SITE_DATA.mcpTools).toHaveLength(5);
+    expect(MITER_SITE_DATA.mcpTools).toHaveLength(7);
 
     for (const tool of MITER_SITE_DATA.mcpTools) {
       expect(llmsFull, `llms-full.txt missing MCP tool ${tool.name}`).toContain(tool.name);

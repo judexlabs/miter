@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "folder-open",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "d2114125f6abd28c",
+  "parts": {
+    "folder": {
+      "index": 0,
+      "tag": "path",
+      "description": "Open folder silhouette"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/folder-open",
+    "archetype": "swing",
+    "description": "Subtle hinge lean and lift around the folder base.",
+    "trigger": "hover",
+    "durationMs": 400,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "folder",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "origin": {
+          "x": 0.5,
+          "y": 0.85
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.4,
+            "rotate": -4,
+            "scale": 1.03
+          },
+          {
+            "at": 0.75,
+            "rotate": 2,
+            "scale": 1.01
+          },
+          {
+            "at": 1,
+            "rotate": 0,
+            "scale": 1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+import { animateSvg } from '@judexlabs/miter-motion';
+import type { LucideIconEntry } from '../../types.js';
+
+const RAW_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88\" />\n  <path d=\"M7 10v12\" />\n</svg>";
+const RECIPE = {"version":1,"id":"lucide/thumbs-up","archetype":"pop","description":"Energetic upward wrist tilt and settle.","trigger":"hover","durationMs":420,"ease":"tactile","tracks":[{"part":"hand","target":{"kind":"index","index":0,"tag":"path"},"origin":{"x":0.2,"y":0.85},"keyframes":[{"at":0,"rotate":0,"translateY":0},{"at":0.4,"rotate":-8,"translateY":-0.9},{"at":0.75,"rotate":3,"translateY":0.2},{"at":1,"rotate":0,"translateY":0}]}]} as const;
+
+export const thumbsUp: LucideIconEntry = {
+  name: "thumbs-up",
+  aliases: [],
+  svg: "<svg\n  class=\"lucide lucide-thumbs-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n focusable=\"false\" aria-hidden=\"true\" data-miter-scope=\"m-eaada4\">\n<style data-miter-motion=\"\">\n  svg[data-miter-scope=\"m-eaada4\"] [data-miter-part=\"hand\"] { transform-box: fill-box; transform-origin: 20% 85%; }\n  @keyframes m-eaada4-hand-0 {\n    0% { transform: translate(0px, 0px) rotate(0deg); }\n    40% { transform: translate(0px, -0.9px) rotate(-8deg); }\n    75% { transform: translate(0px, 0.2px) rotate(3deg); }\n    100% { transform: translate(0px, 0px) rotate(0deg); }\n  }\n  svg[data-miter-scope=\"m-eaada4\"]:hover [data-miter-part=\"hand\"],\n  svg[data-miter-scope=\"m-eaada4\"]:focus-visible [data-miter-part=\"hand\"],\n  svg[data-miter-scope=\"m-eaada4\"][data-state=\"active\"] [data-miter-part=\"hand\"],\n  .miter-trigger:hover svg[data-miter-scope=\"m-eaada4\"] [data-miter-part=\"hand\"],\n  .miter-trigger:focus-visible svg[data-miter-scope=\"m-eaada4\"] [data-miter-part=\"hand\"],\n  .miter-trigger[data-state=\"active\"] svg[data-miter-scope=\"m-eaada4\"] [data-miter-part=\"hand\"] {\n    transform-box: fill-box;\n    animation: m-eaada4-hand-0 420ms linear(0, 0.065, 0.207, 0.371, 0.528, 0.663, 0.771, 0.852, 0.911, 0.951, 0.977, 0.993, 1.002, 1.006, 1.008, 1.007, 1.007, 1.005, 1.004, 1.003, 1) 0ms 1 both;\n  }\n  @media (prefers-reduced-motion: reduce) {\n    svg[data-miter-scope=\"m-eaada4\"] [data-miter-part=\"hand\"],\n    svg[data-miter-scope=\"m-eaada4\"]:hover [data-miter-part=\"hand\"],\n    svg[data-miter-scope=\"m-eaada4\"]:focus-visible [data-miter-part=\"hand\"],\n    svg[data-miter-scope=\"m-eaada4\"][data-state=\"active\"] [data-miter-part=\"hand\"],\n    .miter-trigger:hover svg[data-miter-scope=\"m-eaada4\"] [data-miter-part=\"hand\"],\n    .miter-trigger:focus-visible svg[data-miter-scope=\"m-eaada4\"] [data-miter-part=\"hand\"],\n    .miter-trigger[data-state=\"active\"] svg[data-miter-scope=\"m-eaada4\"] [data-miter-part=\"hand\"] {\n      animation: none; transition: none;\n    }\n  }\n</style>\n  <path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88\"  data-miter-part=\"hand\"/>\n  <path d=\"M7 10v12\" />\n</svg>",
+  recipe: RECIPE,
+  nodes: [["path",{"d":"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88"}],["path",{"d":"M7 10v12"}]],
+  parts: {"hand":{"index":0,"tag":"path","description":"Thumb and hand silhouette"},"cuff":{"index":1,"tag":"path","description":"Vertical cuff divider"}},
+  geometryHash: "b5151f4e231b8eb7",
+  animate(options) {
+    return animateSvg(RAW_SVG, RECIPE, { normalizePrecision: true, ...options });
+  },
+};
+
+export const icon: LucideIconEntry = thumbsUp;

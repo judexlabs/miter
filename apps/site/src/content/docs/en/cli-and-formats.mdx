@@ -1,9 +1,9 @@
 ---
 title: CLI & Output Formats
-description: Complete reference for all 5 Miter CLI subcommands, flags, exit codes, Compact output, JSON v1 schema, and SARIF 2.1.0 reporting.
+description: Complete reference for all 7 Miter CLI subcommands, flags, exit codes, Compact output, JSON v1 schema, and SARIF 2.1.0 reporting.
 ---
 
-The `miter` binary (`@judexlabs/miter`) exposes five subcommands plus `-h`/`--help` and `-v`/`--version`.
+The `miter` binary (`@judexlabs/miter`) exposes seven subcommands plus `-h`/`--help` and `-v`/`--version`.
 
 ## Subcommands
 
@@ -11,6 +11,8 @@ The `miter` binary (`@judexlabs/miter`) exposes five subcommands plus `-h`/`--he
 miter check <paths...> [options]
 miter fix <paths...> [options]
 miter inspect <file> [options]
+miter animate [file] [options]
+miter verify-motion <file> [options]
 miter explain <rule-id>
 miter mcp
 ```
@@ -18,8 +20,10 @@ miter mcp
 - `check` — Audits one or more SVG files/globs (or directories) without modifying disk.
 - `fix` — Applies the 6 safe deterministic autofixes, writes atomically unless `--dry-run` is passed, and immediately re-audits the resulting source. If rendered checks are blocked by `MTR-ENV-001`, `fix` skips writing to disk.
 - `inspect` — Launches local Chrome/Chromium, prints normalized `viewBox` user-unit geometry, `<defs>` IDs, and resolved fonts, and optionally saves a PNG screenshot.
+- `animate` — Compiles a pure-SVG animation from a universal preset, `MotionRecipe` v1 JSON, or user-installed `@judexlabs/miter-<pack>` icon pack (`--pack` + `--icon`), then checks static icon compliance.
+- `verify-motion` — Scrubs CSS Web Animations in local Chrome to detect missing animations (`MTR-MOTION-001`), mid-motion `viewBox` clipping (`MTR-MOTION-002`), and no-op keyframes (`MTR-MOTION-003`), with optional `--filmstrip-png`.
 - `explain` — Prints the compiled rule catalog entry (`Summary`, `Why`, `Implement & Fix`, `Do NOT`, `Standards`).
-- `mcp` — Starts the 5-tool stdio MCP server.
+- `mcp` — Starts the 7-tool stdio MCP server.
 
 ## Flags
 

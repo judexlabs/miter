@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "check-check",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "7fb745c2440c22d4",
+  "parts": {
+    "primary": {
+      "index": 0,
+      "tag": "path",
+      "description": "First checkmark stroke"
+    },
+    "secondary": {
+      "index": 1,
+      "tag": "path",
+      "description": "Second checkmark stroke"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/check-check",
+    "archetype": "draw",
+    "description": "Staggered double-checkmark stroke draw reveal.",
+    "trigger": "hover",
+    "durationMs": 340,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "primary",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "draw": 0,
+            "opacity": 0.4
+          },
+          {
+            "at": 0.18,
+            "draw": 0.1,
+            "opacity": 1
+          },
+          {
+            "at": 1,
+            "draw": 1,
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "part": "secondary",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "delayMs": 90,
+        "keyframes": [
+          {
+            "at": 0,
+            "draw": 0,
+            "opacity": 0.4
+          },
+          {
+            "at": 0.18,
+            "draw": 0.1,
+            "opacity": 1
+          },
+          {
+            "at": 1,
+            "draw": 1,
+            "opacity": 1
+          }
+        ]
+      }
+    ]
+  }
+}

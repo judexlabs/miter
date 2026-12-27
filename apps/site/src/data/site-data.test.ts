@@ -108,8 +108,16 @@ describe('MITER_SITE_DATA', () => {
     expect(MITER_SITE_DATA.autofixRuleIds).toEqual(expectedAutofixIds);
   });
 
-  it('exposes the 5 CLI subcommands, 4 profiles, and verbatim 5 MCP tools', () => {
-    expect(MITER_SITE_DATA.cliSubcommands).toEqual(['check', 'fix', 'inspect', 'explain', 'mcp']);
+  it('exposes the 7 CLI subcommands, 4 profiles, and verbatim 7 MCP tools', () => {
+    expect(MITER_SITE_DATA.cliSubcommands).toEqual([
+      'check',
+      'fix',
+      'inspect',
+      'explain',
+      'animate',
+      'verify-motion',
+      'mcp',
+    ]);
     expect(MITER_SITE_DATA.profiles.map((p) => p.id)).toEqual([
       'icon',
       'illustration',
@@ -122,7 +130,7 @@ describe('MITER_SITE_DATA', () => {
       'utf8',
     );
     const expectedTools = extractMcpToolsFromTs(toolsSource);
-    expect(expectedTools).toHaveLength(5);
+    expect(expectedTools).toHaveLength(7);
     expect(MITER_SITE_DATA.mcpTools).toEqual(expectedTools);
   });
 });
@@ -136,7 +144,7 @@ describe('upstream-markdown helpers', () => {
     expect(resolveUpstreamCount('miter', 'motionRules')).toBe(5);
     expect(resolveUpstreamCount('miter', 'diagramRules')).toBe(5);
     expect(resolveUpstreamCount('miter', 'autofixRules')).toBe(6);
-    expect(resolveUpstreamCount('miter', 'mcpTools')).toBe(5);
+    expect(resolveUpstreamCount('miter', 'mcpTools')).toBe(7);
     expect(resolveUpstreamCount('miter', 'profiles')).toBe(4);
   });
 

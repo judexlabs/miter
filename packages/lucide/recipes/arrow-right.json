@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "arrow-right",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "c8a69d043e3833db",
+  "parts": {
+    "shaft": {
+      "index": 0,
+      "tag": "path",
+      "description": "Arrow horizontal shaft"
+    },
+    "head": {
+      "index": 1,
+      "tag": "path",
+      "description": "Arrow right chevron head"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/arrow-right",
+    "archetype": "nudge",
+    "description": "Elastic shaft-and-head directional nudge to the right.",
+    "trigger": "hover",
+    "durationMs": 320,
+    "ease": "snappy",
+    "tracks": [
+      {
+        "part": "shaft",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0
+          },
+          {
+            "at": 0.45,
+            "translateX": 1.2
+          },
+          {
+            "at": 1,
+            "translateX": 0
+          }
+        ]
+      },
+      {
+        "part": "head",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "delayMs": 25,
+        "keyframes": [
+          {
+            "at": 0,
+            "translateX": 0
+          },
+          {
+            "at": 0.45,
+            "translateX": 2
+          },
+          {
+            "at": 1,
+            "translateX": 0
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "upload",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "9bb96f9891b23475",
+  "parts": {
+    "stem": {
+      "index": 0,
+      "tag": "path",
+      "description": "Vertical arrow stem"
+    },
+    "head": {
+      "index": 1,
+      "tag": "path",
+      "description": "Upward arrowhead"
+    },
+    "tray": {
+      "index": 2,
+      "tag": "path",
+      "description": "Bottom base tray"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/upload",
+    "archetype": "nudge",
+    "description": "Arrow lifts cleanly away from the grounded tray.",
+    "trigger": "hover",
+    "durationMs": 380,
+    "ease": "tactile",
+    "tracks": [
+      {
+        "part": "stem",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.45,
+            "translateY": -1.6
+          },
+          {
+            "at": 1,
+            "translateY": 0
+          }
+        ]
+      },
+      {
+        "part": "head",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.45,
+            "translateY": -1.6
+          },
+          {
+            "at": 1,
+            "translateY": 0
+          }
+        ]
+      },
+      {
+        "part": "tray",
+        "target": {
+          "kind": "index",
+          "index": 2,
+          "tag": "path"
+        },
+        "delayMs": 50,
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.5,
+            "translateY": 0.3
+          },
+          {
+            "at": 1,
+            "translateY": 0
+          }
+        ]
+      }
+    ]
+  }
+}

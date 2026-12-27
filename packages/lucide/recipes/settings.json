@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "settings",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "7a081cadde876a5e",
+  "parts": {
+    "gear": {
+      "index": 0,
+      "tag": "path",
+      "description": "Outer gear teeth"
+    },
+    "hub": {
+      "index": 1,
+      "tag": "circle",
+      "description": "Center axle ring"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/settings",
+    "archetype": "rotate",
+    "description": "Canvas-centered quarter-turn gear rotation.",
+    "trigger": "hover",
+    "durationMs": 520,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "gear",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "path"
+        },
+        "transformBox": "view-box",
+        "origin": {
+          "x": 12,
+          "y": 12,
+          "space": "viewBox"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 1,
+            "rotate": 90
+          }
+        ]
+      }
+    ]
+  }
+}

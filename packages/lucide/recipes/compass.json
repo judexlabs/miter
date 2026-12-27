@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "compass",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "0099880914206b2a",
+  "parts": {
+    "ring": {
+      "index": 0,
+      "tag": "circle",
+      "description": "Outer compass bezel"
+    },
+    "needle": {
+      "index": 1,
+      "tag": "path",
+      "description": "Compass pointer needle"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/compass",
+    "archetype": "rotate",
+    "description": "Compass needle seeks north with damped oscillation inside the bezel.",
+    "trigger": "hover",
+    "durationMs": 520,
+    "ease": "smooth",
+    "tracks": [
+      {
+        "part": "needle",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "origin": "center",
+        "keyframes": [
+          {
+            "at": 0,
+            "rotate": 0
+          },
+          {
+            "at": 0.3,
+            "rotate": 28
+          },
+          {
+            "at": 0.65,
+            "rotate": -14
+          },
+          {
+            "at": 0.85,
+            "rotate": 5
+          },
+          {
+            "at": 1,
+            "rotate": 0
+          }
+        ]
+      }
+    ]
+  }
+}

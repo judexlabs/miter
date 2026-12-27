@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "pack": "lucide",
+  "icon": "lock",
+  "lucideVersion": "1.96.0",
+  "geometryHash": "af0b2b9bf61c52d6",
+  "parts": {
+    "body": {
+      "index": 0,
+      "tag": "rect",
+      "description": "Padlock body"
+    },
+    "shackle": {
+      "index": 1,
+      "tag": "path",
+      "description": "Locking shackle arch"
+    }
+  },
+  "recipe": {
+    "version": 1,
+    "id": "lucide/lock",
+    "archetype": "swing",
+    "description": "Shackle tugs up and clicks firmly into the lock body.",
+    "trigger": "hover",
+    "durationMs": 420,
+    "ease": "snappy",
+    "tracks": [
+      {
+        "part": "shackle",
+        "target": {
+          "kind": "index",
+          "index": 1,
+          "tag": "path"
+        },
+        "origin": "bottom",
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.35,
+            "translateY": -1.4
+          },
+          {
+            "at": 0.7,
+            "translateY": 0.3
+          },
+          {
+            "at": 1,
+            "translateY": 0
+          }
+        ]
+      },
+      {
+        "part": "body",
+        "target": {
+          "kind": "index",
+          "index": 0,
+          "tag": "rect"
+        },
+        "origin": "center",
+        "delayMs": 40,
+        "keyframes": [
+          {
+            "at": 0,
+            "translateY": 0
+          },
+          {
+            "at": 0.5,
+            "translateY": 0.4
+          },
+          {
+            "at": 1,
+            "translateY": 0
+          }
+        ]
+      }
+    ]
+  }
+}

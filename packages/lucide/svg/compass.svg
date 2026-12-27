@@ -1,0 +1,45 @@
+<svg
+  class="lucide lucide-compass"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ focusable="false" aria-hidden="true" data-miter-scope="m-520e2c">
+<style data-miter-motion="">
+  svg[data-miter-scope="m-520e2c"] [data-miter-part="needle"] { transform-box: fill-box; transform-origin: center; }
+  @keyframes m-520e2c-needle-0 {
+    0% { transform: rotate(0deg); }
+    30% { transform: rotate(28deg); }
+    65% { transform: rotate(-14deg); }
+    85% { transform: rotate(5deg); }
+    100% { transform: rotate(0deg); }
+  }
+  svg[data-miter-scope="m-520e2c"]:hover [data-miter-part="needle"],
+  svg[data-miter-scope="m-520e2c"]:focus-visible [data-miter-part="needle"],
+  svg[data-miter-scope="m-520e2c"][data-state="active"] [data-miter-part="needle"],
+  .miter-trigger:hover svg[data-miter-scope="m-520e2c"] [data-miter-part="needle"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-520e2c"] [data-miter-part="needle"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-520e2c"] [data-miter-part="needle"] {
+    transform-box: fill-box;
+    animation: m-520e2c-needle-0 520ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg[data-miter-scope="m-520e2c"] [data-miter-part="needle"],
+    svg[data-miter-scope="m-520e2c"]:hover [data-miter-part="needle"],
+    svg[data-miter-scope="m-520e2c"]:focus-visible [data-miter-part="needle"],
+    svg[data-miter-scope="m-520e2c"][data-state="active"] [data-miter-part="needle"],
+    .miter-trigger:hover svg[data-miter-scope="m-520e2c"] [data-miter-part="needle"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-520e2c"] [data-miter-part="needle"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-520e2c"] [data-miter-part="needle"] {
+      animation: none; transition: none;
+    }
+  }
+</style>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.8 5.41a2 2 0 0 1-1.26 1.26L7.76 16.24l1.8-5.41a2 2 0 0 1 1.26-1.26z"  data-miter-part="needle"/>
+</svg>
