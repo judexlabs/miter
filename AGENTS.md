@@ -23,6 +23,7 @@
 - `apps/site` (`@judexlabs/miter-site`, `"private": true`) — standalone bilingual product, docs, and interactive `/icons` gallery site for `miter.judexlabs.com` (Cloudflare Worker `judexlabs-miter`), reading same-repo `specs/dist/catalog.json`, `packages/lucide/src/generated/manifest.json`, and workspace `@judexlabs/miter-motion`.
 - `scripts/build-specs.ts` — zero-dependency spec validator & compiler (`node scripts/build-specs.ts [--check]`).
 - `scripts/build-lucide.ts` — deterministic Lucide recipe compiler, hash-drift guard, and static `icon` rule gate (`node scripts/build-lucide.ts [--check]`).
+- `scripts/verify-release-tag.ts` — zero-dependency release tag, manifest, and changelog verifier used by `.github/workflows/release.yml`.
 
 ## Public Hygiene & Security Boundaries
 
@@ -63,3 +64,9 @@ pnpm site:preview
   - Deploy command: `pnpm --filter @judexlabs/miter-site exec wrangler deploy`
   - Custom domain: `miter.judexlabs.com`
   - Watch paths: `apps/site/*`, `specs/dist/catalog.json`, `packages/cli/package.json`, `packages/motion/package.json`, `packages/motion/src/*`, `packages/lucide/package.json`, `packages/lucide/src/generated/manifest.json`, `pnpm-lock.yaml`
+
+### Release & npm Trusted Publishing (OIDC)
+
+- Pushing any tag matching `@judexlabs/miter-motion@<semver>`, `@judexlabs/miter-lucide@<semver>`, or `@judexlabs/miter@<semver>` triggers `.github/workflows/release.yml` (also runnable via `workflow_dispatch` with `tag`).
+- The workflow verifies tags/manifests/changelogs via `scripts/verify-release-tag.ts`, runs zero-drift spec and Lucide checks, builds/lints/tests, idempotently checks `npm view`, packs via `pnpm --filter <pkg> pack`, publishes with `npm publish --provenance --access public` (OIDC, `NODE_AUTH_TOKEN: ''`), and creates/updates the GitHub Release (marking only stable `@judexlabs/miter` releases as `--latest`).
+- **npmjs.com Trusted Publisher settings** (configure on all 3 packages): Publisher `GitHub Actions`, owner `judexlabs`, repository `miter`, workflow filename `release.yml`, blank environment name.

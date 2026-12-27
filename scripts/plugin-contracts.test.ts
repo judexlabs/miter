@@ -145,6 +145,7 @@ describe('plugin and documentation contracts', () => {
       'packages/cli/LICENSE-DOCS',
       'packages/cli/NOTICE',
       '.github/workflows/ci.yml',
+      '.github/workflows/release.yml',
     ];
     for (const relPath of requiredFiles) {
       const fullPath = path.join(REPO_ROOT, relPath);
@@ -167,6 +168,14 @@ describe('plugin and documentation contracts', () => {
     expect(ciWorkflow).toContain('pnpm lint');
     expect(ciWorkflow).toContain('pnpm test');
     expect(ciWorkflow).toContain("node-version: '24'");
+
+    const releaseWorkflow = fs.readFileSync(
+      path.join(REPO_ROOT, '.github/workflows/release.yml'),
+      'utf8',
+    );
+    expect(releaseWorkflow).toContain('verify-release-tag.ts');
+    expect(releaseWorkflow).toContain('id-token: write');
+    expect(releaseWorkflow).toContain('npm publish');
   });
 
   it('contains zero local home paths, file:../ overrides, or private references across plugins, specs, package sources, AGENTS.md, and root docs', () => {
@@ -185,6 +194,7 @@ describe('plugin and documentation contracts', () => {
       'packages/cli/package.json',
       'packages/cli/README.md',
       '.github/workflows/ci.yml',
+      '.github/workflows/release.yml',
       '.claude-plugin/marketplace.json',
       '.agents/plugins/marketplace.json',
     ]
