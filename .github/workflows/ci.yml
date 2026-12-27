@@ -37,8 +37,8 @@ jobs:
       - name: Verify spec compilation (zero drift)
         run: node scripts/build-specs.ts --check
 
-      - name: Build core and motion packages
-        run: pnpm --filter @judexlabs/miter-core build && pnpm --filter @judexlabs/miter-motion build
+      - name: Build core, renderer, and motion packages
+        run: pnpm --filter @judexlabs/miter-core build && pnpm --filter @judexlabs/miter-renderer build && pnpm --filter @judexlabs/miter-motion build
 
       - name: Verify Lucide icon pack compilation (zero drift)
         run: node scripts/build-lucide.ts --check
@@ -82,11 +82,11 @@ jobs:
       - name: Verify spec compilation (zero drift)
         run: pnpm specs:check
 
-      - name: Verify curated examples compilation (zero drift)
-        run: pnpm examples:check
-
       - name: Build site
         run: pnpm site:build
+
+      - name: Verify curated examples compilation (zero drift)
+        run: pnpm examples:check
 
       - name: Lint, format, and typecheck site
         run: pnpm site:check
