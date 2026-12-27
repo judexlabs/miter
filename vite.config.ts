@@ -59,6 +59,7 @@ export default defineConfig({
           name: 'specs',
           environment: 'node',
           include: ['scripts/**/*.test.ts'],
+          fileParallelism: false,
         },
       },
       {

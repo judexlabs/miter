@@ -1,6 +1,6 @@
 {
   "name": "@judexlabs/miter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Precision SVG & motion linter, renderer-backed geometry inspector, safe autofixer, and MCP server.",
   "keywords": [
     "accessibility",

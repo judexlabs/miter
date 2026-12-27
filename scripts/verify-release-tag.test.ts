@@ -72,30 +72,49 @@ afterEach(() => {
 });
 
 describe('verify-release-tag', () => {
-  it('verifies all 3 real 0.1.0 tags against the repository root', () => {
-    const motion = verifyReleaseTag({ tag: '@judexlabs/miter-motion@0.1.0', rootDir: REPO_ROOT });
+  it('verifies all 3 real tags against the repository root', () => {
+    const readVersion = (relPath: string): string => {
+      const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, relPath), 'utf8')) as {
+        version: string;
+      };
+      return pkg.version;
+    };
+    const motionVersion = readVersion('packages/motion/package.json');
+    const lucideVersion = readVersion('packages/lucide/package.json');
+    const cliVersion = readVersion('packages/cli/package.json');
+
+    const motion = verifyReleaseTag({
+      tag: `@judexlabs/miter-motion@${motionVersion}`,
+      rootDir: REPO_ROOT,
+    });
     expect(motion.packageName).toBe('@judexlabs/miter-motion');
-    expect(motion.version).toBe('0.1.0');
+    expect(motion.version).toBe(motionVersion);
     expect(motion.isPrerelease).toBe(false);
     expect(motion.distTag).toBe('latest');
     expect(motion.isLatestRelease).toBe(false);
-    expect(motion.releaseNotes).toContain('## [0.1.0]');
+    expect(motion.releaseNotes).toContain(`## [${motionVersion}]`);
 
-    const lucide = verifyReleaseTag({ tag: '@judexlabs/miter-lucide@0.1.0', rootDir: REPO_ROOT });
+    const lucide = verifyReleaseTag({
+      tag: `@judexlabs/miter-lucide@${lucideVersion}`,
+      rootDir: REPO_ROOT,
+    });
     expect(lucide.packageName).toBe('@judexlabs/miter-lucide');
-    expect(lucide.version).toBe('0.1.0');
+    expect(lucide.version).toBe(lucideVersion);
     expect(lucide.isPrerelease).toBe(false);
     expect(lucide.distTag).toBe('latest');
     expect(lucide.isLatestRelease).toBe(false);
-    expect(lucide.releaseNotes).toContain('## [0.1.0]');
+    expect(lucide.releaseNotes).toContain(`## [${lucideVersion}]`);
 
-    const cli = verifyReleaseTag({ tag: '@judexlabs/miter@0.1.0', rootDir: REPO_ROOT });
+    const cli = verifyReleaseTag({
+      tag: `@judexlabs/miter@${cliVersion}`,
+      rootDir: REPO_ROOT,
+    });
     expect(cli.packageName).toBe('@judexlabs/miter');
-    expect(cli.version).toBe('0.1.0');
+    expect(cli.version).toBe(cliVersion);
     expect(cli.isPrerelease).toBe(false);
     expect(cli.distTag).toBe('latest');
     expect(cli.isLatestRelease).toBe(true);
-    expect(cli.releaseNotes).toContain('## [0.1.0]');
+    expect(cli.releaseNotes).toContain(`## [${cliVersion}]`);
   });
 
   it('parses prerelease tags and rejects invalid formats or unknown packages', () => {

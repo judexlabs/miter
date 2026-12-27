@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "miter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "homepage": "https://github.com/judexlabs/miter",
   "repository": "https://github.com/judexlabs/miter",
@@ -16,7 +16,7 @@
     {
       "name": "miter",
       "description": "Precision SVG & motion linter, renderer-backed Chrome getBBox() inspector, safe autofixer, and MCP server for coding agents.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "author": {
         "name": "Judex Labs",

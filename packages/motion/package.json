@@ -1,6 +1,6 @@
 {
   "name": "@judexlabs/miter-motion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency declarative MotionRecipe protocol, spring-to-CSS solver, SVG fingerprinter, and pure-SVG animation compiler for Miter.",
   "keywords": [
     "animation",

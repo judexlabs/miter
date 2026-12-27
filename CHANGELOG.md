@@ -2,6 +2,14 @@
 
 All notable changes to Miter (`@judexlabs/miter`, `@judexlabs/miter-motion`, `@judexlabs/miter-lucide`, `plugins/miter`, and `apps/site`) are documented in this file.
 
+## [0.1.1] - 2026-12-27
+
+### Fixed
+
+- **SVG adjacent-decimal path normalization (`@judexlabs/miter-motion`):** Preserve separating whitespace in `normalizeGeometricValue()` when consecutive numeric tokens lack an intervening delimiter and the rounded value does not start with `+` or `-` (preventing Lucide's `volume-2` arc `.997.413` from collapsing into `10.41` and fixing missing separators in `copy`, `folder-open`, `heart`, `pen-line`, and `star`).
+- **Curated Lucide pack (`@judexlabs/miter-lucide`):** Rebuilt compiled `.svg` assets, `manifest.json`, and updated `geometryHash` entries for the 6 affected icons against `lucide-static@1.96.0`, with exact `svg-pathdata` command-count parity verified across all 32 icons.
+- **CI Chrome test stability:** Split `scripts/verify-lucide-motion.test.ts` into 32 per-icon tests sharing one warm `BrowserSession` and serialized the `specs` Vitest project (`fileParallelism: false`) to reduce Chrome startup contention.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

@@ -9,35 +9,35 @@
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
- focusable="false" aria-hidden="true" data-miter-scope="m-07b142">
+ focusable="false" aria-hidden="true" data-miter-scope="m-9bdef4">
 <style data-miter-motion="">
-  svg[data-miter-scope="m-07b142"] [data-miter-part="star"] { transform-box: fill-box; transform-origin: center; }
-  @keyframes m-07b142-star-0 {
+  svg[data-miter-scope="m-9bdef4"] [data-miter-part="star"] { transform-box: fill-box; transform-origin: center; }
+  @keyframes m-9bdef4-star-0 {
     0% { transform: rotate(0deg) scale(1); }
     40% { transform: rotate(10deg) scale(1.09); }
     75% { transform: rotate(-3deg) scale(0.98); }
     100% { transform: rotate(0deg) scale(1); }
   }
-  svg[data-miter-scope="m-07b142"]:hover [data-miter-part="star"],
-  svg[data-miter-scope="m-07b142"]:focus-visible [data-miter-part="star"],
-  svg[data-miter-scope="m-07b142"][data-state="active"] [data-miter-part="star"],
-  .miter-trigger:hover svg[data-miter-scope="m-07b142"] [data-miter-part="star"],
-  .miter-trigger:focus-visible svg[data-miter-scope="m-07b142"] [data-miter-part="star"],
-  .miter-trigger[data-state="active"] svg[data-miter-scope="m-07b142"] [data-miter-part="star"] {
+  svg[data-miter-scope="m-9bdef4"]:hover [data-miter-part="star"],
+  svg[data-miter-scope="m-9bdef4"]:focus-visible [data-miter-part="star"],
+  svg[data-miter-scope="m-9bdef4"][data-state="active"] [data-miter-part="star"],
+  .miter-trigger:hover svg[data-miter-scope="m-9bdef4"] [data-miter-part="star"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-9bdef4"] [data-miter-part="star"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-9bdef4"] [data-miter-part="star"] {
     transform-box: fill-box;
-    animation: m-07b142-star-0 420ms linear(0, 0.065, 0.207, 0.371, 0.528, 0.663, 0.771, 0.852, 0.911, 0.951, 0.977, 0.993, 1.002, 1.006, 1.008, 1.007, 1.007, 1.005, 1.004, 1.003, 1) 0ms 1 both;
+    animation: m-9bdef4-star-0 420ms linear(0, 0.065, 0.207, 0.371, 0.528, 0.663, 0.771, 0.852, 0.911, 0.951, 0.977, 0.993, 1.002, 1.006, 1.008, 1.007, 1.007, 1.005, 1.004, 1.003, 1) 0ms 1 both;
   }
   @media (prefers-reduced-motion: reduce) {
-    svg[data-miter-scope="m-07b142"] [data-miter-part="star"],
-    svg[data-miter-scope="m-07b142"]:hover [data-miter-part="star"],
-    svg[data-miter-scope="m-07b142"]:focus-visible [data-miter-part="star"],
-    svg[data-miter-scope="m-07b142"][data-state="active"] [data-miter-part="star"],
-    .miter-trigger:hover svg[data-miter-scope="m-07b142"] [data-miter-part="star"],
-    .miter-trigger:focus-visible svg[data-miter-scope="m-07b142"] [data-miter-part="star"],
-    .miter-trigger[data-state="active"] svg[data-miter-scope="m-07b142"] [data-miter-part="star"] {
+    svg[data-miter-scope="m-9bdef4"] [data-miter-part="star"],
+    svg[data-miter-scope="m-9bdef4"]:hover [data-miter-part="star"],
+    svg[data-miter-scope="m-9bdef4"]:focus-visible [data-miter-part="star"],
+    svg[data-miter-scope="m-9bdef4"][data-state="active"] [data-miter-part="star"],
+    .miter-trigger:hover svg[data-miter-scope="m-9bdef4"] [data-miter-part="star"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-9bdef4"] [data-miter-part="star"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-9bdef4"] [data-miter-part="star"] {
       animation: none; transition: none;
     }
   }
 </style>
-  <path d="M11.53 2.3a0.530.53 0 0 1 0.95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.170.76a0.530.53 0 0 1 0.290.9l-3.74 3.64a2.12 2.12 0 0 0-0.61 1.88l0.88 5.14a0.530.53 0 0 1-0.770.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a0.530.53 0 0 1-0.77-0.56l0.88-5.14a2.12 2.12 0 0 0-0.61-1.88L2.16 9.8a0.530.53 0 0 1 0.29-0.91l5.17-0.75a2.12 2.12 0 0 0 1.6-1.16z"  data-miter-part="star"/>
+  <path d="M11.53 2.3a0.53 0.53 0 0 1 0.95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.17 0.76a0.53 0.53 0 0 1 0.29 0.9l-3.74 3.64a2.12 2.12 0 0 0-0.61 1.88l0.88 5.14a0.53 0.53 0 0 1-0.77 0.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a0.53 0.53 0 0 1-0.77-0.56l0.88-5.14a2.12 2.12 0 0 0-0.61-1.88L2.16 9.8a0.53 0.53 0 0 1 0.29-0.91l5.17-0.75a2.12 2.12 0 0 0 1.6-1.16z"  data-miter-part="star"/>
 </svg>

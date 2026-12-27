@@ -129,7 +129,7 @@ describe('MDX components', () => {
     );
 
     expect(container.textContent).toContain(MITER_SITE_DATA.cliVersion);
-    expect(container.textContent).toContain('0.1.0');
+    expect(MITER_SITE_DATA.cliVersion).toMatch(/^\d+\.\d+\.\d+$/);
     expect(container.textContent).toContain('20');
     expect(container.textContent).toContain('16');
     expect(container.textContent).toContain('4');

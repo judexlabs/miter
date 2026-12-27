@@ -48,13 +48,24 @@ function round2(value: number): number {
 }
 
 export function normalizeGeometricValue(value: string): string {
-  return value.replace(NUMBER_TOKEN_RE, (token) => {
+  let out = '';
+  let lastIndex = 0;
+  let prevEnd = -1;
+  for (const match of value.matchAll(NUMBER_TOKEN_RE)) {
+    const idx = match.index;
+    const token = match[0];
+    out += value.slice(lastIndex, idx);
     const num = Number(token);
-    if (!Number.isFinite(num)) {
-      return token;
+    const formatted = Number.isFinite(num) ? String(round2(num)) : token;
+    if (prevEnd === idx && !formatted.startsWith('-') && !formatted.startsWith('+')) {
+      out += ' ';
     }
-    return String(round2(num));
-  });
+    out += formatted;
+    lastIndex = idx + token.length;
+    prevEnd = lastIndex;
+  }
+  out += value.slice(lastIndex);
+  return out;
 }
 
 function decodeBasicEntities(value: string): string {

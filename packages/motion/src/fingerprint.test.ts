@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { fingerprintIconNodes, fingerprintSvg } from './fingerprint.js';
+import { normalizeGeometricValue } from './svg-scanner.js';
 import type { IconNodeTuple } from './types.js';
 
 const BELL_RAW_3DEC = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell">
@@ -41,5 +42,14 @@ describe('fingerprintSvg & fingerprintIconNodes', () => {
 
   it('distinguishes icons with different geometry', () => {
     expect(fingerprintSvg(CHECK_SVG)).not.toBe(fingerprintSvg(BELL_RAW_3DEC));
+  });
+
+  it('preserves separating whitespace between adjacent decimal tokens in SVG path data', () => {
+    expect(normalizeGeometricValue('a1.4 1.4 0 0 1 .997.413l3.383')).toBe(
+      'a1.4 1.4 0 0 1 1 0.41l3.38',
+    );
+    expect(normalizeGeometricValue('a.71.71 0 0 0 0')).toBe('a0.71 0.71 0 0 0 0');
+    expect(normalizeGeometricValue('c0-1.1.9-2 2-2')).toBe('c0-1.1 0.9-2 2-2');
+    expect(normalizeGeometricValue('m6 14 1.5-2.9')).toBe('m6 14 1.5-2.9');
   });
 });

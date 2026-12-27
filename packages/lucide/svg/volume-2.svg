@@ -9,84 +9,84 @@
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
- focusable="false" aria-hidden="true" data-miter-scope="m-18c7e8">
+ focusable="false" aria-hidden="true" data-miter-scope="m-d49803">
 <style data-miter-motion="">
-  svg[data-miter-scope="m-18c7e8"] [data-miter-part="speaker"] { transform-box: fill-box; transform-origin: center; }
-  svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-inner"] { transform-box: fill-box; transform-origin: center; }
-  svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-outer"] { transform-box: fill-box; transform-origin: center; }
-  @keyframes m-18c7e8-speaker-0 {
+  svg[data-miter-scope="m-d49803"] [data-miter-part="speaker"] { transform-box: fill-box; transform-origin: center; }
+  svg[data-miter-scope="m-d49803"] [data-miter-part="wave-inner"] { transform-box: fill-box; transform-origin: center; }
+  svg[data-miter-scope="m-d49803"] [data-miter-part="wave-outer"] { transform-box: fill-box; transform-origin: center; }
+  @keyframes m-d49803-speaker-0 {
     0% { transform: scale(1); }
     40% { transform: scale(1.05); }
     100% { transform: scale(1); }
   }
-  @keyframes m-18c7e8-wave-inner-1 {
+  @keyframes m-d49803-wave-inner-1 {
     0% { transform: translate(-0.4px, 0px); opacity: 0.25; }
     50% { transform: translate(0.5px, 0px); opacity: 1; }
     100% { transform: translate(0px, 0px); opacity: 1; }
   }
-  @keyframes m-18c7e8-wave-outer-2 {
+  @keyframes m-d49803-wave-outer-2 {
     0% { transform: translate(-0.4px, 0px); opacity: 0.2; }
     50% { transform: translate(0.6px, 0px); opacity: 1; }
     100% { transform: translate(0px, 0px); opacity: 1; }
   }
-  svg[data-miter-scope="m-18c7e8"]:hover [data-miter-part="speaker"],
-  svg[data-miter-scope="m-18c7e8"]:focus-visible [data-miter-part="speaker"],
-  svg[data-miter-scope="m-18c7e8"][data-state="active"] [data-miter-part="speaker"],
-  .miter-trigger:hover svg[data-miter-scope="m-18c7e8"] [data-miter-part="speaker"],
-  .miter-trigger:focus-visible svg[data-miter-scope="m-18c7e8"] [data-miter-part="speaker"],
-  .miter-trigger[data-state="active"] svg[data-miter-scope="m-18c7e8"] [data-miter-part="speaker"] {
+  svg[data-miter-scope="m-d49803"]:hover [data-miter-part="speaker"],
+  svg[data-miter-scope="m-d49803"]:focus-visible [data-miter-part="speaker"],
+  svg[data-miter-scope="m-d49803"][data-state="active"] [data-miter-part="speaker"],
+  .miter-trigger:hover svg[data-miter-scope="m-d49803"] [data-miter-part="speaker"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-d49803"] [data-miter-part="speaker"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-d49803"] [data-miter-part="speaker"] {
     transform-box: fill-box;
-    animation: m-18c7e8-speaker-0 420ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+    animation: m-d49803-speaker-0 420ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
   }
-  svg[data-miter-scope="m-18c7e8"]:hover [data-miter-part="wave-inner"],
-  svg[data-miter-scope="m-18c7e8"]:focus-visible [data-miter-part="wave-inner"],
-  svg[data-miter-scope="m-18c7e8"][data-state="active"] [data-miter-part="wave-inner"],
-  .miter-trigger:hover svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-inner"],
-  .miter-trigger:focus-visible svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-inner"],
-  .miter-trigger[data-state="active"] svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-inner"] {
+  svg[data-miter-scope="m-d49803"]:hover [data-miter-part="wave-inner"],
+  svg[data-miter-scope="m-d49803"]:focus-visible [data-miter-part="wave-inner"],
+  svg[data-miter-scope="m-d49803"][data-state="active"] [data-miter-part="wave-inner"],
+  .miter-trigger:hover svg[data-miter-scope="m-d49803"] [data-miter-part="wave-inner"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-d49803"] [data-miter-part="wave-inner"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-d49803"] [data-miter-part="wave-inner"] {
     transform-box: fill-box;
-    animation: m-18c7e8-wave-inner-1 420ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
+    animation: m-d49803-wave-inner-1 420ms cubic-bezier(0.16, 1, 0.3, 1) 0ms 1 both;
   }
-  svg[data-miter-scope="m-18c7e8"]:hover [data-miter-part="wave-outer"],
-  svg[data-miter-scope="m-18c7e8"]:focus-visible [data-miter-part="wave-outer"],
-  svg[data-miter-scope="m-18c7e8"][data-state="active"] [data-miter-part="wave-outer"],
-  .miter-trigger:hover svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-outer"],
-  .miter-trigger:focus-visible svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-outer"],
-  .miter-trigger[data-state="active"] svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-outer"] {
+  svg[data-miter-scope="m-d49803"]:hover [data-miter-part="wave-outer"],
+  svg[data-miter-scope="m-d49803"]:focus-visible [data-miter-part="wave-outer"],
+  svg[data-miter-scope="m-d49803"][data-state="active"] [data-miter-part="wave-outer"],
+  .miter-trigger:hover svg[data-miter-scope="m-d49803"] [data-miter-part="wave-outer"],
+  .miter-trigger:focus-visible svg[data-miter-scope="m-d49803"] [data-miter-part="wave-outer"],
+  .miter-trigger[data-state="active"] svg[data-miter-scope="m-d49803"] [data-miter-part="wave-outer"] {
     transform-box: fill-box;
-    animation: m-18c7e8-wave-outer-2 420ms cubic-bezier(0.16, 1, 0.3, 1) 85ms 1 both;
+    animation: m-d49803-wave-outer-2 420ms cubic-bezier(0.16, 1, 0.3, 1) 85ms 1 both;
   }
   @media (prefers-reduced-motion: reduce) {
-    svg[data-miter-scope="m-18c7e8"] [data-miter-part="speaker"],
-    svg[data-miter-scope="m-18c7e8"]:hover [data-miter-part="speaker"],
-    svg[data-miter-scope="m-18c7e8"]:focus-visible [data-miter-part="speaker"],
-    svg[data-miter-scope="m-18c7e8"][data-state="active"] [data-miter-part="speaker"],
-    .miter-trigger:hover svg[data-miter-scope="m-18c7e8"] [data-miter-part="speaker"],
-    .miter-trigger:focus-visible svg[data-miter-scope="m-18c7e8"] [data-miter-part="speaker"],
-    .miter-trigger[data-state="active"] svg[data-miter-scope="m-18c7e8"] [data-miter-part="speaker"] {
+    svg[data-miter-scope="m-d49803"] [data-miter-part="speaker"],
+    svg[data-miter-scope="m-d49803"]:hover [data-miter-part="speaker"],
+    svg[data-miter-scope="m-d49803"]:focus-visible [data-miter-part="speaker"],
+    svg[data-miter-scope="m-d49803"][data-state="active"] [data-miter-part="speaker"],
+    .miter-trigger:hover svg[data-miter-scope="m-d49803"] [data-miter-part="speaker"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-d49803"] [data-miter-part="speaker"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-d49803"] [data-miter-part="speaker"] {
       animation: none; transition: none;
     }
-    svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-inner"],
-    svg[data-miter-scope="m-18c7e8"]:hover [data-miter-part="wave-inner"],
-    svg[data-miter-scope="m-18c7e8"]:focus-visible [data-miter-part="wave-inner"],
-    svg[data-miter-scope="m-18c7e8"][data-state="active"] [data-miter-part="wave-inner"],
-    .miter-trigger:hover svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-inner"],
-    .miter-trigger:focus-visible svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-inner"],
-    .miter-trigger[data-state="active"] svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-inner"] {
+    svg[data-miter-scope="m-d49803"] [data-miter-part="wave-inner"],
+    svg[data-miter-scope="m-d49803"]:hover [data-miter-part="wave-inner"],
+    svg[data-miter-scope="m-d49803"]:focus-visible [data-miter-part="wave-inner"],
+    svg[data-miter-scope="m-d49803"][data-state="active"] [data-miter-part="wave-inner"],
+    .miter-trigger:hover svg[data-miter-scope="m-d49803"] [data-miter-part="wave-inner"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-d49803"] [data-miter-part="wave-inner"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-d49803"] [data-miter-part="wave-inner"] {
       animation: none; transition: none;
     }
-    svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-outer"],
-    svg[data-miter-scope="m-18c7e8"]:hover [data-miter-part="wave-outer"],
-    svg[data-miter-scope="m-18c7e8"]:focus-visible [data-miter-part="wave-outer"],
-    svg[data-miter-scope="m-18c7e8"][data-state="active"] [data-miter-part="wave-outer"],
-    .miter-trigger:hover svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-outer"],
-    .miter-trigger:focus-visible svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-outer"],
-    .miter-trigger[data-state="active"] svg[data-miter-scope="m-18c7e8"] [data-miter-part="wave-outer"] {
+    svg[data-miter-scope="m-d49803"] [data-miter-part="wave-outer"],
+    svg[data-miter-scope="m-d49803"]:hover [data-miter-part="wave-outer"],
+    svg[data-miter-scope="m-d49803"]:focus-visible [data-miter-part="wave-outer"],
+    svg[data-miter-scope="m-d49803"][data-state="active"] [data-miter-part="wave-outer"],
+    .miter-trigger:hover svg[data-miter-scope="m-d49803"] [data-miter-part="wave-outer"],
+    .miter-trigger:focus-visible svg[data-miter-scope="m-d49803"] [data-miter-part="wave-outer"],
+    .miter-trigger[data-state="active"] svg[data-miter-scope="m-d49803"] [data-miter-part="wave-outer"] {
       animation: none; transition: none;
     }
   }
 </style>
-  <path d="M11 4.7a0.710.71 0 0 0-1.2-0.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 10.41l3.38 3.38A0.710.71 0 0 0 11 19.3z"  data-miter-part="speaker"/>
+  <path d="M11 4.7a0.71 0.71 0 0 0-1.2-0.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 0.41l3.38 3.38A0.71 0.71 0 0 0 11 19.3z"  data-miter-part="speaker"/>
   <path d="M16 9a5 5 0 0 1 0 6"  data-miter-part="wave-inner"/>
   <path d="M19.36 18.36a9 9 0 0 0 0-12.73"  data-miter-part="wave-outer"/>
 </svg>

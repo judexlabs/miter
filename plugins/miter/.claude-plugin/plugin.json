@@ -1,7 +1,7 @@
 {
   "name": "miter",
   "description": "Precision SVG & motion linter, renderer-backed Chrome getBBox() inspector, safe autofixer, and MCP server for coding agents.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Judex Labs",
     "url": "https://github.com/judexlabs/miter"
