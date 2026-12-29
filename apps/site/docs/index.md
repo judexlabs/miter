@@ -1,6 +1,6 @@
 ---
 title: Miter Documentation
-description: Overview of Miter — dual-layer static AST and local Chrome getBBox() SVG verification, 4 scenario profiles, 6 safe deterministic autofixes, and a 5-tool stdio MCP server.
+description: Overview of Miter — dual-layer static AST and local Chrome getBBox() SVG verification, 4 scenario profiles, 6 safe deterministic autofixes, and a 7-tool stdio MCP server.
 ---
 
 Miter (`@judexlabs/miter` v<ProductVersion product="miter" />) is a precision SVG and motion linter, local Chrome `getBBox()` geometry inspector, safe autofixer, and stdio MCP server. It catches the two failure modes XML-only SVG linters miss: valid-XML graphics that clip, overlap, or overflow text in real browsers, and broken theme, motion, or GitHub Camo invariants across inline web SVGs and standalone exports.
@@ -56,5 +56,5 @@ Wire the <UpstreamCount source="miter" metric="mcpTools" /> stdio MCP tools, war
 ## Dual Licensing
 
 - Source code, schemas, CLI, renderer probe, MCP server, plugins, and site source are licensed under **MIT**.
-- Specification prose and documentation under `specs/` and `apps/site/src/content/docs/` are licensed under **CC BY 4.0**.
+- Specification prose and documentation under `specs/`, `apps/site/docs/`, and `apps/site/zh-cn/docs/` are licensed under **CC BY 4.0**.
 - Brand marks, favicons, OpenGraph images, and trademarks are reserved under `NOTICE`. Self-hosted `Inter` and `JetBrains Mono` variable fonts are licensed under **SIL OFL-1.1**.

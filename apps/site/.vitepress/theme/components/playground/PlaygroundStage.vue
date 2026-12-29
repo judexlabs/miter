@@ -147,6 +147,14 @@ watch(zoom, () => {
   scheduleProbe();
 });
 
+// WHY: Switching between diagram and illustration leaves srcDoc unchanged, so @load never fires.
+watch(
+  () => props.staticResult,
+  () => {
+    scheduleProbe();
+  },
+);
+
 onBeforeUnmount(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener('resize', scheduleProbe);

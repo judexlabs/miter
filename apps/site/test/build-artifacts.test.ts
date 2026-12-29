@@ -395,7 +395,19 @@ describe('built VitePress artifacts, SEO head, sitemap, and headers', () => {
       expect(html, `${rel} missing animated bell icon`).toContain('data-miter-scope=');
       expect(html, `${rel} missing loader-circle`).toContain('loader-circle');
       expect(html, `${rel} missing prefers-reduced-motion`).toContain('prefers-reduced-motion');
+      const iframeTag = html.match(/<iframe\b[^>]*>/i)?.[0] ?? '';
+      expect(iframeTag, `${rel} missing sandboxed playground iframe`).not.toBe('');
+      const sandboxAttr = iframeTag.match(/\bsandbox="([^"]*)"/i)?.[1];
+      expect(sandboxAttr, `${rel} embedded playground must use opaque sandbox=""`).toBe('');
     }
+
+    const motionPlaygroundSrc = fs.readFileSync(
+      path.join(SITE_ROOT, '.vitepress/theme/components/playground/SvgMotionPlayground.vue'),
+      'utf8',
+    );
+    expect(motionPlaygroundSrc, 'SvgMotionPlayground must never use v-html').not.toContain(
+      'v-html',
+    );
 
     for (const rel of ['examples.html', 'zh-cn/examples.html'] as const) {
       const html = readDistFile(rel);
@@ -462,6 +474,8 @@ describe('llms.txt, llms-full.txt, and RuleIndexTable anchors', () => {
     }
 
     expect(combined).toContain('https://miter.judexlabs.com/docs/rules/');
+    expect(llmsIndex).not.toMatch(/5-tool|5 MCP tools|src\/content\/docs\//);
+    expect(llmsFull).not.toMatch(/5-tool|5 MCP tools|src\/content\/docs\//);
   });
 
   it('resolves all 40 RuleIndexTable anchor links (20 EN + 20 ZH-CN) to target heading ids', () => {

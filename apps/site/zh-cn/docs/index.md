@@ -1,6 +1,6 @@
 ---
 title: Miter 文档
-description: Miter 概览 — 双层静态 AST 与本地 Chrome getBBox() SVG 校验、4 种场景预设、6 项安全确定性自动修复与 5 工具 stdio MCP 服务。
+description: Miter 概览 — 双层静态 AST 与本地 Chrome getBBox() SVG 校验、4 种场景预设、6 项安全确定性自动修复与 7 工具 stdio MCP 服务。
 ---
 
 Miter（`@judexlabs/miter` v<ProductVersion product="miter" />）是一款精确的 SVG 与动效校验器、本地 Chrome `getBBox()` 几何检查器、安全自动修复工具以及 stdio MCP 服务。它专门捕获仅检查 XML 的工具会漏掉的两类问题：XML 合法但在真实浏览器中裁剪、重叠或文字溢出的图形，以及内联网页 SVG 与独立导出图形中的主题、动效和 GitHub Camo 不变量破损。
@@ -56,5 +56,5 @@ Node.js 24+、只读 Chrome/Chromium 发现、多 Harness 插件、`npx` 与本�
 ## 双重许可
 
 - 源代码、Schema、CLI、渲染探针、MCP 服务、插件与站点源码采用 MIT 许可。
-- `specs/` 与 `apps/site/src/content/docs/` 下的规范与文档正文采用 CC BY 4.0 许可。
+- `specs/`、`apps/site/docs/` 与 `apps/site/zh-cn/docs/` 下的规范与文档正文采用 CC BY 4.0 许可。
 - 品牌标志、站点图标、OpenGraph 图片与商标由 `NOTICE` 保留所有权利；自托管 `Inter` 与 `JetBrains Mono` 可变字体采用 SIL OFL-1.1 许可。

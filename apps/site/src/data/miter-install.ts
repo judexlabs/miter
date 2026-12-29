@@ -32,7 +32,7 @@ export const MITER_INSTALL_TABS: readonly MiterInstallTab[] = [
     commandLabel: 'Install plugin',
     command: `codex plugin marketplace add judexlabs/miter
 codex plugin add miter@miter`,
-    note: 'Adds the Miter marketplace and enables both skills and the 5-tool stdio MCP server.',
+    note: 'Adds the Miter marketplace and enables both skills and the 7-tool stdio MCP server.',
   },
   {
     id: 'npx',
@@ -123,9 +123,9 @@ export const MITER_PILLARS = [
   },
   {
     id: 'spec-mcp',
-    badge: '5 MCP tools · 2 skills',
+    badge: '7 MCP tools · 2 skills',
     title: 'Spec-Compiled Craft & MCP Loop',
-    body: 'Compiles rule specs deterministically into specs/dist/catalog.json and the svg-craft skill, paired with the miter verification skill and 5 stdio MCP tools.',
+    body: 'Compiles rule specs deterministically into specs/dist/catalog.json and the svg-craft skill, paired with the miter verification skill and 7 stdio MCP tools.',
   },
 ] as const;
 

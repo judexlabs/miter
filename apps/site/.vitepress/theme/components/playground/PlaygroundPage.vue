@@ -134,6 +134,11 @@ function handleSelectPreset(
 ): void {
   const curated = getExampleBySlug(slug);
   const broken = BROKEN_PLAYGROUND_SAMPLES.find((s) => s.slug === slug);
+  const nextStatic = runPlaygroundStatic(presetSvg, profile);
+  const sameRenderedInputs =
+    presetSvg === debouncedSource.value &&
+    nextStatic.profile === staticResult.value.profile &&
+    nextStatic.mountMode === staticResult.value.mountMode;
   activeSlug.value = slug;
   activeLabel.value = curated?.title[props.locale] ?? broken?.title[props.locale] ?? slug;
   baselineSvg.value = presetSvg;
@@ -141,7 +146,9 @@ function handleSelectPreset(
   undoSource.value = null;
   selectedDiag.value = null;
   selectedKey.value = null;
-  renderedResult.value = EMPTY_RENDERED;
+  if (!sameRenderedInputs) {
+    renderedResult.value = EMPTY_RENDERED;
+  }
   commitImmediate(presetSvg);
 }
 

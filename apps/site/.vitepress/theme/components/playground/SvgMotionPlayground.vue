@@ -7,6 +7,7 @@ import {
 } from '@judexlabs/miter-motion';
 import { RotateCcw } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
+import { useData } from 'vitepress';
 import type { IconsDictionary } from '@/i18n/dictionaries/icons';
 import CopyButton from '../CopyButton.vue';
 
@@ -21,6 +22,7 @@ defineProps<{
   dict: IconsDictionary;
 }>();
 
+const { isDark } = useData();
 const source = ref(SAMPLE_SVG);
 const preset = ref<PresetName>('draw');
 const trigger = ref<MotionTrigger>('hover');
@@ -38,6 +40,53 @@ const compiled = computed(() => {
       message: error instanceof Error ? error.message : String(error),
     };
   }
+});
+
+// WHY: Render arbitrary user-supplied SVG inside an opaque-origin sandbox="" iframe (no allow-scripts, no allow-same-origin) to prevent DOM XSS and host-page CSS injection.
+const previewSrcDoc = computed(() => {
+  if (!compiled.value.ok) return '';
+  const dark = isDark.value;
+  const fg = dark ? 'oklch(0.965 0 0)' : 'oklch(0.145 0 0)';
+  const bg = dark ? 'oklch(0.185 0 0)' : 'oklch(1 0 0)';
+  const scheme = dark ? 'dark' : 'light';
+  return `<!doctype html>
+<html lang="en" data-theme="${scheme}">
+<head>
+<meta charset="utf-8">
+<style>
+:root { color-scheme: ${scheme}; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: ${bg};
+  color: ${fg};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.miter-trigger {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.miter-trigger > svg {
+  display: block;
+  width: 56px;
+  height: 56px;
+  max-width: 100%;
+  max-height: 100%;
+}
+</style>
+</head>
+<body>
+<div class="miter-trigger" data-state="active" data-replay="${replayCount.value}">${compiled.value.result.svg}</div>
+</body>
+</html>`;
 });
 
 function selectPreset(item: PresetName): void {
@@ -148,11 +197,12 @@ function selectTrigger(item: MotionTrigger): void {
       >
         <template v-if="compiled.ok">
           <div class="flex flex-1 flex-col items-center justify-center gap-3 py-6">
-            <div
+            <iframe
               :key="`${compiled.result.scopeId}-${replayCount}`"
-              data-state="active"
-              class="miter-trigger flex size-24 items-center justify-center rounded-xl border border-solid border-border bg-background text-foreground shadow-xs [&_svg]:size-14"
-              v-html="compiled.result.svg"
+              :title="dict.playground.title"
+              sandbox=""
+              :srcdoc="previewSrcDoc"
+              class="block size-24 overflow-hidden rounded-xl border border-solid border-border bg-background shadow-xs"
             />
             <div class="flex flex-wrap items-center justify-center gap-2">
               <button
