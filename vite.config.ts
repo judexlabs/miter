@@ -9,12 +9,11 @@ const ignorePatterns = [
   'specs/dist/**',
   'examples/dist/**',
   'apps/site/dist/**',
-  'apps/site/.tanstack/**',
   'apps/site/.wrangler/**',
-  'apps/site/src/routeTree.gen.ts',
-  'apps/site/src/components/ui/**',
-  'apps/site/components.json',
-  'apps/site/src/content/docs/**/*.mdx',
+  'apps/site/.vitepress/cache/**',
+  'apps/site/.vitepress/dist/**',
+  'apps/site/**/*.vue',
+  'apps/site/**/*.md',
 ];
 
 export default defineConfig({

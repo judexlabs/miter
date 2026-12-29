@@ -5,7 +5,7 @@
 `judexlabs/miter` is a **PUBLIC, dual-licensed** repository hosted on default branch `release`. Every tracked file, comment, test fixture, and commit message is publicly visible.
 
 - **Source code, schemas, CLI, renderer, MCP server, plugins, site source, & tooling:** MIT License (`MIT`, see `LICENSE`).
-- **Specification prose & documentation under `specs/` and `apps/site/src/content/docs/**`:** Creative Commons Attribution 4.0 International (`CC BY 4.0`, see `LICENSE-DOCS`).
+- **Specification prose & documentation under `specs/`, `apps/site/docs/**`, and `apps/site/zh-cn/docs/**`:** Creative Commons Attribution 4.0 International (`CC BY 4.0`, see `LICENSE-DOCS`).
 - **Trademarks, brand assets, & self-hosted fonts:** **All Rights Reserved** for marks/assets; `Inter` and `JetBrains Mono` variable fonts are licensed under `SIL OFL-1.1` (see `NOTICE`).
 
 ## Repository Layout
@@ -20,7 +20,7 @@
 - `specs/dist/catalog.json` — deterministic compiled rule catalog (generated; never hand-edit).
 - `plugins/miter/skills/svg-craft/` — generated `agentskills.io` Craft Skill compiled from `specs/` (never hand-edit).
 - `plugins/miter/skills/icon-motion/` — AI choreography & multi-frame Chrome verification Craft Skill.
-- `apps/site` (`@judexlabs/miter-site`, `"private": true`) — standalone bilingual product, docs, and interactive `/icons` gallery site for `miter.judexlabs.com` (Cloudflare Worker `judexlabs-miter`), reading same-repo `specs/dist/catalog.json`, `packages/lucide/src/generated/manifest.json`, and workspace `@judexlabs/miter-motion`.
+- `apps/site` (`@judexlabs/miter-site`, `"private": true`) — standalone bilingual (`en` + `zh-cn`) VitePress 2.0 static product, docs, `/icons`, `/examples`, and `/playground` site for `miter.judexlabs.com` (Vue 3 SFCs + utilities-only Tailwind CSS v4 with zero Preflight, neutral OKLCH tokens, local CJK/Latin search, and generated `llms.txt` / `llms-full.txt` / `sitemap.xml`, deployed as pure Cloudflare Workers Static Assets on Worker `judexlabs-miter`), reading same-repo `specs/dist/catalog.json`, `examples/dist/manifest.json`, `packages/lucide/src/generated/manifest.json`, and workspace `@judexlabs/miter-core`, `@judexlabs/miter-renderer/browser`, and `@judexlabs/miter-motion`. Bilingual doc prose lives in `apps/site/docs/**` and `apps/site/zh-cn/docs/**` (`CC BY 4.0`).
 - `scripts/build-specs.ts` — zero-dependency spec validator & compiler (`node scripts/build-specs.ts [--check]`).
 - `scripts/build-lucide.ts` — deterministic Lucide recipe compiler, hash-drift guard, and static `icon` rule gate (`node scripts/build-lucide.ts [--check]`).
 - `examples/` — 7 curated flagship showcase SVGs (`meta.json` + SVG sources across all 4 profiles) and deterministic compiled manifest `examples/dist/manifest.json` (generated; never hand-edit).
@@ -61,7 +61,8 @@ pnpm site:preview
 
 ### Product & Docs Site (`apps/site`)
 
-- `apps/site` uses a standalone bundler `apps/site/tsconfig.json` (`"moduleResolution": "Bundler"`, `"paths": { "@/*": ["./src/*"] }`) and is excluded from root `vite.config.ts` so root `pnpm lint` stays scoped to `packages/**` and `scripts/**`.
+- `apps/site` runs VitePress 2.0 as pure static assets (`dist/`) on Cloudflare Workers Static Assets (`wrangler.jsonc`, `html_handling: "drop-trailing-slash"`, `not_found_handling: "404-page"`) with a standalone bundler `apps/site/tsconfig.json` (`typescript@6`, `vue-tsc`, `"moduleResolution": "Bundler"`, `"paths": { "@/*": ["./src/*"] }`); `miter/vite.config.ts` ignores generated `apps/site/{dist,.wrangler,.vitepress/{cache,dist}}/**`, `apps/site/**/*.vue`, and `apps/site/**/*.md`.
+- `pnpm site:build` pre-builds `@judexlabs/miter-core`, `@judexlabs/miter-renderer`, and `@judexlabs/miter-motion` before running `vitepress build`; `pnpm site:check` runs `vp -C apps/site check --deny-warnings && pnpm --filter @judexlabs/miter-site exec vue-tsc --noEmit`.
 - **Cloudflare Workers Git Build settings** (`judexlabs-miter`):
   - Root directory: `/`
   - Build command: `pnpm site:build`
